@@ -259,6 +259,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1399,Magic Candle,COMMON,Consumable,Other,12.0,50.0,ok
 1401,Green Tea Leaf,COMMON,Consumable,Food & Drink,14.0,56.0,ok
 1405,Foamspittle Staff,UNCOMMON,Weapon,Staff,1184.0,5923.0,ok
+1406,Pearl-encrusted Spear,UNCOMMON,Weapon,Polearm,2079.0,10398.0,ok
 1411,Withered Staff,POOR,Weapon,Staff,68.0,343.0,ok
 1412,Crude Bastard Sword,POOR,Weapon,Sword,49.0,246.0,ok
 1413,Feeble Sword,POOR,Weapon,Sword,55.0,276.0,ok
@@ -2224,6 +2225,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 6119,Neophyte's Robe,POOR,Armor,Cloth,1.0,4.0,ok
 6120,Recruit's Shirt,COMMON,Armor,Miscellaneous,1.0,1.0,ok
 6121,Recruit's Pants,POOR,Armor,Cloth,1.0,4.0,ok
+6122,Recruit's Boots,COMMON,Armor,Cloth,1.0,4.0,ok
 6123,Novice's Robe,POOR,Armor,Cloth,1.0,4.0,ok
 6124,Novice's Pants,POOR,Armor,Cloth,1.0,5.0,ok
 6125,Brawler's Harness,COMMON,Armor,Miscellaneous,1.0,1.0,ok
@@ -2237,6 +2239,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 6138,Thug Boots,COMMON,Armor,Cloth,1.0,4.0,ok
 6139,Novice's Robe,POOR,Armor,Cloth,1.0,4.0,ok
 6140,Apprentice's Robe,POOR,Armor,Cloth,1.0,4.0,ok
+6144,Neophyte's Robe,POOR,Armor,Cloth,1.0,5.0,ok
 6147,Ratty Old Belt,UNCOMMON,Armor,Leather,37.0,185.0,ok
 6148,Web-covered Boots,COMMON,Armor,Cloth,44.0,223.0,ok
 6149,Greater Mana Potion,COMMON,Consumable,Potions,120.0,480.0,ok
@@ -5067,6 +5070,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 14676,Pridelord Halo,UNCOMMON,Armor,Leather,13841.0,69205.0,ok
 14677,Pridelord Pants,UNCOMMON,Armor,Leather,18524.0,92621.0,ok
 14678,Pridelord Pauldrons,UNCOMMON,Armor,Leather,13156.0,65780.0,ok
+14680,Indomitable Vest,UNCOMMON,Armor,Leather,25101.0,125507.0,ok
 14681,Indomitable Boots,UNCOMMON,Armor,Leather,17139.0,85696.0,ok
 14682,Indomitable Armguards,UNCOMMON,Armor,Leather,9906.0,49534.0,ok
 14683,Indomitable Cloak,UNCOMMON,Armor,Cloth,11932.0,59660.0,ok
@@ -7438,6 +7442,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 281993,,,,,,,http404
 282003,,,,,,,http404
 282004,,,,,,,http404
+282009,,,,,,,http404
 282012,,,,,,,http404
 282014,,,,,,,http404
 282019,,,,,,,http404
