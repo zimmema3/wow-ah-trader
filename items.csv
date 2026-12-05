@@ -67,9 +67,11 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 731,Goretusk Snout,COMMON,Trade Goods,Cooking,27.0,110.0,ok
 732,Okra,COMMON,Quest,Quest,6.0,25.0,ok
 733,Westfall Stew,COMMON,Consumable,Food & Drink,100.0,400.0,ok
+753,Dragonmaw Shortsword,UNCOMMON,Weapon,Sword,3842.0,19211.0,ok
 754,Shortsword of Vengeance,RARE,Weapon,Sword,23556.0,117784.0,ok
 755,Melted Candle,POOR,Miscellaneous,Junk,1.0,4.0,ok
 756,Tunnel Pick,UNCOMMON,Weapon,Axe,4963.0,24818.0,ok
+763,Ice-covered Bracers,UNCOMMON,Armor,Leather,58.0,293.0,ok
 765,Silverleaf,COMMON,Trade Goods,Herb,10.0,40.0,ok
 766,Flanged Mace,COMMON,Weapon,Mace,57.0,286.0,ok
 767,Long Bo Staff,COMMON,Weapon,Staff,100.0,504.0,ok
@@ -133,6 +135,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 856,Blue Leather Bag,COMMON,Container,Bag,875.0,3500.0,ok
 857,Large Red Sack,COMMON,Container,Bag,2500.0,10000.0,ok
 858,Lesser Healing Potion,COMMON,Consumable,Potions,25.0,100.0,ok
+862,Runed Ring,RARE,Armor,Miscellaneous,38222.0,152890.0,ok
 863,Gloom Reaper,UNCOMMON,Weapon,Axe,8964.0,44820.0,ok
 864,Knightly Longsword,UNCOMMON,Weapon,Sword,9716.0,48580.0,ok
 865,Leaden Mace,UNCOMMON,Weapon,Mace,5096.0,25480.0,ok
@@ -188,6 +191,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1179,Ice Cold Milk,COMMON,Consumable,Food & Drink,6.0,125.0,ok
 1180,Scroll of Stamina,COMMON,Consumable,Scrolls,37.0,150.0,ok
 1181,Scroll of Spirit,COMMON,Consumable,Scrolls,25.0,100.0,ok
+1189,Overseer's Ring,UNCOMMON,Armor,Miscellaneous,625.0,2500.0,ok
 1194,Bastard Sword,COMMON,Weapon,Sword,20.0,104.0,ok
 1195,Kobold Mining Shovel,COMMON,Weapon,Mace,47.0,236.0,ok
 1196,Tabar,COMMON,Weapon,Axe,442.0,2214.0,ok
@@ -297,6 +301,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1482,Shadowfang,RARE,Weapon,Sword,2964.0,14822.0,ok
 1483,Face Smasher,RARE,Weapon,Mace,2025.0,10129.0,ok
 1484,Witching Stave,RARE,Weapon,Staff,2922.0,14612.0,ok
+1485,Pitchfork,POOR,Weapon,Polearm,1410.0,7053.0,ok
 1486,Tree Bark Jacket,RARE,Armor,Cloth,1202.0,6012.0,ok
 1488,Avenger's Armor,RARE,Armor,Mail,3379.0,16899.0,ok
 1489,Gloomshroud Armor,RARE,Armor,Leather,1553.0,7767.0,ok
@@ -513,6 +518,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1986,Gutrender,UNCOMMON,Weapon,Sword,14861.0,74309.0,ok
 1988,Chief Brigadier Gauntlets,UNCOMMON,Armor,Mail,2852.0,14260.0,ok
 1990,Ballast Maul,UNCOMMON,Weapon,Mace,10077.0,50385.0,ok
+1991,Goblin Power Shovel,UNCOMMON,Weapon,Mace,8357.0,41788.0,ok
 1992,Swampchill Fetish,RARE,Armor,Miscellaneous,5468.0,27340.0,ok
 1993,Ogremind Ring,UNCOMMON,Armor,Miscellaneous,2100.0,8400.0,ok
 1994,Ebonclaw Reaver,UNCOMMON,Weapon,Axe,16696.0,83480.0,ok
@@ -531,6 +537,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2025,Bearded Axe,COMMON,Weapon,Axe,1060.0,5304.0,ok
 2026,Rock Hammer,COMMON,Weapon,Mace,1257.0,6286.0,ok
 2027,Scimitar,COMMON,Weapon,Sword,763.0,3815.0,ok
+2029,Cleaver,COMMON,Weapon,Axe,883.0,4419.0,ok
 2030,Gnarled Staff,COMMON,Weapon,Staff,1108.0,5544.0,ok
 2034,Scholarly Robes,UNCOMMON,Armor,Cloth,1035.0,5179.0,ok
 2035,Sword of the Night Sky,UNCOMMON,Weapon,Sword,2300.0,11503.0,ok
@@ -601,6 +608,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2160,Padded Armor,COMMON,Armor,Cloth,832.0,4163.0,ok
 2163,Shadowblade,EPIC,Weapon,Dagger,46710.0,233550.0,ok
 2164,Gut Ripper,EPIC,Weapon,Dagger,27031.0,135159.0,ok
+2166,Foreman's Leggings,UNCOMMON,Armor,Mail,810.0,4054.0,ok
 2175,Shadowhide Battle Axe,UNCOMMON,Weapon,Axe,2683.0,13416.0,ok
 2194,Diamond Hammer,RARE,Weapon,Mace,3276.0,16383.0,ok
 2203,Brashclaw's Chopper,UNCOMMON,Weapon,Axe,1492.0,7463.0,ok
@@ -652,6 +660,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2281,Rodentia Flint Axe,UNCOMMON,Weapon,Axe,300.0,1504.0,ok
 2282,Rodentia Shortsword,COMMON,Weapon,Sword,139.0,696.0,ok
 2283,Rat Cloth Belt,UNCOMMON,Armor,Cloth,140.0,700.0,ok
+2284,Rat Cloth Cloak,UNCOMMON,Armor,Cloth,211.0,1055.0,ok
 2287,Haunch of Meat,COMMON,Consumable,Food & Drink,6.0,125.0,ok
 2289,Scroll of Strength II,COMMON,Consumable,Scrolls,87.0,350.0,ok
 2290,Scroll of Intellect II,COMMON,Consumable,Scrolls,75.0,300.0,ok
@@ -697,6 +706,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2379,Tarnished Chain Vest,COMMON,Armor,Mail,15.0,75.0,ok
 2380,Tarnished Chain Belt,COMMON,Armor,Mail,7.0,37.0,ok
 2381,Tarnished Chain Leggings,COMMON,Armor,Mail,15.0,75.0,ok
+2383,Tarnished Chain Boots,COMMON,Armor,Mail,11.0,57.0,ok
 2384,Tarnished Chain Bracers,COMMON,Armor,Mail,7.0,37.0,ok
 2385,Tarnished Chain Gloves,COMMON,Armor,Mail,7.0,37.0,ok
 2386,Rusted Chain Vest,COMMON,Armor,Mail,15.0,77.0,ok
@@ -1998,6 +2008,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5207,Opaque Wand,UNCOMMON,Weapon,Wand,1081.0,5406.0,ok
 5208,Smoldering Wand,COMMON,Weapon,Wand,668.0,3340.0,ok
 5209,Gloom Wand,COMMON,Weapon,Wand,771.0,3855.0,ok
+5210,Burning Wand,COMMON,Weapon,Wand,1161.0,5808.0,ok
 5212,Blazing Wand,UNCOMMON,Weapon,Wand,672.0,3361.0,ok
 5213,Scorching Wand,UNCOMMON,Weapon,Wand,5218.0,26093.0,ok
 5214,Wand of Eventide,UNCOMMON,Weapon,Wand,3935.0,19678.0,ok
@@ -2264,6 +2275,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 6328,Recipe: Longjaw Mud Snapper,COMMON,Recipe,Cooking,100.0,400.0,ok
 6329,Recipe: Loch Frenzy Delight,COMMON,Recipe,Cooking,100.0,400.0,ok
 6330,Recipe: Bristle Whisker Catfish,COMMON,Recipe,Cooking,300.0,1200.0,ok
+6331,Howling Blade,RARE,Weapon,Dagger,9466.0,47333.0,ok
 6332,Black Pearl Ring,RARE,Armor,Miscellaneous,1153.0,4615.0,ok
 6333,Spikelash Dagger,UNCOMMON,Weapon,Dagger,1929.0,9645.0,ok
 6336,Infantry Tunic,UNCOMMON,Armor,Mail,305.0,1526.0,ok
@@ -3172,6 +3184,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 9366,Golden Scale Gauntlets,UNCOMMON,Armor,Mail,3689.0,18446.0,ok
 9367,Plans: Golden Scale Gauntlets,UNCOMMON,Recipe,Blacksmithing,1250.0,5000.0,ok
 9375,Expert Goldminer's Helmet,RARE,Armor,Leather,4220.0,21101.0,ok
+9378,Shovelphlange's Mining Axe,RARE,Weapon,Axe,11380.0,56901.0,ok
 9381,Earthen Rod,RARE,Weapon,Wand,8628.0,43144.0,ok
 9382,Tromping Miner's Boots,UNCOMMON,Armor,Leather,3607.0,18039.0,ok
 9383,Obsidian Cleaver,RARE,Weapon,Axe,16895.0,84476.0,ok
@@ -3823,6 +3836,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 10546,Deadly Scope,COMMON,Consumable,Device,1500.0,6000.0,ok
 10548,Sniper Scope,COMMON,Consumable,Device,2500.0,10000.0,ok
 10553,Foreman Vest,UNCOMMON,Armor,Cloth,131.0,657.0,ok
+10554,Foreman Pants,UNCOMMON,Armor,Cloth,119.0,597.0,ok
 10558,Gold Power Core,COMMON,Trade Goods,Parts,250.0,1000.0,ok
 10559,Mithril Tube,COMMON,Trade Goods,Parts,750.0,3000.0,ok
 10560,Unstable Trigger,COMMON,Trade Goods,Parts,1000.0,4000.0,ok
@@ -4126,6 +4140,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12250,Midnight Axe,UNCOMMON,Weapon,Axe,8068.0,40341.0,ok
 12251,Big Stick,UNCOMMON,Weapon,Staff,10779.0,53896.0,ok
 12252,Staff of Protection,UNCOMMON,Weapon,Staff,12619.0,63095.0,ok
+12254,Well Oiled Cloak,UNCOMMON,Armor,Cloth,4483.0,22416.0,ok
 12255,Pale Leggings,UNCOMMON,Armor,Cloth,6997.0,34987.0,ok
 12257,Heavy Notched Belt,UNCOMMON,Armor,Mail,3885.0,19429.0,ok
 12259,Glinting Steel Dagger,UNCOMMON,Weapon,Dagger,8072.0,32288.0,ok
@@ -4519,6 +4534,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13896,Dark Green Wedding Hanbok,COMMON,Armor,Miscellaneous,11020.0,55103.0,ok
 13897,White Traditional Hanbok,COMMON,Armor,Miscellaneous,595.0,2976.0,ok
 13899,Red Traditional Hanbok,COMMON,Armor,Miscellaneous,3528.0,17641.0,ok
+13900,Green Wedding Hanbok,COMMON,Armor,Miscellaneous,27442.0,137214.0,ok
 13901,15 Pound Salmon,COMMON,Miscellaneous,Junk,1500.0,6000.0,ok
 13902,18 Pound Salmon,COMMON,Miscellaneous,Junk,1800.0,7200.0,ok
 13903,22 Pound Salmon,COMMON,Miscellaneous,Junk,2200.0,8800.0,ok
@@ -5225,6 +5241,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 14974,Glorious Bindings,UNCOMMON,Armor,Plate,6009.0,30045.0,ok
 14976,Exalted Gauntlets,UNCOMMON,Armor,Plate,8349.0,41748.0,ok
 14977,Exalted Girdle,UNCOMMON,Armor,Plate,7982.0,39913.0,ok
+14978,Exalted Sabatons,UNCOMMON,Armor,Plate,13913.0,69566.0,ok
 14979,Exalted Helmet,UNCOMMON,Armor,Plate,14664.0,73324.0,ok
 14980,Exalted Legplates,UNCOMMON,Armor,Plate,19201.0,96008.0,ok
 14981,Exalted Epaulets,UNCOMMON,Armor,Plate,13764.0,68824.0,ok
@@ -5787,6 +5804,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15684,Triumphant Skullcap,UNCOMMON,Armor,Mail,23178.0,115893.0,ok
 15685,Triumphant Legplates,UNCOMMON,Armor,Mail,29539.0,147698.0,ok
 15686,Triumphant Shoulder Pads,UNCOMMON,Armor,Mail,22331.0,111657.0,ok
+15687,Triumphant Shield,UNCOMMON,Armor,Shield,32493.0,162469.0,ok
 15693,Grand Shoulders,UNCOMMON,Armor,Leather,14533.0,72665.0,ok
 15694,Merciless Greaves,UNCOMMON,Armor,Mail,13264.0,66322.0,ok
 15696,Ruined Tome,COMMON,Quest,Quest,0.0,0.0,ok
@@ -5905,6 +5923,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15986,Bonecaster's Star,UNCOMMON,Armor,Miscellaneous,10813.0,43254.0,ok
 15987,Astral Orb,UNCOMMON,Armor,Miscellaneous,10996.0,43985.0,ok
 15988,Resplendent Orb,UNCOMMON,Armor,Miscellaneous,12471.0,49885.0,ok
+15989,Eternal Rod,UNCOMMON,Armor,Miscellaneous,12498.0,49995.0,ok
 15990,Enduring Shield,UNCOMMON,Armor,Shield,6850.0,34252.0,ok
 15991,Warleader's Shield,UNCOMMON,Armor,Shield,29230.0,146151.0,ok
 15992,Dense Blasting Powder,COMMON,Trade Goods,Parts,250.0,1000.0,ok
@@ -6066,6 +6085,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18223,Serrated Petal,POOR,Miscellaneous,Junk,6142.0,24568.0,ok
 18224,Lasher Root,POOR,Miscellaneous,Junk,1728.0,6912.0,ok
 18225,Worn Running Shoes,POOR,Miscellaneous,Junk,140.0,560.0,ok
+18226,A Sealed Pact,POOR,Miscellaneous,Junk,408.0,1633.0,ok
 18227,Nubless Pacifier,POOR,Miscellaneous,Junk,248.0,995.0,ok
 18228,Autographed Picture of Tigule,POOR,Miscellaneous,Junk,2500.0,10000.0,ok
 18229,Nat Pagle's Guide to Extreme Anglin',POOR,Miscellaneous,Junk,790.0,3163.0,ok
@@ -6135,6 +6155,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18600,Tome of Arcane Brilliance,RARE,Recipe,Book,12000.0,48000.0,ok
 18610,Keen Machete,COMMON,Weapon,Sword,36.0,181.0,ok
 18611,Gnarlpine Leggings,COMMON,Armor,Leather,27.0,139.0,ok
+18612,Bloody Chain Boots,COMMON,Armor,Mail,34.0,171.0,ok
 18631,Truesilver Transformer,COMMON,Trade Goods,Parts,3000.0,12000.0,ok
 18637,Major Recombobulator,UNCOMMON,Armor,Miscellaneous,600.0,2400.0,ok
 18638,Hyper-Radiant Flame Reflector,RARE,Armor,Miscellaneous,12500.0,50000.0,ok
@@ -6196,6 +6217,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19051,Girdle of the Dawn,RARE,Armor,Plate,9365.0,46827.0,ok
 19052,Dawn Treaders,RARE,Armor,Leather,17621.0,88105.0,ok
 19056,Argent Boots,RARE,Armor,Cloth,12941.0,64705.0,ok
+19057,Gloves of the Dawn,RARE,Armor,Plate,11606.0,58031.0,ok
 19058,Golden Mantle of the Dawn,RARE,Armor,Leather,21845.0,109227.0,ok
 19221,Darkmoon Special Reserve,COMMON,Consumable,Food & Drink,12.0,50.0,ok
 19227,Ace of Beasts,RARE,Quest,Quest,12500.0,50000.0,ok
@@ -6236,6 +6258,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19284,Eight of Portals,RARE,Quest,Quest,12500.0,50000.0,ok
 19291,Darkmoon Storage Box,COMMON,Container,Bag,25000.0,100000.0,ok
 19292,Last Month's Mutton,COMMON,Weapon,Mace,4022.0,20113.0,ok
+19295,Darkmoon Flower,COMMON,Armor,Miscellaneous,750.0,3000.0,ok
 19440,Powerful Anti-Venom,COMMON,Consumable,Other,500.0,2000.0,ok
 19441,Huge Venom Sac,COMMON,Trade Goods,Other,1500.0,6000.0,ok
 19483,Peeling the Onion,COMMON,Miscellaneous,Junk,0.0,0.0,ok
@@ -6249,6 +6272,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19938,Heavy Scorpid Leg,POOR,Miscellaneous,Junk,580.0,2320.0,ok
 20015,Elder Raptor Feathers,POOR,Miscellaneous,Junk,1658.0,6632.0,ok
 20016,Trophy Raptor Skull,POOR,Miscellaneous,Junk,3635.0,14540.0,ok
+20030,Pet Rock,POOR,Miscellaneous,Junk,1580.0,6321.0,ok
 20074,Heavy Crocolisk Stew,COMMON,Consumable,Food & Drink,300.0,1200.0,ok
 20075,Recipe: Heavy Crocolisk Stew,COMMON,Recipe,Cooking,500.0,2000.0,ok
 20295,Blue Dragonscale Leggings,RARE,Armor,Mail,31083.0,155418.0,ok
@@ -6632,6 +6656,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 252580,Supple Scorpid Leggings,UNCOMMON,Armor,Mail,0.0,0.0,ok
 252581,Charged Scorpid Helm,UNCOMMON,Armor,Mail,0.0,0.0,ok
 252582,Supple Scorpid Bracers,UNCOMMON,Armor,Mail,0.0,0.0,ok
+252583,Charged Scorpid Shoulders,UNCOMMON,Armor,Mail,0.0,0.0,ok
 252592,Supple Scorpid Shoulders,UNCOMMON,Armor,Mail,0.0,0.0,ok
 252593,Charged Scorpid Bracers,UNCOMMON,Armor,Mail,0.0,0.0,ok
 252594,Heavy Scorpid Boots,UNCOMMON,Armor,Mail,0.0,0.0,ok
@@ -6722,6 +6747,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 252914,Pattern: Supple Scorpid Leggings,UNCOMMON,Recipe,Leatherworking,3000.0,12000.0,ok
 252915,Pattern: Charged Scorpid Helm,UNCOMMON,Recipe,Leatherworking,3000.0,12000.0,ok
 252916,Pattern: Supple Scorpid Bracers,UNCOMMON,Recipe,Leatherworking,4000.0,16000.0,ok
+252917,Pattern: Charged Scorpid Shoulders,UNCOMMON,Recipe,Leatherworking,4000.0,16000.0,ok
 252918,Pattern: Stalker's Mail Gauntlets,RARE,Recipe,Leatherworking,4000.0,16000.0,ok
 252919,Pattern: Skycaller's Mail Gauntlets,RARE,Recipe,Leatherworking,4000.0,16000.0,ok
 252920,Pattern: Skirmisher's Mail Gauntlets,RARE,Recipe,Leatherworking,4000.0,16000.0,ok
@@ -7247,6 +7273,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 277062,,,,,,,http404
 277063,,,,,,,http404
 277065,,,,,,,http404
+277066,,,,,,,http404
 277067,,,,,,,http404
 277068,,,,,,,http404
 277069,,,,,,,http404
@@ -7369,6 +7396,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 282088,,,,,,,http404
 282094,,,,,,,http404
 282097,,,,,,,http404
+282550,,,,,,,http404
 282551,,,,,,,http404
 282555,,,,,,,http404
 282556,,,,,,,http404
@@ -7397,7 +7425,9 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 283259,,,,,,,http404
 283361,,,,,,,http404
 283389,Skonk's List,COMMON,Quest,Quest,0.0,0.0,ok
+283460,,,,,,,http404
 283471,,,,,,,http404
+283473,,,,,,,http404
 283480,,,,,,,http404
 283545,,,,,,,http404
 284040,,,,,,,http404
@@ -7410,6 +7440,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 284066,,,,,,,http404
 284067,,,,,,,http404
 284070,,,,,,,http404
+284072,,,,,,,http404
 284104,,,,,,,http404
 284105,,,,,,,http404
 284154,,,,,,,http404
@@ -7421,12 +7452,14 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 284167,,,,,,,http404
 284173,,,,,,,http404
 284174,,,,,,,http404
+284177,,,,,,,http404
 284185,,,,,,,http404
 284187,,,,,,,http404
 284192,,,,,,,http404
 284193,,,,,,,http404
 284197,,,,,,,http404
 284199,,,,,,,http404
+284218,,,,,,,http404
 284228,,,,,,,http404
 284230,,,,,,,http404
 284262,,,,,,,http404
@@ -7471,6 +7504,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 285101,,,,,,,http404
 285102,,,,,,,http404
 285191,,,,,,,http404
+285192,,,,,,,http404
+285212,,,,,,,http404
 285253,,,,,,,http404
 285254,,,,,,,http404
 285255,,,,,,,http404
@@ -7482,6 +7517,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 285274,,,,,,,http404
 285282,,,,,,,http404
 285283,,,,,,,http404
+285351,,,,,,,http404
 285362,,,,,,,http404
 286152,Plated Armorfish,COMMON,Consumable,Food & Drink,8.0,32.0,ok
 286265,Alleria's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
