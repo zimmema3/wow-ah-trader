@@ -1348,6 +1348,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3737,Recipe: Soothing Turtle Bisque,COMMON,Recipe,Cooking,550.0,2200.0,ok
 3740,Decapitating Sword,UNCOMMON,Weapon,Sword,2452.0,12262.0,ok
 3745,Rune of Opening,COMMON,Quest,Quest,0.0,0.0,ok
+3766,Gryphon Feather Quill,POOR,Miscellaneous,Junk,30.0,120.0,ok
 3767,Fine Parchment,POOR,Miscellaneous,Junk,23.0,95.0,ok
 3769,Broken Wand,POOR,Miscellaneous,Junk,13.0,55.0,ok
 3770,Mutton Chop,COMMON,Consumable,Food & Drink,25.0,500.0,ok
@@ -1913,6 +1914,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 4757,Cracked Egg Shells,POOR,Miscellaneous,Junk,4.0,19.0,ok
 4765,Enamelled Broadsword,UNCOMMON,Weapon,Sword,575.0,2877.0,ok
 4766,Feral Blade,UNCOMMON,Weapon,Sword,481.0,2407.0,ok
+4767,Coppercloth Gloves,UNCOMMON,Armor,Cloth,139.0,695.0,ok
 4771,Harvest Cloak,UNCOMMON,Armor,Cloth,264.0,1324.0,ok
 4775,Cracked Bill,POOR,Miscellaneous,Junk,28.0,115.0,ok
 4776,Ruffled Feather,POOR,Miscellaneous,Junk,41.0,165.0,ok
@@ -6199,6 +6201,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18487,Pattern: Mooncloth Robe,COMMON,Recipe,Tailoring,10000.0,40000.0,ok
 18504,Girdle of Insight,RARE,Armor,Leather,14126.0,70634.0,ok
 18506,Mongoose Boots,RARE,Armor,Leather,21340.0,106702.0,ok
+18508,Swift Flight Bracers,RARE,Armor,Mail,17194.0,85970.0,ok
 18509,Chromatic Cloak,EPIC,Armor,Cloth,23006.0,115033.0,ok
 18510,Hide of the Wild,EPIC,Armor,Cloth,20889.0,104449.0,ok
 18511,Shifting Cloak,EPIC,Armor,Cloth,20971.0,104855.0,ok
