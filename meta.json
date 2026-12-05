@@ -2,7 +2,6 @@
   "ruleset_id": 1,
   "houses": {
     "alliance": 110,
-    "horde": 113,
     "blackwater": 116
   },
   "realm_names": [
@@ -13,7 +12,7 @@
     "horde": "Sat, 5 Dec 2026 11:18:11 GMT",
     "blackwater": "Sat, 5 Dec 2026 11:17:43 GMT"
   },
-  "last_run": "2026-12-05T11:42:31.931002+00:00",
+  "last_run": "2026-12-05T12:11:49.369991+00:00",
   "last_snapshot": "2026-12-05T11:00:00+00:00",
   "snapshots": 2
 }
