@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -93,6 +94,35 @@ jobs:
             python -m ahtrader --store demo_store demo --days 21
             python -m ahtrader --store demo_store report --site site --demo
           fi
+
+      # E-mail alert: new opportunity above [alerts] min_profit -> GitHub issue -> GitHub e-mails the owner
+      - name: Restore alert state
+        uses: actions/cache/restore@v4
+        with:
+          path: alerts_state
+          key: alerts-${{ github.run_id }}
+          restore-keys: alerts-
+
+      - name: Alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m ahtrader alerts --site site --state-file alerts_state/alerted.json --out alert.md
+          if [ -f alert.md ]; then
+            gh label create alert --color f47230 --description "AH Trader e-mail alert" --force >/dev/null
+            # keep only the newest alert open
+            for n in $(gh issue list --label alert --state open --json number -q '.[].number'); do
+              gh issue close "$n" >/dev/null
+            done
+            gh issue create --title "$(cat alert.title)" --body-file alert.md --label alert               --assignee "${{ github.repository_owner }}"
+          fi
+
+      - name: Save alert state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: alerts_state
+          key: alerts-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

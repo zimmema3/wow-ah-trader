@@ -58,6 +58,14 @@ snipe_exclude = [5530]       # 5530 Blinding Powder – vendor ho na Forever odm
 snipe_suspect_hours = 6
 min_history_hours = 24       # bez aspoň tolika snapshotů se item nehodnotí
 
+[alerts]
+# E-mail (přes GitHub issue), když se objeví obchod se ziskem aspoň min_profit.
+# Stejná příležitost se znovu pošle nejdřív za 24 h.
+enabled = true
+min_profit = 5000            # 50s
+# které aukce hlídat (prázdné = jako [houses] shown)
+houses = []
+
 [storage]
 hourly_days = 21             # hodinová data držet tolik dní, pak sloučit na denní
 analysis_days = 14           # kolik dní historie číst pro report

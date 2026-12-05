@@ -36,6 +36,11 @@ def main(argv=None) -> int:
     r.add_argument("--site", default="site")
     r.add_argument("--demo", action="store_true", help="mark the dashboard as demo data")
 
+    al = sub.add_parser("alerts", help="write new big opportunities as Markdown (for an e-mailed issue)")
+    al.add_argument("--site", default="site")
+    al.add_argument("--state-file", default="alerts_state/alerted.json")
+    al.add_argument("--out", default="alert.md")
+
     sub.add_parser("compact", help="merge old hourly files into daily ones")
     sub.add_parser("items", help="fetch names + vendor prices for items in the store (API)")
 
@@ -122,6 +127,12 @@ def main(argv=None) -> int:
         print(f"Report: {len(data.get('deals', []))} deals, {len(data.get('arbitrage', []))} arbitrage, "
               f"{len(data.get('snipes', {}).get('snipes', []))} snipes, "
               f"prediction={data.get('prediction', {}).get('status')}")
+        return 0
+
+    if args.cmd == "alerts":
+        from .alerts import run
+        n = run(cfg, Path(args.site), Path(args.state_file), Path(args.out))
+        print(f"{n} new alerts")
         return 0
 
     if args.cmd == "compact":

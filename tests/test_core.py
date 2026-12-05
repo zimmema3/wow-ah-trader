@@ -206,3 +206,22 @@ def test_liquidity_and_supply(cfg):
     liq = liquidity(st)
     sold, qty, mn, med = liq["alliance:10"]
     assert sold == 24 and qty == 100 and mn == 1000
+
+
+def test_alerts(tmp_path, cfg):
+    import json
+    from ahtrader.alerts import run
+    site = tmp_path / "site"; site.mkdir()
+    data = {"meta": {"last_ts": "2026-12-05T13:00:00+00:00"},
+            "snipes": {"snipes": [
+                {"house": "alliance", "item_id": 1, "name": "Big", "qty": 1, "buyout": 100, "vendor_total": 9000, "profit": 8900},
+                {"house": "alliance", "item_id": 2, "name": "Small", "qty": 1, "buyout": 100, "vendor_total": 200, "profit": 100},
+                {"house": "horde", "item_id": 3, "name": "Horde", "qty": 1, "buyout": 100, "vendor_total": 9000, "profit": 8900},
+                {"house": "alliance", "item_id": 4, "name": "Sus", "qty": 1, "buyout": 1, "vendor_total": 9000, "profit": 8999, "suspect": True}]},
+            "deals": [], "arbitrage": []}
+    (site / "data.json").write_text(json.dumps(data), encoding="utf-8")
+    out, state = tmp_path / "alert.md", tmp_path / "st" / "a.json"
+    assert run(cfg, site, state, out) == 1
+    body = out.read_text(encoding="utf-8")
+    assert "Big" in body and "Small" not in body and "Horde" not in body and "Sus" not in body
+    assert run(cfg, site, state, out) == 0 and not out.exists()   # no repeat
