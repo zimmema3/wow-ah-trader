@@ -62,7 +62,7 @@ def item_stats(df: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
     st = st.join(items[["name", "quality", "item_class", "item_subclass", "sell_price"]], on="item_id")
     st["name"] = st["name"].fillna("").astype(str)
     st.loc[st["name"].isin(["", "nan"]), "name"] = "item " + st["item_id"].astype(str)
-    st["sell_price"] = st["sell_price"].fillna(0)
+    st["sell_price"] = pd.to_numeric(st["sell_price"], errors="coerce").fillna(0)
     return st
 
 

@@ -8,6 +8,10 @@ on:
         description: "Extra namespace flavour k vyzkoušení (např. forever)"
         required: false
         default: ""
+      item:
+        description: "Volitelně: 'NAMESPACE ITEM_ID' pro test vendor ceny itemu"
+        required: false
+        default: ""
       probe:
         description: "Volitelně: 'NAMESPACE REALM_ID HOUSE_ID' pro stažení ukázky aukce"
         required: false
@@ -32,8 +36,11 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           NS: ${{ inputs.ns }}
           PROBE: ${{ inputs.probe }}
+          ITEM: ${{ inputs.item }}
         run: |
-          if [ -n "$PROBE" ]; then
+          if [ -n "$ITEM" ]; then
+            python -m ahtrader discover --item $ITEM
+          elif [ -n "$PROBE" ]; then
             python -m ahtrader discover --probe $PROBE
           elif [ -n "$NS" ]; then
             python -m ahtrader discover --ns "$NS"
