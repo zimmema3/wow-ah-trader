@@ -52,7 +52,7 @@ deal_threshold = 0.75        # "pod trhem" = cena < 75 % 7denního mediánu
 sell_threshold = 1.20        # "prodávej" = cena > 120 % 7denního mediánu
 snipe_min_profit = 50        # vendor snipe: minimální zisk (50c)
 # Itemy, které API hlásí s vendor cenou, ale NPC je ve hře nekoupí (doplň ID z wowhead)
-snipe_exclude = [5530]       # 5530 Blinding Powder
+snipe_exclude = []           # např. [1234, 5678]
 # Kolik hodinových snapshotů za posledních 24 h smí item viset pod vendor cenou, než je "podezřelý"
 # (skutečný snipe někdo rychle vykoupí; když tam visí pořád, vendor ho asi nebere)
 snipe_suspect_hours = 6

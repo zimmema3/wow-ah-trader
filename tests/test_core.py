@@ -183,6 +183,7 @@ def test_snipe_exclude_and_suspect(cfg):
     items = pd.DataFrame([{"item_id": 10, "sell_price": 100}, {"item_id": 5530, "sell_price": 125}]).set_index("item_id")
     df = _history({"alliance": (10, 50, 50)}, hours=10)       # 10 h below vendor price -> suspect
     sn = [{"item_id": 10, "house": "alliance"}, {"item_id": 5530, "house": "alliance"}]
+    cfg.raw["strategy"]["snipe_exclude"] = [5530]
     out = _mark_snipes(sn, df, items, cfg)
     assert [s["item_id"] for s in out] == [10]
     assert out[0]["suspect"] and out[0]["hours_below"] == 10
