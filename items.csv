@@ -613,6 +613,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2145,Cuirboulli Gloves,COMMON,Armor,Leather,529.0,2648.0,ok
 2146,Cuirboulli Pants,COMMON,Armor,Leather,961.0,4809.0,ok
 2148,Polished Scale Belt,COMMON,Armor,Mail,581.0,2907.0,ok
+2149,Polished Scale Boots,COMMON,Armor,Mail,879.0,4397.0,ok
 2150,Polished Scale Bracers,COMMON,Armor,Mail,586.0,2930.0,ok
 2151,Polished Scale Gloves,COMMON,Armor,Mail,588.0,2941.0,ok
 2152,Polished Scale Leggings,COMMON,Armor,Mail,1181.0,5906.0,ok
@@ -811,6 +812,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2532,Morning Star,COMMON,Weapon,Mace,10521.0,52608.0,ok
 2533,War Maul,COMMON,Weapon,Mace,12221.0,61107.0,ok
 2534,Rondel,COMMON,Weapon,Dagger,9086.0,45431.0,ok
+2535,War Staff,COMMON,Weapon,Staff,12311.0,61556.0,ok
 2546,Royal Frostmane Girdle,UNCOMMON,Armor,Mail,55.0,276.0,ok
 2549,Staff of the Shade,RARE,Weapon,Staff,5016.0,25082.0,ok
 2553,Recipe: Elixir of Minor Agility,UNCOMMON,Recipe,Alchemy,25.0,100.0,ok
@@ -1156,6 +1158,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3290,Ancestral Gloves,COMMON,Armor,Cloth,48.0,241.0,ok
 3291,Ancestral Woollies,UNCOMMON,Armor,Cloth,202.0,1013.0,ok
 3292,Ancestral Tunic,UNCOMMON,Armor,Cloth,203.0,1016.0,ok
+3293,Deadman Cleaver,COMMON,Weapon,Axe,11.0,58.0,ok
 3295,Deadman Blade,COMMON,Weapon,Sword,10.0,54.0,ok
 3296,Deadman Dagger,COMMON,Weapon,Dagger,10.0,54.0,ok
 3299,Fractured Canine,POOR,Miscellaneous,Junk,48.0,195.0,ok
@@ -4293,6 +4296,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12776,Enchanted Battlehammer,RARE,Weapon,Mace,48124.0,240624.0,ok
 12777,Blazing Rapier,RARE,Weapon,Sword,38648.0,193242.0,ok
 12783,Heartseeker,RARE,Weapon,Dagger,58215.0,291079.0,ok
+12784,Arcanite Reaper,RARE,Weapon,Axe,73036.0,365181.0,ok
 12792,Volcanic Hammer,UNCOMMON,Weapon,Mace,39255.0,196279.0,ok
 12794,Masterwork Stormhammer,RARE,Weapon,Mace,56304.0,281520.0,ok
 12799,Large Opal,UNCOMMON,Trade Goods,Other,7000.0,28000.0,ok
@@ -6328,6 +6332,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19291,Darkmoon Storage Box,COMMON,Container,Bag,25000.0,100000.0,ok
 19292,Last Month's Mutton,COMMON,Weapon,Mace,4022.0,20113.0,ok
 19295,Darkmoon Flower,COMMON,Armor,Miscellaneous,750.0,3000.0,ok
+19305,Pickled Kodo Foot,COMMON,Consumable,Food & Drink,25.0,500.0,ok
 19440,Powerful Anti-Venom,COMMON,Consumable,Other,500.0,2000.0,ok
 19441,Huge Venom Sac,COMMON,Trade Goods,Other,1500.0,6000.0,ok
 19483,Peeling the Onion,COMMON,Miscellaneous,Junk,0.0,0.0,ok
@@ -7468,6 +7473,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 282003,,,,,,,http404
 282004,,,,,,,http404
 282009,,,,,,,http404
+282010,,,,,,,http404
 282012,,,,,,,http404
 282014,,,,,,,http404
 282019,,,,,,,http404
