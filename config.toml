@@ -57,5 +57,7 @@ max_new_per_run = 1500       # kolik nových itemů (vendor ceny) stáhnout za j
 [predict]
 horizon_hours = 24
 min_days = 10                # pod tolik dní historie se model netrénuje
-# Podkategorie Trade Goods, které se predikují (základní suroviny)
+# Základní suroviny = celé třídy itemů (Classic API dává rudy, byliny i látky pod "Trade Goods")
+classes = ["Trade Goods"]
+# + případně konkrétní podkategorie
 subclasses = ["Cloth", "Leather", "Metal & Stone", "Herb", "Elemental", "Enchanting", "Meat"]

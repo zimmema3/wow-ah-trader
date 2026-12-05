@@ -19,6 +19,15 @@ FEATURES = [
 ]
 
 
+def material_ids(items: pd.DataFrame, cfg: Config) -> set[int]:
+    """Basic materials: whole item classes (e.g. Trade Goods) or listed subclasses."""
+    if items.empty:
+        return set()
+    pc = cfg["predict"]
+    mask = items["item_subclass"].isin(pc.get("subclasses", [])) | items["item_class"].isin(pc.get("classes", []))
+    return {int(i) for i in items.index[mask]}
+
+
 def _features(g: pd.DataFrame, horizon: int) -> pd.DataFrame:
     g = g.set_index("ts").sort_index()
     idx = pd.date_range(g.index.min(), g.index.max(), freq="h")
@@ -53,8 +62,7 @@ def predict(df: pd.DataFrame, items: pd.DataFrame, cfg: Config) -> dict:
     if days < pc["min_days"]:
         return {"status": "not_enough_data", "days": round(days, 1), "min_days": pc["min_days"]}
 
-    sub = items[items["item_subclass"].isin(pc["subclasses"])] if not items.empty else items
-    ids = set(int(i) for i in sub.index)
+    ids = material_ids(items, cfg)
     d = df[df["item_id"].isin(ids)]
     if d.empty:
         return {"status": "no_materials"}

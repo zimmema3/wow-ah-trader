@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import analyze
 from .config import Config
-from .predict import predict
+from .predict import material_ids, predict
 from .store import Store
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "site_template" / "index.html"
@@ -50,8 +50,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             s["name"] = names.get(s["item_id"], f"item {s['item_id']}")
 
         # watchlist for timing + charts: liquid basic materials and everything in a table
-        mats = set(items.index[items["item_subclass"].isin(cfg["predict"]["subclasses"])]) \
-            if not items.empty else set()
+        mats = material_ids(items, cfg)
         liquid = st[(st["n_obs"] >= 24) & (st["daily_sold"].fillna(0) >= cfg.strategy["min_daily_sold"])]
         watch = [(r.house, int(r.item_id)) for r in liquid.itertuples() if int(r.item_id) in mats]
         keys = list(dict.fromkeys(

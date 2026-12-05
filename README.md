@@ -1,74 +1,102 @@
 # AH Trader – WoW Forever (EU)
 
-Automatická analýza aukce pro obchodování: **co koupit, kde a kdy prodat**.
-Jen čte data přes oficiální Blizzard API, nakupuje a prodává se ručně.
+Analýza aukce pro obchodování: **co koupit, kde a kdy prodat**.
+Data se jen čtou a nakupuje i prodává se ručně.
 
-- **Data:** GitHub Actions každou hodinu stáhne snapshot aukcí Aliance, Hordy a Blackwater.
-  Ukládá souhrn za item a hodinu na větev `data` a nic se neinstaluje ani nehraje.
-- **Vendor snipe:** aukce levnější, než kolik za item dá NPC.
-- **Nákup:** item je výrazně pod svým 7denním mediánem.
-- **Prodej:** cena je teď výrazně nad mediánem.
-- **Arbitráž:** rozdíly mezi aukcemi. Trasy přes Hordu jsou označené, protože potřebují hordský alt.
-- **Časy:** heatmapa den × hodina, kdy je trh levný a kdy drahý.
-- **Predikce:** ML model (gradient boosting) na ceny surovin za 24 h.
-  Zobrazí se až po 10 dnech dat a poctivě ukazuje, jestli je lepší než odhad „beze změny“.
-- **Zisk** = prodej × (1 − cut) − nákup − deposit × (1 − šance na prodej).
-  Cut je 5 % na frakční aukci a 15 % na Blackwater.
-- **Výstup:** dashboard na GitHub Pages a shopping listy pro Auctionator.
+**Dashboard:** https://zimmema3.github.io/wow-ah-trader/
 
-## Nastavení API (jednou)
+## Jak to funguje
 
-1. Na <https://develop.battle.net/access/clients> vytvoř klienta. Redirect URL může být cokoliv, třeba `http://localhost`.
-2. Ulož klíče do GitHubu:
+1. Ve hře pustíš v **Auctionatoru full scan** a dáš `/reload` nebo se odhlásíš.
+2. **Watcher** na herním PC si všimne, že se změnil `Auctionator.lua`. Ceny načte a pushne je na GitHub (větev `data`).
+   Při prvním importu převezme i historii, kterou má Auctionator uloženou (cca 3 týdny po dnech).
+3. **GitHub Actions** (každých 30 min) doplní z oficiálního Blizzard API názvy itemů a vendor ceny a přestaví dashboard.
+
+Skenuj na **všech aukcích, které chceš sledovat**:
+- alianční aukce (Stormwind, Ironforge, Darnassus),
+- **Blackwater** (Booty Bay, Gadgetzan, Everlook),
+- hordská aukce, pokud máš hordský alt.
+
+Auctionator ukládá každou aukci zvlášť a watcher je pozná podle názvu (Alliance, Horde, Neutral).
+
+> Proč ne rovnou API? Blizzard API pro Forever žádný namespace nemá. U Classic realmů vrací
+> jen seznam aukcí, ale samotné aukce s cenami vrací 404 (ověřeno 5. 12. 2026).
+> Kdyby to Blizzard zapnul, stačí v `config.toml` nastavit `[source] mode = "api"`
+> a sběr poběží sám každou hodinu.
+
+## Co dashboard ukazuje
+
+- **Vendor snipe:** item je na aukci levnější, než kolik za něj dá NPC.
+- **Nákup:** cena je výrazně pod 7denním mediánem.
+- **Prodej:** cena je výrazně nad mediánem, dobrá chvíle vystavit.
+- **Arbitráž:** rozdíl cen mezi Aliancí, Blackwater a Hordou. Trasy přes Hordu jsou označené „horda alt“.
+- **Časy:** kdy je trh levný a kdy drahý (den × hodina).
+  S daty z Auctionatoru je to jen tak přesné, jak často a v jakou dobu skenuješ.
+- **Predikce:** ML model (gradient boosting) na ceny surovin.
+  Ukáže se, až je dost dat, a zároveň ukazuje, jestli je lepší než odhad „beze změny“.
+- **Auctionator:** shopping listy k importu.
+
+Zisk = prodej × (1 − cut) − nákup − deposit × (1 − šance na prodej).
+Cut je 5 % na frakční aukci a 15 % na Blackwater.
+
+## Instalace na herním PC
+
+1. Nainstaluj **Python 3.12+** (https://www.python.org/downloads/, při instalaci zaškrtni *Add python.exe to PATH*)
+   a **Git** (https://git-scm.com/download/win).
+2. V příkazové řádce:
    ```
-   gh secret set BLIZZARD_CLIENT_ID
-   gh secret set BLIZZARD_CLIENT_SECRET
+   git clone https://github.com/zimmema3/wow-ah-trader.git
+   cd wow-ah-trader
+   pip install -r requirements.txt
+   python -m ahtrader inspect
    ```
-   Lokálně je dej do `.env` (vzor je v `.env.example`). **Nikam je necommituj.**
-3. Spusť **Actions → discover → Run workflow**. V Summary uvidíš, které namespace a realmy API vrací,
-   a ID aukcí. Podle toho uprav `config.toml` (`dynamic_namespace`, `static_namespace`,
-   `connected_realm_id` / `realm_match`).
-4. Spusť **Actions → collect → Run workflow**. Pak už to běží samo každou hodinu.
+   `inspect` najde `Auctionator.lua` a vypíše, jaké aukce a kolik itemů v něm jsou.
+   Když ho nenajde, doplň v `config.toml` do `[addon] wow_path` složku hry, například
+   `C:/Program Files (x86)/World of Warcraft/_classic_era_`.
+3. Spusť **`start_watcher.bat`** (dvojklik). Při prvním pushi se Git zeptá na přihlášení ke GitHubu.
+   Watcher nech běžet, zatímco hraješ.
+   Aby se spouštěl sám: zástupce na `start_watcher.bat` dej do složky `shell:startup`.
 
-Dokud nejsou reálná data, dashboard ukazuje **DEMO** (simulovaný trh).
+Jednorázový import bez watcheru: `python -m ahtrader import`.
 
-## Lokálně
+## API klíče
 
-```
-pip install -r requirements.txt
-python -m ahtrader discover                 # najde namespace / realm / aukce
-python -m ahtrader collect                  # jeden snapshot do ./store
-python -m ahtrader report                   # dashboard do ./site
-python -m ahtrader --store demo_store demo  # simulovaná data na vyzkoušení
-python -m pytest -q
-```
-
-Kdo chce data z GitHubu: `git clone -b data --depth 1 <repo> store`.
+Jsou uložené jen jako GitHub Secrets (`BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`) a používají je jen Actions.
+Na herním PC je nepotřebuješ. Pro lokální spouštění příkazů `items` a `discover` je dej do `.env`
+(vzor je v `.env.example`). **Nikdy je necommituj.**
 
 ## Ladění
 
-- **Deposit:** sazby v `config.toml` (`deposit_rate`) nejsou pro Forever ověřené.
-  Porovnej je s částkou, kterou hra ukáže při vystavení, a uprav je.
-- **Prahy** (`min_roi`, `deal_threshold`, `min_daily_sold` …) jsou v `[strategy]`.
-- **`has_horde_alt = true`**, až budeš mít hordskou postavu.
+- `[strategy]` v `config.toml`: prahy (`min_roi`, `deal_threshold`, `min_daily_sold` …),
+  a `has_horde_alt = true`, až budeš mít hordskou postavu.
+- `deposit_rate`: neověřené. Porovnej se zálohou, kterou ukáže hra při vystavení.
+- Auctionator neukládá prodeje. Obrat se proto odhaduje jako 25 % nabízeného množství za den.
 
-## Data
+## Příkazy
 
-| Cesta (větev `data`) | Obsah |
+```
+python -m ahtrader inspect     # struktura Auctionator.lua
+python -m ahtrader import      # jednorázový import + push
+python -m ahtrader watch       # sleduj soubor, importuj a pushuj po každém /reload
+python -m ahtrader items       # názvy + vendor ceny z API (běží v Actions)
+python -m ahtrader report      # dashboard do ./site
+python -m ahtrader discover    # otestuj Blizzard API (namespace, realmy, aukce)
+python -m ahtrader --store demo_store demo   # simulovaná data
+python -m pytest -q
+```
+
+## Data (větev `data`)
+
+| Cesta | Obsah |
 |---|---|
-| `hourly/YYYY/MM/DD/HH.csv.gz` | souhrn za item a aukci: min, tržní cena, medián, kusy, odhad prodaných |
-| `daily/YYYY-MM.csv.gz` | denní souhrny starších dat (po `hourly_days`) |
-| `items.csv` | katalog itemů s vendor cenou |
-| `latest/snipes.json` | vendor snipy z posledního snapshotu |
+| `hourly/YYYY/MM/DD/HH.csv.gz` | ceny za item a aukci v daném čase (min, tržní, medián, kusy) |
+| `daily/YYYY-MM.csv.gz` | denní souhrny starších dat |
+| `items.csv` | názvy itemů a vendor ceny |
 
-Workflow **compact** jednou týdně sloučí stará hodinová data na denní a historii větve `data`
-zkrátí na jeden commit. Díky tomu repo neroste donekonečna.
-
-„Prodané kusy“ jsou odhad: aukce, která zmizela a měla ještě víc než 2 h do konce, se počítá jako prodaná.
-Zrušené aukce od prodaných odlišit nejde.
+Workflow **compact** jednou týdně sloučí stará hodinová data na denní a zkrátí historii větve `data`.
 
 ## Pravidla
 
-- Jen čtení přes oficiální API.
+- Jen čtení dat (scan v Auctionatoru, oficiální API).
 - Žádní boti ani automatické nákupy.
 - Gold se neprodává za skutečné peníze.
