@@ -24,6 +24,7 @@ def main(argv=None) -> int:
 
     d = sub.add_parser("discover", help="find namespaces / realms / auction houses")
     d.add_argument("--ns", action="append", default=[], help="extra namespace flavour to try")
+    d.add_argument("--forever", type=int, metavar="RULESET", help="probe WoW: Forever ruleset endpoints")
     d.add_argument("--item", nargs=2, metavar=("NAMESPACE", "ITEM_ID"), help="fetch one item")
     d.add_argument("--probe", nargs=3, metavar=("NAMESPACE", "REALM", "HOUSE"),
                    help="download one auction house and print a sample")
@@ -97,7 +98,10 @@ def main(argv=None) -> int:
             return 0
         if args.cmd == "discover":
             from .discover import discover, probe_auctions
-            if args.item:
+            if args.forever:
+                from .discover import discover_forever
+                print(discover_forever(api, cfg.api["region"], args.forever))
+            elif args.item:
                 r = api.get(f"/data/wow/item/{int(args.item[1])}", args.item[0])
                 print(f"HTTP {r.status}", {k: (r.data or {}).get(k) for k in ("name", "sell_price", "purchase_price", "quality", "item_subclass")})
             elif args.probe:

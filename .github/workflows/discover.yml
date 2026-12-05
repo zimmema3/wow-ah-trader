@@ -8,6 +8,10 @@ on:
         description: "Extra namespace flavour k vyzkoušení (např. forever)"
         required: false
         default: ""
+      forever:
+        description: "Forever ruleset id (1 = PvP, 2 = Normal, 3 = RP, 15 = RP PvP)"
+        required: false
+        default: "1"
       item:
         description: "Volitelně: 'NAMESPACE ITEM_ID' pro test vendor ceny itemu"
         required: false
@@ -37,8 +41,11 @@ jobs:
           NS: ${{ inputs.ns }}
           PROBE: ${{ inputs.probe }}
           ITEM: ${{ inputs.item }}
+          FOREVER: ${{ inputs.forever }}
         run: |
-          if [ -n "$ITEM" ]; then
+          if [ -n "$FOREVER" ] && [ -z "$ITEM$PROBE$NS" ]; then
+            python -m ahtrader discover --forever "$FOREVER"
+          elif [ -n "$ITEM" ]; then
             python -m ahtrader discover --item $ITEM
           elif [ -n "$PROBE" ]; then
             python -m ahtrader discover --probe $PROBE

@@ -69,3 +69,40 @@ def probe_auctions(api: Blizzard, namespace: str, realm: int, house: int) -> str
     auctions = res.data.get("auctions", [])
     sample = auctions[:3]
     return f"{len(auctions)} auctions, Last-Modified={res.last_modified}\nsample: {sample}"
+
+
+def discover_forever(api: Blizzard, region: str, ruleset: int = 1, sample_item: int = 2770) -> str:
+    """Probe the WoW: Forever ruleset-based endpoints."""
+    dyn = f"dynamic-forever-{region}"
+    lines = [f"# AH Trader – Forever discover ({region})", ""]
+    idx = api.get("/data/wow/ruleset/index", dyn)
+    lines.append(f"- ruleset index: HTTP {idx.status}")
+    for r in (idx.data or {}).get("rulesets", []) or []:
+        lines.append(f"  - {r.get('id')}: {_name(r.get('name'))}")
+    det = api.get(f"/data/wow/ruleset/{ruleset}", dyn)
+    lines.append(f"- ruleset {ruleset}: HTTP {det.status} name={_name((det.data or {}).get('name'))}")
+    ah = api.get(f"/data/wow/ruleset/{ruleset}/auctions/", dyn)
+    lines.append(f"- auctions index: HTTP {ah.status}")
+    for h in (ah.data or {}).get("auctions", []) or []:
+        lines.append(f"  - {h.get('id')}: {_name(h.get('name'))} key={h.get('key')}")
+    for hid in (110, 113, 116):
+        a = api.get(f"/data/wow/ruleset/{ruleset}/auctions/{hid}", dyn)
+        items = (a.data or {}).get("auctions") or []
+        c = api.get(f"/data/wow/ruleset/{ruleset}/auctions/{hid}/commodities", dyn)
+        com = (c.data or {}).get("auctions") or []
+        lines.append(f"- house {hid} ({_name((a.data or {}).get('name'))}): items HTTP {a.status} n={len(items)} "
+                     f"LM={a.last_modified}; commodities HTTP {c.status} n={len(com)}")
+        if items:
+            lines.append(f"  item sample: {items[0]}")
+        if com:
+            lines.append(f"  commodity sample: {com[0]}")
+    for ns in (f"static-forever-{region}", f"static-classic1x-{region}"):
+        it = api.get(f"/data/wow/item/{sample_item}", ns)
+        d = it.data or {}
+        lines.append(f"- item {sample_item} in {ns}: HTTP {it.status} name={_name(d.get('name'))} sell_price={d.get('sell_price')}")
+    report = "\n".join(lines)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(report + "\n")
+    return report
