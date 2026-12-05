@@ -1,0 +1,53 @@
+# AH Trader – konfigurace
+# Ceny jsou vždy v copperech (1g = 10000c, 1s = 100c).
+
+[api]
+region = "eu"
+locale = "en_GB"
+# Namespace pro WoW Forever zatím není oficiálně zdokumentovaný.
+# Spusť `python -m ahtrader discover` (nebo workflow "discover" na GitHubu)
+# a sem vlož ten, který vrátí data.
+dynamic_namespace = "dynamic-classic1x-eu"
+static_namespace = "static-classic1x-eu"
+# 0 = vyber automaticky první connected realm, jehož jméno obsahuje realm_match
+connected_realm_id = 0
+realm_match = "PvP"
+
+[houses]
+# ID aukcí z /auctions/index; 0 = autodetekce podle názvu (Alliance/Horde/Blackwater)
+alliance = 0
+horde = 0
+blackwater = 0
+
+[fees]
+# Aukční cut z prodejní ceny
+cut = { alliance = 0.05, horde = 0.05, blackwater = 0.15 }
+# Deposit = vendor cena × počet kusů × sazba (pro standardní délku aukce).
+# NEOVĚŘENO pro Forever – zkalibruj podle částky, kterou ukáže hra při vystavení.
+deposit_rate = { alliance = 0.15, horde = 0.15, blackwater = 0.75 }
+# O kolik podstřelit konkurenci při prodeji
+undercut = 0.01
+
+[strategy]
+# Máš postavu na Hordě? Ovlivní jen označení obchodů, data se sbírají vždy.
+has_horde_alt = false
+min_roi = 0.10               # minimální návratnost obchodu po poplatcích
+min_profit = 2000            # minimální zisk na obchod (20s)
+min_daily_sold = 5           # minimální odhadovaný počet prodaných kusů za den
+deal_threshold = 0.75        # "pod trhem" = cena < 75 % 7denního mediánu
+sell_threshold = 1.20        # "prodávej" = cena > 120 % 7denního mediánu
+snipe_min_profit = 50        # vendor snipe: minimální zisk (50c)
+min_history_hours = 24       # bez aspoň tolika snapshotů se item nehodnotí
+
+[storage]
+hourly_days = 45             # hodinová data držet tolik dní, pak sloučit na denní
+analysis_days = 14           # kolik dní historie číst pro report
+
+[items]
+max_new_per_run = 1500       # kolik nových itemů (vendor ceny) stáhnout za jeden běh
+
+[predict]
+horizon_hours = 24
+min_days = 10                # pod tolik dní historie se model netrénuje
+# Podkategorie Trade Goods, které se predikují (základní suroviny)
+subclasses = ["Cloth", "Leather", "Metal & Stone", "Herb", "Elemental", "Enchanting", "Meat"]

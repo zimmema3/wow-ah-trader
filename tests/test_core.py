@@ -1,0 +1,131 @@
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from ahtrader.analyze import arbitrage, deals, item_stats
+from ahtrader.collect import aggregate, classify_house, find_snipes
+from ahtrader.compact import compact
+from ahtrader.config import load_config
+from ahtrader.fees import break_even_markup, net_profit, sell_probability
+from ahtrader.store import Store
+
+ROOT = Path(__file__).resolve().parent.parent
+T0 = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+
+
+@pytest.fixture
+def cfg():
+    return load_config(ROOT / "config.toml")
+
+
+def auc(aid, item, qty, buyout, tl="LONG"):
+    return {"id": aid, "item": {"id": item}, "quantity": qty, "buyout": buyout, "time_left": tl}
+
+
+def test_aggregate_prices_and_outliers():
+    a = [auc(1, 10, 20, 2000), auc(2, 10, 20, 2200), auc(3, 10, 20, 2400), auc(4, 10, 1, 5)]  # 4 = fat finger
+    rows, state = aggregate(a, None, T0)
+    r = rows.set_index("item_id").loc[10]
+    assert r["min_unit"] == 5
+    assert r["qty"] == 61
+    assert r["median"] == 110
+    assert r["market"] == 100          # cheapest 15 % of clean qty, fat finger ignored
+    assert r["sold_qty"] == -1         # no previous state -> unknown
+    assert set(state["auctions"]) == {"1", "2", "3", "4"}
+
+
+def test_aggregate_sold_estimate():
+    prev_auctions = [auc(1, 10, 20, 2000, "LONG"), auc(2, 10, 5, 600, "SHORT"), auc(3, 11, 1, 50, "VERY_LONG")]
+    _, prev = aggregate(prev_auctions, None, T0)
+    rows, _ = aggregate([auc(5, 10, 20, 2100)], prev, T0 + timedelta(hours=1))
+    r = rows.set_index("item_id")
+    assert r.loc[10, "sold_qty"] == 20     # LONG auction vanished -> sold; SHORT one may have expired
+    assert r.loc[11, "sold_qty"] == 1      # sold out completely still gets a row
+    assert pd.isna(r.loc[11, "market"])
+    # a stale state (gap > 2.5 h) must not produce sales
+    rows, _ = aggregate([auc(5, 10, 20, 2100)], prev, T0 + timedelta(hours=5))
+    assert rows.set_index("item_id").loc[10, "sold_qty"] == -1
+
+
+def test_find_snipes():
+    a = [auc(1, 10, 5, 300), auc(2, 10, 5, 600), auc(3, 99, 1, 1)]
+    s = find_snipes(a, {10: 100}, min_profit=50)
+    assert [x["profit"] for x in s] == [200]
+
+
+def test_fees():
+    assert round(break_even_markup(0.05), 4) == 0.0526
+    assert round(break_even_markup(0.15), 4) == 0.1765
+    assert net_profit(100, 200, 0.05, 10, 0.5) == pytest.approx(200 * 0.95 - 100 - 5)
+    assert sell_probability(float("nan"), 10) == 0.5
+    assert 0.1 <= sell_probability(1, 1000) <= 0.95
+
+
+def test_classify_house():
+    assert classify_house("Alliance Auction House") == "alliance"
+    assert classify_house("Horde") == "horde"
+    assert classify_house("Blackwater Auction House") == "blackwater"
+    assert classify_house("Neutral") == "blackwater"
+
+
+def _history(house_prices: dict, hours=72, sold=10):
+    rows = []
+    for h in range(hours):
+        ts = T0 + timedelta(hours=h)
+        for house, (item, price, last_price) in house_prices.items():
+            p = last_price if h == hours - 1 else price
+            rows.append({"ts": ts, "house": house, "item_id": item, "min_unit": p, "market": p,
+                         "median": p, "qty": 100, "qty_near_min": 40, "auctions": 10, "sold_qty": sold})
+    return pd.DataFrame(rows)
+
+
+def _items():
+    return pd.DataFrame([{"item_id": 10, "name": "Iron Ore", "quality": "COMMON", "item_class": "Trade Goods",
+                          "item_subclass": "Metal & Stone", "sell_price": 100}]).set_index("item_id")
+
+
+def test_deals(cfg):
+    df = _history({"alliance": (10, 1000, 500)})
+    st = item_stats(df, _items())
+    d = deals(st, cfg)
+    assert len(d) == 1
+    assert d[0]["buy"] == 500 and d[0]["med7"] == 1000
+    assert d[0]["profit_unit"] > 0
+
+
+def test_arbitrage_respects_cut(cfg):
+    # 10 % spread from alliance to blackwater cannot cover the 15 % cut
+    df = _history({"alliance": (10, 1000, 1000), "blackwater": (10, 1100, 1100)})
+    assert arbitrage(item_stats(df, _items()), cfg) == []
+    # 60 % spread does
+    df = _history({"alliance": (10, 1000, 1000), "blackwater": (10, 1600, 1600)})
+    arb = arbitrage(item_stats(df, _items()), cfg)
+    assert [a["route"] for a in arb] == ["alliance>blackwater"]
+
+
+def test_store_roundtrip_and_compact(tmp_path, cfg):
+    store = Store(tmp_path)
+    old = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) - timedelta(days=60)
+    for h in range(3):
+        ts = old + timedelta(hours=h)
+        df = _history({"alliance": (10, 1000, 1000)}, hours=1).assign(ts=ts.isoformat())
+        store.write_hourly(ts, df)
+    assert len(store.hourly_files()) == 3
+    assert compact(cfg, store) == 3
+    assert store.hourly_files() == []
+    daily = store.load_daily()
+    assert len(daily) >= 1 and daily["snapshots"].sum() == 3
+
+
+def test_demo_end_to_end(tmp_path, cfg):
+    from ahtrader.demo import generate
+    from ahtrader.report import build
+    store = Store(tmp_path / "store")
+    generate(store, days=3)
+    data = build(cfg, store, tmp_path / "site", demo=True)
+    assert (tmp_path / "site" / "index.html").exists()
+    assert data["meta"]["snapshots_loaded"] > 60
+    assert data["prediction"]["status"] == "not_enough_data"
+    assert "heatmap" in data["timing"]

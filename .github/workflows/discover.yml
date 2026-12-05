@@ -1,0 +1,42 @@
+name: discover
+
+# Spusť ručně (Actions → discover → Run workflow). Výsledek je v Summary běhu.
+on:
+  workflow_dispatch:
+    inputs:
+      ns:
+        description: "Extra namespace flavour k vyzkoušení (např. forever)"
+        required: false
+        default: ""
+      probe:
+        description: "Volitelně: 'NAMESPACE REALM_ID HOUSE_ID' pro stažení ukázky aukce"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Discover
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          NS: ${{ inputs.ns }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          if [ -n "$PROBE" ]; then
+            python -m ahtrader discover --probe $PROBE
+          elif [ -n "$NS" ]; then
+            python -m ahtrader discover --ns "$NS"
+          else
+            python -m ahtrader discover
+          fi

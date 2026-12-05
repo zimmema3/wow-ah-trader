@@ -1,0 +1,41 @@
+name: compact
+
+# Jednou týdně: hodinová data starší než storage.hourly_days sloučí na denní
+# a historii větve `data` zkrátí na jeden commit, aby repo nerostlo donekonečna.
+on:
+  schedule:
+    - cron: "40 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: store
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m ahtrader --store store compact
+      - name: Squash data branch
+        working-directory: store
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan squashed
+          git add -A
+          git commit -q -m "data (squashed $(date -u +%Y-%m-%d))"
+          git push -q -f origin squashed:data

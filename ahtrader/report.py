@@ -1,0 +1,97 @@
+"""Builds the static dashboard (site/index.html + site/data.json)."""
+from __future__ import annotations
+
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import analyze
+from .config import Config
+from .predict import predict
+from .store import Store
+
+TEMPLATE = Path(__file__).resolve().parent.parent / "site_template" / "index.html"
+MAX_SERIES = 400
+
+
+def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
+    site.mkdir(parents=True, exist_ok=True)
+    days = float(cfg["storage"]["analysis_days"])
+    df = store.load_hourly(days)
+    items = store.load_items()
+    meta = store.load_meta()
+
+    data: dict = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "demo": demo,
+        "meta": {
+            "realm": meta.get("realm_names"), "houses": meta.get("houses"),
+            "last_snapshot": meta.get("last_snapshot"), "snapshots_loaded": 0,
+            "has_horde_alt": cfg.strategy["has_horde_alt"],
+            "cut": cfg.fees["cut"], "deposit_rate": cfg.fees["deposit_rate"],
+            "strategy": cfg.strategy,
+        },
+    }
+    if df.empty:
+        data["empty"] = True
+    else:
+        st = analyze.item_stats(df, items)
+        deals = analyze.deals(st, cfg)
+        sells = analyze.sells(st, cfg)
+        arb = analyze.arbitrage(st, cfg)
+        snipes_doc = store.load_latest("snipes", {"ts": None, "snipes": []})
+        names = items["name"].dropna().to_dict() if not items.empty else {}
+        for s in snipes_doc["snipes"]:
+            s["name"] = names.get(s["item_id"], f"item {s['item_id']}")
+
+        # watchlist for timing + charts: liquid basic materials and everything in a table
+        mats = set(items.index[items["item_subclass"].isin(cfg["predict"]["subclasses"])]) \
+            if not items.empty else set()
+        liquid = st[(st["n_obs"] >= 24) & (st["daily_sold"].fillna(0) >= cfg.strategy["min_daily_sold"])]
+        watch = [(r.house, int(r.item_id)) for r in liquid.itertuples() if int(r.item_id) in mats]
+        keys = list(dict.fromkeys(
+            [(d["house"], d["item_id"]) for d in deals]
+            + [(d["house"], d["item_id"]) for d in sells]
+            + [(a["buy_house"], a["item_id"]) for a in arb]
+            + [(a["sell_house"], a["item_id"]) for a in arb]
+            + watch
+        ))[:MAX_SERIES]
+        # make every chosen item comparable across all houses
+        all_houses = sorted(df["house"].unique())
+        keys = list(dict.fromkeys([(h, i) for _, i in keys for h in all_houses]))
+
+        catalog = {}
+        for r in st.itertuples():
+            catalog.setdefault(int(r.item_id), {"name": r.name, "q": r.quality or "",
+                                                "sub": r.item_subclass if isinstance(r.item_subclass, str) else "",
+                                                "v": int(r.sell_price or 0)})
+        data.update({
+            "snipes": snipes_doc,
+            "deals": deals[:200],
+            "sells": sells[:200],
+            "arbitrage": arb[:300],
+            "timing": analyze.timing(df, st, cfg, watch),
+            "prediction": predict(store.load_hourly(float(cfg["storage"]["hourly_days"]), mats), items, cfg)
+            if mats else {"status": "no_materials"},
+            "series": analyze.series(df, keys),
+            "catalog": catalog,
+            "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names),
+        })
+        data["meta"]["snapshots_loaded"] = int(df["ts"].nunique())
+        data["meta"]["first_ts"] = df["ts"].min().isoformat()
+        data["meta"]["last_ts"] = df["ts"].max().isoformat()
+
+    (site / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"),
+                                               default=_json_default), encoding="utf-8")
+    shutil.copy(TEMPLATE, site / "index.html")
+    (site / ".nojekyll").write_text("", encoding="utf-8")
+    return data
+
+
+def _json_default(o):
+    if hasattr(o, "item"):
+        return o.item()
+    if hasattr(o, "isoformat"):
+        return o.isoformat()
+    raise TypeError(type(o))
