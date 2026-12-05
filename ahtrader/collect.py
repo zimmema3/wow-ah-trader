@@ -255,7 +255,7 @@ def collect(cfg: Config, api: Blizzard, store: Store, state_dir: Path) -> bool:
     ruleset = int(cfg.api.get("ruleset_id") or 0)
     if ruleset:  # WoW: Forever – auctions per ruleset, house ids fixed in config
         base = f"/data/wow/ruleset/{ruleset}/auctions"
-        houses = {h: int(cfg["houses"].get(h) or 0) for h in HOUSES}
+        houses = {h: int(cfg["houses"].get(h) or 0) for h in cfg.active_houses}
         meta["ruleset_id"] = ruleset
         meta["houses"] = houses
         if not meta.get("realm_names"):
@@ -263,7 +263,7 @@ def collect(cfg: Config, api: Blizzard, store: Store, state_dir: Path) -> bool:
             meta["realm_names"] = [f"Forever {_name((r.data or {}).get('name')) or ruleset}"]
     else:
         realm = resolve_realm(cfg, api, meta)
-        houses = resolve_houses(cfg, api, realm, meta)
+        houses = {h: v for h, v in resolve_houses(cfg, api, realm, meta).items() if h in cfg.active_houses}
         base = f"/data/wow/connected-realm/{realm}/auctions"
 
     frames = []

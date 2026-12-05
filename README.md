@@ -10,7 +10,8 @@ Data se jen čtou a nakupuje i prodává se ručně.
 Všechno běží samo na GitHubu, hra ani PC nemusí být zapnuté.
 
 1. **GitHub Actions** každých 30 min stáhne přes oficiální Blizzard API aukce WoW: Forever
-   pro ruleset **PvP** (Aliance 110, Horda 113, Blackwater 116), běžné aukce i commodities.
+   pro ruleset **PvP** (Aliance 110 a Blackwater 116), běžné aukce i commodities.
+   Horda (113) je vypnutá, zapíná se v `config.toml` → `[houses] active`.
    Nová data jsou zhruba jednou za hodinu.
 2. Spočítá souhrn za item a hodinu a uloží ho na větev `data`.
 3. Doplní názvy a vendor ceny a přestaví dashboard.
@@ -27,7 +28,7 @@ Jiný ruleset nastavíš v `config.toml`: `ruleset_id` a ID aukcí v `[houses]`.
 - **Vendor snipe:** item je na aukci levnější, než kolik za něj dá NPC.
 - **Nákup:** cena je výrazně pod 7denním mediánem.
 - **Prodej:** cena je výrazně nad mediánem, dobrá chvíle vystavit.
-- **Arbitráž:** rozdíl cen mezi Aliancí, Blackwater a Hordou. Trasy přes Hordu jsou označené „horda alt“.
+- **Arbitráž:** rozdíl cen mezi Aliancí a Blackwater (po 15% cutu na Blackwater).
 - **Časy:** kdy je trh levný a kdy drahý (den × hodina).
   S daty z Auctionatoru je to jen tak přesné, jak často a v jakou dobu skenuješ.
 - **Predikce:** ML model (gradient boosting) na ceny surovin.
@@ -66,7 +67,7 @@ Na herním PC je nepotřebuješ. Pro lokální spouštění příkazů `items` a
 ## Ladění
 
 - `[strategy]` v `config.toml`: prahy (`min_roi`, `deal_threshold`, `min_daily_sold` …),
-  a `has_horde_alt = true`, až budeš mít hordskou postavu.
+  `[houses] active`: které aukce sbírat (Horda je vypnutá).
 - `deposit_rate`: neověřené. Porovnej se zálohou, kterou ukáže hra při vystavení.
 - Auctionator neukládá prodeje. Obrat se proto odhaduje jako 25 % nabízeného množství za den.
 

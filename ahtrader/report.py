@@ -21,7 +21,9 @@ MAX_SERIES = 400
 def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
     site.mkdir(parents=True, exist_ok=True)
     days = float(cfg["storage"]["analysis_days"])
+    active = list(cfg.active_houses)
     df = store.load_hourly(days)
+    df = _only(df, active)
     items = store.load_items()
     meta = store.load_meta()
 
@@ -31,7 +33,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
         "meta": {
             "realm": meta.get("realm_names"), "houses": meta.get("houses"),
             "last_snapshot": meta.get("last_snapshot"), "snapshots_loaded": 0,
-            "has_horde_alt": cfg.strategy["has_horde_alt"],
+            "has_horde_alt": cfg.strategy["has_horde_alt"], "active_houses": active,
             "source": meta.get("source", "api"),
             "cut": cfg.fees["cut"], "deposit_rate": cfg.fees["deposit_rate"],
             "strategy": cfg.strategy,
@@ -48,6 +50,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
         if snipes_doc is None:  # addon source: only per-item minimum prices are known
             snipes_doc = {"ts": meta.get("last_snapshot"), "per_unit": True,
                           "snipes": analyze.price_snipes(st, int(cfg.strategy["snipe_min_profit"]))}
+        snipes_doc["snipes"] = [s for s in snipes_doc["snipes"] if s.get("house") in active]
         names = items["name"].dropna().to_dict() if not items.empty else {}
         for s in snipes_doc["snipes"]:
             s["name"] = names.get(s["item_id"], f"item {s['item_id']}")
@@ -78,11 +81,11 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             "sells": sells[:200],
             "arbitrage": arb[:300],
             "timing": analyze.timing(df, st, cfg, watch),
-            "prediction": predict(store.load_hourly(float(cfg["storage"]["hourly_days"]), mats), items, cfg)
+            "prediction": predict(_only(store.load_hourly(float(cfg["storage"]["hourly_days"]), mats), active), items, cfg)
             if mats else {"status": "no_materials"},
             "series": analyze.series(df, keys),
             "catalog": catalog,
-            "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names),
+            "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names, active),
         })
         data["meta"]["snapshots_loaded"] = int(df["ts"].nunique())
         data["meta"]["first_ts"] = df["ts"].min().isoformat()
@@ -95,6 +98,10 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
     shutil.copy(TEMPLATE, site / "index.html")
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return data
+
+
+def _only(df: pd.DataFrame, houses: list[str]) -> pd.DataFrame:
+    return df if df.empty else df[df["house"].isin(houses)].reset_index(drop=True)
 
 
 def _clean(o):

@@ -152,3 +152,16 @@ def test_report_json_has_no_nan(tmp_path, cfg):
     build(cfg, store, tmp_path / "site")
     text = (tmp_path / "site" / "data.json").read_text(encoding="utf-8")
     json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+
+
+def test_inactive_house_is_dropped(tmp_path, cfg):
+    from ahtrader.demo import generate
+    from ahtrader.report import build
+    assert "horde" not in cfg.active_houses
+    store = Store(tmp_path / "store")
+    generate(store, days=2)
+    data = build(cfg, store, tmp_path / "site", demo=True)
+    assert data["meta"]["active_houses"] == ["alliance", "blackwater"]
+    assert not any(k.startswith("horde:") for k in data["series"])
+    assert all(a["buy_house"] != "horde" and a["sell_house"] != "horde" for a in data["arbitrage"])
+    assert all(s["house"] != "horde" for s in data["snipes"]["snipes"])

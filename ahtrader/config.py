@@ -29,6 +29,12 @@ class Config:
     def strategy(self) -> dict:
         return self.raw["strategy"]
 
+    @property
+    def active_houses(self) -> tuple[str, ...]:
+        """Houses that are collected and shown (config [houses] active)."""
+        act = self.raw.get("houses", {}).get("active")
+        return tuple(h for h in HOUSES if act is None or h in act)
+
     def cut(self, house: str) -> float:
         return float(self.fees["cut"][house])
 

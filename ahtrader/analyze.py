@@ -253,7 +253,8 @@ def series(df: pd.DataFrame, keys: list[tuple[str, int]], days: float = 14) -> d
 
 
 def auctionator_lists(deal_rows: list[dict], snipe_rows: list[dict], arb_rows: list[dict],
-                      names: dict[int, str]) -> dict[str, str]:
+                      names: dict[int, str],
+                      houses=("alliance", "blackwater", "horde")) -> dict[str, str]:
     """Shopping lists in Auctionator's import format: `List name^"Exact name"^...`."""
     def fmt(title: str, item_names: list[str]) -> str:
         seen = []
@@ -263,7 +264,7 @@ def auctionator_lists(deal_rows: list[dict], snipe_rows: list[dict], arb_rows: l
         return title + "".join(f'^"{n}"' for n in seen[:100]) if seen else ""
 
     lists = {}
-    for house in ("alliance", "blackwater", "horde"):
+    for house in houses:
         rows = [d["name"] for d in deal_rows if d["house"] == house]
         rows += [names.get(s["item_id"], "") for s in snipe_rows if s["house"] == house]
         rows += [a["name"] for a in arb_rows if a["buy_house"] == house]

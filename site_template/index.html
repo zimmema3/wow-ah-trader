@@ -137,9 +137,9 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
   <section id="t-arb">
     <div class="card">
       <h2>Arbitráž mezi aukcemi</h2>
-      <p class="help">Koupit na jedné aukci, prodat na druhé. Trasy přes Hordu potřebují hordský alt; Horda ↔ Aliance jde jen přes Blackwater (platíš 15 % cut při převodu).</p>
+      <p class="help">Koupit na jedné aukci, prodat na druhé (Aliance ↔ Blackwater). Na Blackwater je cut 15 %, takže se vyplatí jen větší rozdíly.</p>
       <div class="controls">
-        <label><input type="checkbox" id="arb-nohorde"> jen bez hordského altu</label>
+        <label class="horde-only"><input type="checkbox" id="arb-nohorde"> jen bez hordského altu</label>
         <span id="arb-routes"></span>
       </div>
       <div class="tablewrap" id="tbl-arb"></div>
@@ -194,7 +194,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
 <div class="tip" id="tip"></div>
 
 <script>
-const HOUSES = { alliance: "Aliance", blackwater: "Blackwater", horde: "Horda" };
+const ALL_HOUSES = { alliance: "Aliance", blackwater: "Blackwater", horde: "Horda" };
+let HOUSES = { ...ALL_HOUSES };
 const DOW = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
 const TABS = [
   ["snipe", "Vendor snipe"], ["deals", "Nákup"], ["sells", "Prodej"], ["arb", "Arbitráž"],
@@ -220,7 +221,7 @@ function gold(c) {
 const pct = (v, sign = false) => v == null ? "–" : (sign && v > 0 ? "+" : "") + (v * 100).toFixed(1).replace(".", ",") + " %";
 const num = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("cs-CZ", { maximumFractionDigits: d });
 const fmtTime = (iso) => iso ? new Date(iso).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "–";
-const house = (h) => `<span class="house"><span class="dot" style="background:var(--s-${h})"></span>${HOUSES[h] || h}</span>`;
+const house = (h) => `<span class="house"><span class="dot" style="background:var(--s-${h})"></span>${ALL_HOUSES[h] || h}</span>`;
 const itemLink = (id, name, q) => `<a class="item q-${esc(q)}" href="https://www.wowhead.com/classic/item=${id}" target="_blank" rel="noopener">${esc(name)}</a>`;
 const itemChartLink = (id) => `<a href="#" data-chart="${id}" title="Graf">📈</a>`;
 
@@ -303,7 +304,7 @@ function renderArb() {
   const nh = $("#arb-nohorde");
   if (D.meta?.has_horde_alt === false && !nh.dataset.init) { nh.checked = false; nh.dataset.init = 1; }
   const cut = D.meta?.cut || {};
-  $("#arb-routes").innerHTML = `<span class="sub">Cut: Aliance ${pct(cut.alliance)}, Horda ${pct(cut.horde)}, Blackwater ${pct(cut.blackwater)}</span>`;
+  $("#arb-routes").innerHTML = `<span class="sub">Cut: ${Object.keys(HOUSES).map((h) => `${HOUSES[h]} ${pct(cut[h])}`).join(", ")}</span>`;
   table("arb", D.arbitrage || [], [
     { k: "name", h: "Item", l: 1, f: (r) => itemLink(r.item_id, r.name, r.quality) + " " + itemChartLink(r.item_id) },
     { k: "route", h: "Trasa", l: 1, f: (r) => `${house(r.buy_house)} → ${r.via ? house(r.via) + " → " : ""}${house(r.sell_house)} ${r.needs_horde_alt ? '<span class="tag">horda alt</span>' : ""}` },
@@ -526,13 +527,17 @@ function render() {
     : `Poslední data ${fmtTime(m.last_ts)} · ${num(m.snapshots_loaded)} snapshotů · zdroj ${m.source === "auctionator" ? "Auctionator" : "Blizzard API"}${m.realm ? " · " + m.realm.join(", ") : ""}`;
   if (D.demo) $("#banner").innerHTML = '<div class="banner"><b>DEMO data</b> – simulovaný trh, nejsou to skutečné ceny.</div>';
   $("#foot").innerHTML = `Vygenerováno ${fmtTime(D.generated)}. Jen čtení dat (Auctionator scan / oficiální API) · nakupuje se ručně · ceny v g/s/c.`;
+  const act = D.meta?.active_houses;
+  if (act?.length) HOUSES = Object.fromEntries(act.filter((h) => ALL_HOUSES[h]).map((h) => [h, ALL_HOUSES[h]]));
+  const horde = "horde" in HOUSES;
+  document.querySelectorAll(".horde-only").forEach((e) => e.hidden = !horde);
   if (D.empty) return;
   const tiles = [
     ["snipe", (D.snipes?.snipes || []).length, "vendor snipů", (D.snipes?.snipes || []).reduce((a, s) => a + s.profit, 0)],
     ["deals", (D.deals || []).length, "nákupů pod trhem", (D.deals || []).reduce((a, s) => a + s.profit, 0)],
-    ["arb", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).length, "arbitráží bez hordy", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)],
-    ["arb", (D.arbitrage || []).filter((a) => a.needs_horde_alt).length, "arbitráží s hordou", (D.arbitrage || []).filter((a) => a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)],
+    ["arb", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).length, horde ? "arbitráží bez hordy" : "arbitráží", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)],
   ];
+  if (horde) tiles.push(["arb", (D.arbitrage || []).filter((a) => a.needs_horde_alt).length, "arbitráží s hordou", (D.arbitrage || []).filter((a) => a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)]);
   $("#tiles").innerHTML = tiles.map(([t, n, l, p]) => `<div class="tile" data-goto="${t}"><div class="v">${n}</div><div class="l">${l}${p ? " · zisk " + gold(p) : ""}</div></div>`).join("");
   document.querySelectorAll("[data-goto]").forEach((t) => t.onclick = () => select(t.dataset.goto));
   $("#item-list").innerHTML = Object.values(D.catalog || {}).map((c) => `<option value="${esc(c.name)}">`).join("");
