@@ -147,6 +147,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 870,Fiery War Axe,EPIC,Weapon,Axe,21528.0,107640.0,ok
 871,Flurry Axe,EPIC,Weapon,Axe,29627.0,148139.0,ok
 873,Staff of Jordan,EPIC,Weapon,Staff,21770.0,108853.0,ok
+876,Worn Wooden Buckler,COMMON,Armor,Shield,1.0,7.0,ok
 878,Fist-sized Spinneret,POOR,Trade Goods,Other,56.0,225.0,ok
 880,Staff of Horrors,UNCOMMON,Weapon,Staff,2692.0,13460.0,ok
 885,Black Metal Axe,UNCOMMON,Weapon,Axe,2300.0,11504.0,ok
@@ -604,6 +605,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2139,Dirk,COMMON,Weapon,Dagger,11.0,57.0,ok
 2140,Carving Knife,UNCOMMON,Weapon,Dagger,323.0,1616.0,ok
 2141,Cuirboulli Vest,COMMON,Armor,Leather,1044.0,5223.0,ok
+2142,Cuirboulli Belt,COMMON,Armor,Leather,524.0,2620.0,ok
 2143,Cuirboulli Boots,COMMON,Armor,Leather,788.0,3944.0,ok
 2144,Cuirboulli Bracers,COMMON,Armor,Leather,527.0,2639.0,ok
 2145,Cuirboulli Gloves,COMMON,Armor,Leather,529.0,2648.0,ok
@@ -620,6 +622,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2163,Shadowblade,EPIC,Weapon,Dagger,46710.0,233550.0,ok
 2164,Gut Ripper,EPIC,Weapon,Dagger,27031.0,135159.0,ok
 2166,Foreman's Leggings,UNCOMMON,Armor,Mail,810.0,4054.0,ok
+2167,Foreman's Gloves,UNCOMMON,Armor,Leather,339.0,1695.0,ok
 2168,Foreman's Boots,UNCOMMON,Armor,Cloth,469.0,2349.0,ok
 2175,Shadowhide Battle Axe,UNCOMMON,Weapon,Axe,2683.0,13416.0,ok
 2194,Diamond Hammer,RARE,Weapon,Mace,3276.0,16383.0,ok
@@ -5322,6 +5325,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15055,Volcanic Shoulders,UNCOMMON,Armor,Leather,16019.0,80097.0,ok
 15056,Stormshroud Armor,RARE,Armor,Leather,20966.0,104834.0,ok
 15058,Stormshroud Shoulders,RARE,Armor,Leather,17631.0,88158.0,ok
+15060,Living Leggings,RARE,Armor,Leather,21277.0,106387.0,ok
 15061,Living Shoulders,RARE,Armor,Leather,13803.0,69017.0,ok
 15062,Devilsaur Leggings,RARE,Armor,Leather,25709.0,128545.0,ok
 15063,Devilsaur Gauntlets,RARE,Armor,Leather,11701.0,58505.0,ok
@@ -7600,6 +7604,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286309,Danath's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286311,Falstad Wildhammer's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286312,Inigo's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
+286313,Landro Longshot's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286314,Squire Rowan's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286315,Rath'mael's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286316,Mason's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
@@ -7615,6 +7620,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286570,,,,,,,http404
 286572,,,,,,,http404
 286597,,,,,,,http404
+286609,,,,,,,http404
 286612,,,,,,,http404
 286616,,,,,,,http404
 286618,,,,,,,http404
