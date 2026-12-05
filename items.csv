@@ -754,6 +754,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2420,Augmented Chain Boots,COMMON,Armor,Mail,2387.0,11937.0,ok
 2421,Augmented Chain Bracers,COMMON,Armor,Mail,1590.0,7952.0,ok
 2422,Augmented Chain Gloves,COMMON,Armor,Mail,1596.0,7981.0,ok
+2425,Brigandine Leggings,COMMON,Armor,Mail,8615.0,43077.0,ok
+2426,Brigandine Boots,COMMON,Armor,Mail,6513.0,32568.0,ok
 2429,Russet Vest,COMMON,Armor,Cloth,2027.0,10138.0,ok
 2431,Russet Pants,COMMON,Armor,Cloth,2043.0,10215.0,ok
 2432,Russet Boots,COMMON,Armor,Cloth,1538.0,7690.0,ok
@@ -2058,6 +2060,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5329,Cat Figurine,POOR,Miscellaneous,Junk,15.0,60.0,ok
 5342,Raptor Punch,COMMON,Consumable,Food & Drink,88.0,355.0,ok
 5347,Pestilent Wand,COMMON,Weapon,Wand,3142.0,15713.0,ok
+5362,Chew Toy,POOR,Miscellaneous,Junk,18.0,75.0,ok
 5363,Folded Handkerchief,POOR,Miscellaneous,Junk,20.0,80.0,ok
 5367,Primitive Rock Tool,POOR,Miscellaneous,Junk,22.0,90.0,ok
 5368,Empty Wallet,POOR,Miscellaneous,Junk,48.0,195.0,ok
@@ -6337,6 +6340,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 20396,Twilight Lexicon - Chapter 3,COMMON,Quest,Quest,0.0,0.0,ok
 20404,Encrypted Twilight Text,COMMON,Quest,Quest,0.0,0.0,ok
 20416,Crest of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
+20420,Crest of Beckoning: Water,COMMON,Quest,Quest,0.0,0.0,ok
 20424,Sandworm Meat,COMMON,Trade Goods,Cooking,175.0,700.0,ok
 20432,Signet of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
 20433,Signet of Beckoning: Thunder,COMMON,Quest,Quest,0.0,0.0,ok
@@ -6411,6 +6415,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 22307,Pattern: Enchanted Mageweave Pouch,COMMON,Recipe,Tailoring,1500.0,6000.0,ok
 22308,Pattern: Enchanted Runecloth Bag,COMMON,Recipe,Tailoring,5000.0,20000.0,ok
 22309,Pattern: Big Bag of Enchantment,UNCOMMON,Recipe,Tailoring,12500.0,50000.0,ok
+22324,Winter Kimchi,COMMON,Consumable,Food & Drink,200.0,4000.0,ok
 22383,Sageblade,EPIC,Weapon,Sword,84291.0,421458.0,ok
 22384,Persuader,EPIC,Weapon,Mace,80554.0,402771.0,ok
 22389,Plans: Sageblade,EPIC,Recipe,Blacksmithing,20000.0,80000.0,ok
@@ -7257,6 +7262,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 275682,Excitable Slime,COMMON,Miscellaneous,Pet,1.0,1.0,ok
 275724,Hexed Pendant,UNCOMMON,Trade Goods,Enchanting,18.0,100.0,ok
 275842,Fossilized Insect,POOR,Miscellaneous,Junk,7.0,30.0,ok
+275843,Tuft of Hair,POOR,Miscellaneous,Junk,5.0,25.0,ok
 275891,Dwarven Skull,POOR,Miscellaneous,Junk,115.0,575.0,ok
 275892,Short Stout,COMMON,Miscellaneous,Junk,350.0,1750.0,ok
 275893,Searing Gourd,COMMON,Miscellaneous,Junk,45.0,225.0,ok
