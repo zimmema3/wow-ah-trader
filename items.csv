@@ -1181,6 +1181,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3327,Vile Fin Oracle Staff,COMMON,Weapon,Staff,141.0,708.0,ok
 3328,Spider Web Robe,COMMON,Armor,Cloth,46.0,233.0,ok
 3329,Spiked Wooden Plank,COMMON,Weapon,Mace,179.0,896.0,ok
+3330,Dargol's Hauberk,UNCOMMON,Armor,Mail,281.0,1405.0,ok
 3331,Melrache's Cape,COMMON,Armor,Cloth,101.0,509.0,ok
 3332,Perrine's Boots,COMMON,Armor,Mail,48.0,242.0,ok
 3334,Farmer's Shovel,COMMON,Weapon,Mace,68.0,343.0,ok
@@ -1235,6 +1236,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3420,Black Rose,COMMON,Armor,Miscellaneous,1250.0,5000.0,ok
 3421,Simple Wildflowers,COMMON,Armor,Miscellaneous,50.0,200.0,ok
 3422,Beautiful Wildflowers,COMMON,Armor,Miscellaneous,500.0,2000.0,ok
+3423,Bouquet of White Roses,COMMON,Armor,Miscellaneous,5000.0,20000.0,ok
 3426,Bold Yellow Shirt,COMMON,Armor,Miscellaneous,1000.0,4000.0,ok
 3427,Stylish Black Shirt,COMMON,Armor,Miscellaneous,1500.0,6000.0,ok
 3428,Common Gray Shirt,COMMON,Armor,Miscellaneous,100.0,400.0,ok
@@ -6412,6 +6414,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 21358,Pattern: Soul Pouch,COMMON,Recipe,Tailoring,3000.0,12000.0,ok
 21546,Elixir of Holy Power,COMMON,Consumable,Elixirs,35.0,140.0,ok
 21547,Recipe: Elixir of Holy Power,UNCOMMON,Recipe,Alchemy,2500.0,10000.0,ok
+21548,Pattern: Stormshroud Gloves,RARE,Recipe,Leatherworking,15000.0,60000.0,ok
 21939,Fel Elemental Rod,COMMON,Quest,Quest,100000.0,400000.0,ok
 22246,Enchanted Mageweave Pouch,UNCOMMON,Container,Enchanting Bag,2500.0,10000.0,ok
 22248,Enchanted Runecloth Bag,UNCOMMON,Container,Enchanting Bag,10000.0,40000.0,ok
@@ -7531,6 +7534,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 284158,,,,,,,http404
 284161,,,,,,,http404
 284162,,,,,,,http404
+284165,,,,,,,http404
 284166,,,,,,,http404
 284167,,,,,,,http404
 284173,,,,,,,http404
