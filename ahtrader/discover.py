@@ -18,7 +18,9 @@ def ns(kind: str, flavour: str, region: str) -> str:
 
 def discover(api: Blizzard, region: str, extra: list[str] | None = None, max_realms: int = 40) -> str:
     lines = [f"# AH Trader – discover ({region})", ""]
-    flavours = (extra or []) + CANDIDATES
+    # --ns "a,b,c" tries only those flavours; otherwise the built-in candidates
+    extra = [f.strip() for e in (extra or []) for f in e.split(",") if f.strip() or f == ""]
+    flavours = extra if extra else CANDIDATES
     found_any = False
     for flavour in flavours:
         dyn = ns("dynamic", flavour, region)
