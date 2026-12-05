@@ -571,6 +571,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2079,Sergeant's Warhammer,UNCOMMON,Weapon,Mace,933.0,4669.0,ok
 2080,Hillborne Axe,UNCOMMON,Weapon,Axe,6590.0,32954.0,ok
 2084,Darksteel Bastard Sword,UNCOMMON,Weapon,Sword,5709.0,28547.0,ok
+2085,Chunk of Flesh,POOR,Miscellaneous,Junk,15.0,60.0,ok
 2087,Hard Crawler Carapace,UNCOMMON,Armor,Leather,252.0,1262.0,ok
 2088,Long Crawler Limb,UNCOMMON,Weapon,Dagger,729.0,3648.0,ok
 2091,Magic Dust,COMMON,Consumable,Other,213.0,855.0,ok
@@ -5166,6 +5167,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 14809,Warstrike Sabatons,UNCOMMON,Armor,Mail,20276.0,101382.0,ok
 14810,Warstrike Armsplints,UNCOMMON,Armor,Mail,11669.0,58345.0,ok
 14811,Warstrike Chestguard,UNCOMMON,Armor,Mail,29898.0,149491.0,ok
+14812,Warstrike Buckler,UNCOMMON,Armor,Shield,32007.0,160037.0,ok
 14813,Warstrike Cape,UNCOMMON,Armor,Cloth,10601.0,53007.0,ok
 14814,Warstrike Helmet,UNCOMMON,Armor,Mail,21593.0,107967.0,ok
 14815,Warstrike Gauntlets,UNCOMMON,Armor,Mail,13760.0,68803.0,ok
@@ -6679,6 +6681,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 251524,Whimsyfin,COMMON,Trade Goods,Other,4.0,16.0,ok
 251525,Savory Whimsyfin Delight,COMMON,Consumable,Other,5.0,20.0,ok
 251526,Recipe: Savory Whimsyfin Delight,UNCOMMON,Recipe,Cooking,115.0,460.0,ok
+251925,Tattered Ursera Feather,POOR,Miscellaneous,Junk,5.0,20.0,ok
 251927,Chipped Cirrusfly Stinger,POOR,Miscellaneous,Junk,4.0,16.0,ok
 251928,Torn Insect Wing,POOR,Miscellaneous,Junk,6.0,25.0,ok
 251930,Minor Essence of the Four Winds,POOR,Miscellaneous,Junk,6.0,21.0,ok
@@ -7339,9 +7342,11 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 277054,Azure Stormsewn Cowl,UNCOMMON,Armor,Cloth,0.0,0.0,ok
 277055,Azure Stormsewn Epaulets,UNCOMMON,Armor,Cloth,0.0,0.0,ok
 277056,,,,,,,http404
+277057,,,,,,,http404
 277058,,,,,,,http404
 277059,,,,,,,http404
 277060,,,,,,,http404
+277061,,,,,,,http404
 277062,,,,,,,http404
 277063,,,,,,,http404
 277064,,,,,,,http404
@@ -7557,6 +7562,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 284668,,,,,,,http404
 284697,,,,,,,http404
 284700,,,,,,,http404
+284702,,,,,,,http404
 284704,,,,,,,http404
 284707,,,,,,,http404
 284708,,,,,,,http404
@@ -7627,6 +7633,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286568,,,,,,,http404
 286569,,,,,,,http404
 286570,,,,,,,http404
+286571,,,,,,,http404
 286572,,,,,,,http404
 286597,,,,,,,http404
 286609,,,,,,,http404
