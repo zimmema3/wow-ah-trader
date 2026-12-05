@@ -91,6 +91,8 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             "sold_estimated": bool(st["sold_estimated"].any()),
             "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names, active),
         })
+        from .ingame import build_addon, lua_data
+        build_addon(site, lua_data(st, cfg, snipes_doc["snipes"], df["ts"].max().isoformat()))
         data["meta"]["snapshots_loaded"] = int(df["ts"].nunique())
         data["meta"]["first_ts"] = df["ts"].min().isoformat()
         data["meta"]["last_ts"] = df["ts"].max().isoformat()

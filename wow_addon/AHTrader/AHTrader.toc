@@ -1,0 +1,9 @@
+## Interface: 16001, 11507, 11508
+## Title: AH Trader
+## Notes: Po scanu aukce ukaze vendor snipy, nakupy pod trhem a arbitraz (data z wow-ah-trader).
+## Author: AH Trader
+## Version: 0.1.0
+## SavedVariables: AHTraderDB
+
+AHTrader_Data.lua
+AHTrader.lua

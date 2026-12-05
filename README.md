@@ -38,6 +38,27 @@ Jiný ruleset nastavíš v `config.toml`: `ruleset_id` a ID aukcí v `[houses]`.
 Zisk = prodej × (1 − cut) − nákup − deposit × (1 − šance na prodej).
 Cut je 5 % na frakční aukci a 15 % na Blackwater.
 
+## Addon do hry (AH Trader)
+
+Po celém scanu aukce sám otevře okno s příležitostmi: vendor snipy, nákupy pod 7denním
+mediánem a arbitráž na Blackwater. Kliknutím na řádek se item vyhledá v aukci. Nic nekupuje sám.
+
+**Instalace na herním PC** (PowerShell, jednou):
+```
+irm https://zimmema3.github.io/wow-ah-trader/addon/install.ps1 | iex
+```
+Skript najde složku hry (`World of Warcraft\_forever_` apod.), nakopíruje addon do
+`Interface\AddOns\AHTrader` a založí ve Windows úlohu „AHTrader update“, která každých 30 min
+stáhne čerstvá data. Hra je načte při přihlášení nebo `/reload`.
+Když složku nenajde: `& ([scriptblock]::Create((irm https://zimmema3.github.io/wow-ah-trader/addon/install.ps1))) -WowPath "D:\...\World of Warcraft\_forever_"`.
+Odinstalace úlohy: stejně s `-Uninstall`.
+
+**Ve hře:** u aukce tlačítko **AH Trader**, v okně **Scan vše** (celý scan jde jednou za 15 min;
+okno se otevře i po celém scanu z Auctionatoru). Příkazy: `/aht`, `/aht scan`, `/aht popup`,
+`/aht snipe 100` (min. zisk snipu v měďácích), `/aht info`.
+
+Zdroj je ve složce `wow_addon/`; data `AHTrader_Data.lua` generuje `report`.
+
 ## Záloha: import z Auctionatoru (jen když nejde API)
 
 1. Nainstaluj **Python 3.12+** (https://www.python.org/downloads/, při instalaci zaškrtni *Add python.exe to PATH*)
