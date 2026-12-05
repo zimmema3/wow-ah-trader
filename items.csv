@@ -196,6 +196,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1180,Scroll of Stamina,COMMON,Consumable,Scrolls,37.0,150.0,ok
 1181,Scroll of Spirit,COMMON,Consumable,Scrolls,25.0,100.0,ok
 1189,Overseer's Ring,UNCOMMON,Armor,Miscellaneous,625.0,2500.0,ok
+1190,Overseer's Cloak,UNCOMMON,Armor,Cloth,630.0,3150.0,ok
 1194,Bastard Sword,COMMON,Weapon,Sword,20.0,104.0,ok
 1195,Kobold Mining Shovel,COMMON,Weapon,Mace,47.0,236.0,ok
 1196,Tabar,COMMON,Weapon,Axe,442.0,2214.0,ok
@@ -606,6 +607,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2144,Cuirboulli Bracers,COMMON,Armor,Leather,527.0,2639.0,ok
 2145,Cuirboulli Gloves,COMMON,Armor,Leather,529.0,2648.0,ok
 2146,Cuirboulli Pants,COMMON,Armor,Leather,961.0,4809.0,ok
+2148,Polished Scale Belt,COMMON,Armor,Mail,581.0,2907.0,ok
 2150,Polished Scale Bracers,COMMON,Armor,Mail,586.0,2930.0,ok
 2151,Polished Scale Gloves,COMMON,Armor,Mail,588.0,2941.0,ok
 2152,Polished Scale Leggings,COMMON,Armor,Mail,1181.0,5906.0,ok
@@ -1260,6 +1262,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3531,Heavy Wool Bandage,COMMON,Consumable,Bandages,57.0,230.0,ok
 3563,Seafarer's Pantaloons,UNCOMMON,Armor,Cloth,557.0,2787.0,ok
 3569,Vicar's Robe,UNCOMMON,Armor,Cloth,1262.0,6310.0,ok
+3571,Trogg Beater,UNCOMMON,Weapon,Mace,2118.0,10593.0,ok
 3575,Iron Bar,COMMON,Trade Goods,Metal & Stone,200.0,800.0,ok
 3576,Tin Bar,COMMON,Trade Goods,Metal & Stone,35.0,140.0,ok
 3577,Gold Bar,UNCOMMON,Trade Goods,Metal & Stone,600.0,2400.0,ok
@@ -1430,6 +1433,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3875,Plans: Golden Scale Boots,RARE,Recipe,Blacksmithing,1250.0,5000.0,ok
 3882,Buzzard Feather,POOR,Miscellaneous,Junk,13.0,55.0,ok
 3889,Russet Hat,COMMON,Armor,Cloth,1584.0,7922.0,ok
+3890,Studded Hat,COMMON,Armor,Leather,2040.0,10201.0,ok
 3891,Augmented Chain Helm,COMMON,Armor,Mail,2456.0,12284.0,ok
 3892,Embroidered Hat,COMMON,Armor,Cloth,4388.0,21940.0,ok
 3899,"Legends of the Gurubashi, Volume 3",POOR,Miscellaneous,Junk,25.0,100.0,ok
@@ -2193,6 +2197,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5971,Feathered Cape,UNCOMMON,Armor,Cloth,1136.0,5681.0,ok
 5972,Pattern: Fine Leather Pants,UNCOMMON,Recipe,Leatherworking,375.0,1500.0,ok
 5974,Pattern: Guardian Cloak,UNCOMMON,Recipe,Leatherworking,350.0,1400.0,ok
+5975,Ruffian Belt,UNCOMMON,Armor,Leather,532.0,2664.0,ok
 5976,Guild Tabard,COMMON,Armor,Miscellaneous,2500.0,10000.0,ok
 5996,Draught of Water Breathing,COMMON,Consumable,Elixirs,95.0,380.0,ok
 5997,Elixir of Minor Defense,COMMON,Consumable,Elixirs,5.0,20.0,ok
@@ -2236,6 +2241,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 6148,Web-covered Boots,COMMON,Armor,Cloth,44.0,223.0,ok
 6149,Greater Mana Potion,COMMON,Consumable,Potions,120.0,480.0,ok
 6150,A Frayed Knot,POOR,Miscellaneous,Junk,22.0,90.0,ok
+6179,Privateer's Cape,UNCOMMON,Armor,Cloth,556.0,2782.0,ok
 6180,Slarkskin,UNCOMMON,Armor,Mail,423.0,2119.0,ok
 6195,Wax-polished Armor,UNCOMMON,Armor,Mail,416.0,2080.0,ok
 6197,Loch Croc Hide Vest,UNCOMMON,Armor,Leather,929.0,4646.0,ok
@@ -4466,6 +4472,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13362,Letter from the Front,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13363,Municipal Proclamation,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13364,Ezra Grimm's Advertisement,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
+13365,Town Meeting Notice,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13367,Wrapped Gift,POOR,Consumable,Other,0.0,0.0,ok
 13379,Piccolo of the Flaming Fire,RARE,Armor,Miscellaneous,10734.0,42939.0,ok
 13422,Stonescale Eel,COMMON,Trade Goods,Other,10.0,40.0,ok
@@ -6324,6 +6331,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 20416,Crest of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
 20424,Sandworm Meat,COMMON,Trade Goods,Cooking,175.0,700.0,ok
 20432,Signet of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
+20433,Signet of Beckoning: Thunder,COMMON,Quest,Quest,0.0,0.0,ok
 20452,Smoked Desert Dumplings,COMMON,Consumable,Food & Drink,250.0,5000.0,ok
 20498,Silithid Chitin,COMMON,Trade Goods,Leather,1000.0,4000.0,ok
 20499,Broken Silithid Chitin,POOR,Miscellaneous,Junk,500.0,2000.0,ok
@@ -6584,6 +6592,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 250534,Hard Gold Boots,UNCOMMON,Armor,Mail,3268.0,16341.0,ok
 250535,Hard Gold Bracers,UNCOMMON,Armor,Mail,2634.0,13172.0,ok
 250536,Hard Gold Leggings,UNCOMMON,Armor,Mail,5711.0,28555.0,ok
+250537,Hard Gold Coif,UNCOMMON,Armor,Mail,5036.0,25183.0,ok
 250538,Hard Gold Gauntlet,UNCOMMON,Armor,Mail,3354.0,16774.0,ok
 250539,Hard Gold Pauldrons,UNCOMMON,Armor,Mail,5073.0,25365.0,ok
 250540,Shining Mithril Breastplate,UNCOMMON,Armor,Plate,11586.0,57930.0,ok
@@ -6969,6 +6978,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 263513,Recipe: Pincer Bites,COMMON,Recipe,Cooking,50.0,200.0,ok
 263935,,,,,,,http404
 263936,,,,,,,http404
+263937,,,,,,,http404
 264011,Craftsman's Writ: Elixir of Ogre's Strength,RARE,Consumable,Other,1.0,5.0,ok
 264012,Craftsman's Writ: Elixir of Wisdom,RARE,Consumable,Other,1.0,5.0,ok
 264013,Craftsman's Writ: Lesser Mana Potion,RARE,Consumable,Other,1.0,5.0,ok
@@ -7317,12 +7327,14 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 277060,,,,,,,http404
 277062,,,,,,,http404
 277063,,,,,,,http404
+277064,,,,,,,http404
 277065,,,,,,,http404
 277066,,,,,,,http404
 277067,,,,,,,http404
 277068,,,,,,,http404
 277069,,,,,,,http404
 277071,,,,,,,http404
+277072,,,,,,,http404
 277074,,,,,,,http404
 277075,,,,,,,http404
 277076,,,,,,,http404
@@ -7596,6 +7608,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286568,,,,,,,http404
 286569,,,,,,,http404
 286570,,,,,,,http404
+286572,,,,,,,http404
 286597,,,,,,,http404
 286612,,,,,,,http404
 286616,,,,,,,http404
