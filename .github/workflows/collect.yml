@@ -1,8 +1,10 @@
 name: collect
 
+# Každých 30 min: (API sběr, pokud je zapnutý) → doplnění vendor cen a názvů → dashboard.
+# Data z Auctionatoru posílá na větev `data` watcher z herního PC.
 on:
   schedule:
-    - cron: "17 * * * *"   # každou hodinu
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +37,6 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # stav posledního snapshotu (kvůli odhadu prodejů) se drží v cache, ne v gitu
       - name: Restore state
         uses: actions/cache/restore@v4
         with:
@@ -43,7 +44,7 @@ jobs:
           key: state-${{ github.run_id }}
           restore-keys: state-
 
-      - name: Collect snapshot
+      - name: Collect snapshot (API mode only)
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
@@ -56,6 +57,12 @@ jobs:
           path: state
           key: state-${{ github.run_id }}
 
+      - name: Vendor prices and item names
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python -m ahtrader --store store items
+
       - name: Commit data
         working-directory: store
         run: |
@@ -63,8 +70,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "no new data"; exit 0; fi
-          git commit -q -m "snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin HEAD:data
+          git commit -q -m "update $(date -u +%Y-%m-%dT%H:%MZ)"
+          # the gaming PC may have pushed meanwhile: re-apply our files on top of the new tip
+          git diff --name-only HEAD~1 HEAD 2>/dev/null > /tmp/changed || git show --name-only --format= HEAD > /tmp/changed
+          mkdir -p /tmp/keep && while read f; do [ -f "$f" ] && mkdir -p "/tmp/keep/$(dirname "$f")" && cp "$f" "/tmp/keep/$f"; done < /tmp/changed
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:data && exit 0
+            git fetch -q --depth 1 origin data && git reset -q --hard origin/data
+            cp -r /tmp/keep/. .
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit -q -m "update $(date -u +%Y-%m-%dT%H:%MZ)"
+          done
+          exit 1
 
       - name: Build report
         run: |

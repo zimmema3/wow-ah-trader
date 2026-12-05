@@ -29,6 +29,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             "realm": meta.get("realm_names"), "houses": meta.get("houses"),
             "last_snapshot": meta.get("last_snapshot"), "snapshots_loaded": 0,
             "has_horde_alt": cfg.strategy["has_horde_alt"],
+            "source": meta.get("source", "api"),
             "cut": cfg.fees["cut"], "deposit_rate": cfg.fees["deposit_rate"],
             "strategy": cfg.strategy,
         },
@@ -40,7 +41,10 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
         deals = analyze.deals(st, cfg)
         sells = analyze.sells(st, cfg)
         arb = analyze.arbitrage(st, cfg)
-        snipes_doc = store.load_latest("snipes", {"ts": None, "snipes": []})
+        snipes_doc = store.load_latest("snipes", None)
+        if snipes_doc is None:  # addon source: only per-item minimum prices are known
+            snipes_doc = {"ts": meta.get("last_snapshot"), "per_unit": True,
+                          "snipes": analyze.price_snipes(st, int(cfg.strategy["snipe_min_profit"]))}
         names = items["name"].dropna().to_dict() if not items.empty else {}
         for s in snipes_doc["snipes"]:
             s["name"] = names.get(s["item_id"], f"item {s['item_id']}")

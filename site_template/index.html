@@ -262,7 +262,7 @@ function renderSnipes() {
   const cols = [
     { k: "name", h: "Item", l: 1, f: (r) => itemLink(r.item_id, r.name, D.catalog?.[r.item_id]?.q) },
     { k: "house", h: "Aukce", l: 1, f: (r) => house(r.house) },
-    { k: "qty", h: "Kusů", f: (r) => num(r.qty) },
+    { k: "qty", h: "Kusů", f: (r) => r.qty == null ? "za 1 ks" : num(r.qty) },
     { k: "buyout", h: "Buyout", f: (r) => gold(r.buyout) },
     { k: "vendor_total", h: "Vendor za vše", f: (r) => gold(r.vendor_total) },
     { k: "profit", h: "Zisk", f: (r) => `<b class="pos">${gold(r.profit)}</b>` },
@@ -523,9 +523,9 @@ function select(tab) {
 function render() {
   const m = D.meta || {};
   $("#status").textContent = D.empty ? "Zatím žádná data – čeká se na první snapshot."
-    : `Poslední snapshot ${fmtTime(m.last_ts)} · ${num(m.snapshots_loaded)} snapshotů v reportu · ${m.realm ? m.realm.join(", ") : ""}`;
+    : `Poslední data ${fmtTime(m.last_ts)} · ${num(m.snapshots_loaded)} snapshotů · zdroj ${m.source === "auctionator" ? "Auctionator" : "Blizzard API"}${m.realm ? " · " + m.realm.join(", ") : ""}`;
   if (D.demo) $("#banner").innerHTML = '<div class="banner"><b>DEMO data</b> – simulovaný trh, nejsou to skutečné ceny.</div>';
-  $("#foot").innerHTML = `Vygenerováno ${fmtTime(D.generated)}. Jen čtení dat přes oficiální Blizzard API · nakupuje se ručně · ceny v g/s/c.`;
+  $("#foot").innerHTML = `Vygenerováno ${fmtTime(D.generated)}. Jen čtení dat (Auctionator scan / oficiální API) · nakupuje se ručně · ceny v g/s/c.`;
   if (D.empty) return;
   const tiles = [
     ["snipe", (D.snipes?.snipes || []).length, "vendor snipů", (D.snipes?.snipes || []).reduce((a, s) => a + s.profit, 0)],

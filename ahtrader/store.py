@@ -73,6 +73,26 @@ class Store:
             f.write(rows.to_csv(index=False).encode("utf-8"))
         return p
 
+    def merge_hourly(self, ts: datetime, rows: pd.DataFrame) -> Path:
+        """Write rows into the hour file, replacing only the houses present in `rows`."""
+        p = self.hourly_path(ts)
+        if p.exists():
+            old = pd.read_csv(p)
+            old = old[~old["house"].isin(rows["house"].unique())]
+            rows = pd.concat([old, rows], ignore_index=True)
+        return self.write_hourly(ts, rows)
+
+    def houses_on_day(self, day: datetime, skip_hour: int | None = None) -> set[str]:
+        d = self.hourly_path(day).parent
+        out: set[str] = set()
+        if not d.exists():
+            return out
+        for f in d.glob("*.csv.gz"):
+            if skip_hour is not None and f.name.startswith(f"{skip_hour:02d}."):
+                continue
+            out |= set(pd.read_csv(f, usecols=["house"])["house"].unique())
+        return out
+
     def hourly_files(self, since: datetime | None = None) -> list[Path]:
         base = self.root / "hourly"
         if not base.exists():

@@ -47,7 +47,9 @@ def item_stats(df: pd.DataFrame, items: pd.DataFrame) -> pd.DataFrame:
             s["daily_sold"] = valid.groupby("item_id")["sold_qty"].sum().reindex(s.index).fillna(0) \
                 * 24.0 / hours_valid
         else:
-            s["daily_sold"] = np.nan
+            # no sales data (addon source): assume a quarter of the listed stock sells per day
+            s["daily_sold"] = s["avg_qty"] * 0.25
+        s["sold_estimated"] = hours_valid < 3
         s["cur_min"] = cur["min_unit"]
         s["cur_market"] = cur["market"]
         s["cur_qty"] = cur["qty"]
@@ -158,6 +160,21 @@ def arbitrage(st: pd.DataFrame, cfg: Config) -> list[dict]:
                 "daily_sold": round(daily, 1),
             })
     out.sort(key=lambda d: -d["profit"])
+    return out
+
+
+def price_snipes(st: pd.DataFrame, min_profit: int) -> list[dict]:
+    """Vendor snipes from current minimum prices (used when raw auctions are not available)."""
+    c = st[st["listed_now"] & (st["sell_price"] > 0) & (st["cur_min"] < st["sell_price"])]
+    out = []
+    for _, r in c.iterrows():
+        profit = r["sell_price"] - r["cur_min"]
+        if profit < min_profit:
+            continue
+        out.append({"house": r["house"], "item_id": int(r["item_id"]), "name": r["name"], "qty": None,
+                    "buyout": round(r["cur_min"]), "vendor_total": int(r["sell_price"]),
+                    "profit": round(profit), "time_left": ""})
+    out.sort(key=lambda s: -s["profit"])
     return out
 
 

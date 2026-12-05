@@ -1,6 +1,14 @@
 # AH Trader – konfigurace
 # Ceny jsou vždy v copperech (1g = 10000c, 1s = 100c).
 
+[source]
+# "addon" = data z Auctionatoru (watcher na herním PC), "api" = Blizzard API (pro Forever teď nefunguje)
+mode = "addon"
+
+[addon]
+# Složka hry nebo přímo cesta k Auctionator.lua; prázdné = hledat automaticky na C:–G:
+wow_path = ""
+
 [api]
 region = "eu"
 locale = "en_GB"
