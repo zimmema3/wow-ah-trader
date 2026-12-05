@@ -23,9 +23,10 @@ connected_realm_id = 0
 realm_match = "PvP"
 
 [houses]
-# Které aukce sbírat a ukazovat. Horda vypnutá (Aliance a Horda nejdou na jednom účtu).
-# Pro zapnutí přidej "horde".
-active = ["alliance", "blackwater"]
+# Které aukce sbírat (vše) a které jsou na dashboardu zaškrtnuté na začátku
+# (přepíná se nahoře na stránce, prohlížeč si volbu pamatuje).
+active = ["alliance", "horde", "blackwater"]
+shown = ["alliance", "blackwater"]
 # ID aukcí. Forever PvP: 110 Aliance, 113 Horda, 116 Blackwater
 # (Normal 111/114/117, RP 119/120/121, RP PvP 123/124/125). Mimo Forever: 0 = autodetekce.
 alliance = 110

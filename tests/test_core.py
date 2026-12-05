@@ -157,6 +157,7 @@ def test_report_json_has_no_nan(tmp_path, cfg):
 def test_inactive_house_is_dropped(tmp_path, cfg):
     from ahtrader.demo import generate
     from ahtrader.report import build
+    cfg.raw["houses"]["active"] = ["alliance", "blackwater"]
     assert "horde" not in cfg.active_houses
     store = Store(tmp_path / "store")
     generate(store, days=2)
@@ -165,3 +166,13 @@ def test_inactive_house_is_dropped(tmp_path, cfg):
     assert not any(k.startswith("horde:") for k in data["series"])
     assert all(a["buy_house"] != "horde" and a["sell_house"] != "horde" for a in data["arbitrage"])
     assert all(s["house"] != "horde" for s in data["snipes"]["snipes"])
+
+
+def test_default_shown_houses(tmp_path, cfg):
+    from ahtrader.demo import generate
+    from ahtrader.report import build
+    store = Store(tmp_path / "store")
+    generate(store, days=2)
+    data = build(cfg, store, tmp_path / "site", demo=True)
+    assert data["meta"]["active_houses"] == ["alliance", "horde", "blackwater"]
+    assert data["meta"]["default_houses"] == ["alliance", "blackwater"]

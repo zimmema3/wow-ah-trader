@@ -34,6 +34,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             "realm": meta.get("realm_names"), "houses": meta.get("houses"),
             "last_snapshot": meta.get("last_snapshot"), "snapshots_loaded": 0,
             "has_horde_alt": cfg.strategy["has_horde_alt"], "active_houses": active,
+            "default_houses": [h for h in cfg["houses"].get("shown", active) if h in active],
             "source": meta.get("source", "api"),
             "cut": cfg.fees["cut"], "deposit_rate": cfg.fees["deposit_rate"],
             "strategy": cfg.strategy,

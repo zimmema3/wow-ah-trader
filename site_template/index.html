@@ -44,6 +44,11 @@ h1 { font-size: 22px; margin: 0; }
 h2 { font-size: 16px; margin: 0 0 4px; }
 .sub { color: var(--ink-2); font-size: 13px; }
 .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 8px; margin: 14px 0 0; }
+.housepick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; }
+.housepick .lbl { color: var(--muted); margin-right: 2px; }
+.housepick label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer; user-select: none; }
+.housepick label:has(input:not(:checked)) { opacity: .55; }
+.housepick input { margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0; }
 .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
 .tile .v { font-size: 24px; font-weight: 600; }
@@ -106,6 +111,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
     <h1>AH Trader</h1>
     <span class="sub" id="status">Načítám…</span>
   </header>
+  <div class="housepick" id="housepick"></div>
   <div id="banner"></div>
   <div class="tiles" id="tiles"></div>
   <nav id="tabs"></nav>
@@ -137,9 +143,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
   <section id="t-arb">
     <div class="card">
       <h2>Arbitráž mezi aukcemi</h2>
-      <p class="help">Koupit na jedné aukci, prodat na druhé (Aliance ↔ Blackwater). Na Blackwater je cut 15 %, takže se vyplatí jen větší rozdíly.</p>
+      <p class="help">Koupit na jedné aukci, prodat na druhé. Na Blackwater je cut 15 %, takže se vyplatí jen větší rozdíly. Horda ↔ Aliance jde jen přes Blackwater.</p>
       <div class="controls">
-        <label class="horde-only"><input type="checkbox" id="arb-nohorde"> jen bez hordského altu</label>
         <span id="arb-routes"></span>
       </div>
       <div class="tablewrap" id="tbl-arb"></div>
@@ -195,7 +200,9 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
 
 <script>
 const ALL_HOUSES = { alliance: "Aliance", blackwater: "Blackwater", horde: "Horda" };
-let HOUSES = { ...ALL_HOUSES };
+let HOUSES = { ...ALL_HOUSES };   // houses picked at the top of the page
+let SEL = new Set(Object.keys(ALL_HOUSES));
+const inSel = (r) => [r.house, r.buy_house, r.sell_house, r.via].every((h) => !h || SEL.has(h));
 const DOW = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
 const TABS = [
   ["snipe", "Vendor snipe"], ["deals", "Nákup"], ["sells", "Prodej"], ["arb", "Arbitráž"],
@@ -228,6 +235,7 @@ const itemChartLink = (id) => `<a href="#" data-chart="${id}" title="Graf">📈<
 // ---------- generic sortable table ----------
 function table(key, rows, cols, opts = {}) {
   const el = $("#tbl-" + key);
+  rows = rows.filter(inSel);
   const f = state.filter[key];
   if (f) rows = rows.filter((r) => (r.house || r.buy_house) === f);
   if (opts.extraFilter) rows = rows.filter(opts.extraFilter);
@@ -253,7 +261,7 @@ function table(key, rows, cols, opts = {}) {
 function houseFilter(key, rerender) {
   const box = document.querySelector(`[data-house-filter="${key}"]`);
   if (!box) return;
-  box.innerHTML = `<label>Aukce <select><option value="">všechny</option>${Object.entries(HOUSES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>`;
+  box.innerHTML = `<label>Aukce <select><option value="">všechny</option>${Object.entries(HOUSES).map(([k, v]) => `<option value="${k}" ${state.filter[key] === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
   box.querySelector("select").onchange = (e) => { state.filter[key] = e.target.value; rerender(); };
 }
 
@@ -301,8 +309,6 @@ function renderSells() {
 }
 
 function renderArb() {
-  const nh = $("#arb-nohorde");
-  if (D.meta?.has_horde_alt === false && !nh.dataset.init) { nh.checked = false; nh.dataset.init = 1; }
   const cut = D.meta?.cut || {};
   $("#arb-routes").innerHTML = `<span class="sub">Cut: ${Object.keys(HOUSES).map((h) => `${HOUSES[h]} ${pct(cut[h])}`).join(", ")}</span>`;
   table("arb", D.arbitrage || [], [
@@ -315,9 +321,8 @@ function renderArb() {
     { k: "profit", h: "Zisk celkem", f: (r) => `<b class="pos">${gold(r.profit)}</b>` },
     { k: "roi", h: "ROI", f: (r) => pct(r.roi) },
     { k: "daily_sold", h: "Prodá se/den", f: (r) => num(r.daily_sold, 1) },
-  ], { extraFilter: (r) => !nh.checked || !r.needs_horde_alt, empty: "Žádná arbitráž po poplatcích v plusu." });
+  ], { empty: "Žádná arbitráž po poplatcích v plusu." });
 }
-$("#arb-nohorde").onchange = () => renderArb();
 
 function divColor(v, max) {
   if (v == null) return "transparent";
@@ -328,7 +333,7 @@ function divColor(v, max) {
 
 function renderHeat() {
   const box = document.querySelector('[data-house-only="heat"]');
-  const houses = Object.keys(D.timing?.heatmap || {});
+  const houses = Object.keys(D.timing?.heatmap || {}).filter((h) => SEL.has(h));
   if (!houses.length) { $("#heat").innerHTML = '<div class="empty">Zatím málo dat (potřeba aspoň 2 dny).</div>'; return; }
   if (!houses.includes(state.heatHouse)) state.heatHouse = houses[0];
   box.innerHTML = `<label>Aukce <select>${houses.map((h) => `<option value="${h}" ${h === state.heatHouse ? "selected" : ""}>${HOUSES[h] || h}</option>`).join("")}</select></label>`;
@@ -503,7 +508,7 @@ $("#item-q").onchange = (e) => {
 
 function renderAuct() {
   const lists = D.auctionator || {};
-  const keys = Object.keys(lists);
+  const keys = Object.keys(lists).filter((h) => SEL.has(h));
   $("#auct").innerHTML = keys.length ? keys.map((h) => `<h2 style="margin-top:10px">${house(h)}</h2>
     <textarea readonly id="al-${h}">${esc(lists[h])}</textarea>
     <button class="copy" data-copy="al-${h}">Kopírovat</button>`).join("") : '<div class="empty">Teď nic ke koupi.</div>';
@@ -527,23 +532,45 @@ function render() {
     : `Poslední data ${fmtTime(m.last_ts)} · ${num(m.snapshots_loaded)} snapshotů · zdroj ${m.source === "auctionator" ? "Auctionator" : "Blizzard API"}${m.realm ? " · " + m.realm.join(", ") : ""}`;
   if (D.demo) $("#banner").innerHTML = '<div class="banner"><b>DEMO data</b> – simulovaný trh, nejsou to skutečné ceny.</div>';
   $("#foot").innerHTML = `Vygenerováno ${fmtTime(D.generated)}. Jen čtení dat (Auctionator scan / oficiální API) · nakupuje se ručně · ceny v g/s/c.`;
-  const act = D.meta?.active_houses;
-  if (act?.length) HOUSES = Object.fromEntries(act.filter((h) => ALL_HOUSES[h]).map((h) => [h, ALL_HOUSES[h]]));
-  const horde = "horde" in HOUSES;
-  document.querySelectorAll(".horde-only").forEach((e) => e.hidden = !horde);
+  if (!D.empty) $("#item-list").innerHTML = Object.values(D.catalog || {}).map((c) => `<option value="${esc(c.name)}">`).join("");
+  housePicker();
+}
+
+function housePicker() {
+  const avail = (D.meta?.active_houses?.length ? D.meta.active_houses : Object.keys(ALL_HOUSES)).filter((h) => ALL_HOUSES[h]);
+  let saved = null; try { saved = JSON.parse(localStorage.getItem("ahhouses")); } catch {}
+  const def = D.meta?.default_houses || ["alliance", "blackwater"];
+  const start = (Array.isArray(saved) ? saved : def).filter((h) => avail.includes(h));
+  SEL = new Set(start.length ? start : avail);
+  $("#housepick").innerHTML = '<span class="lbl">Aukce:</span>' + avail.map((h) =>
+    `<label><input type="checkbox" value="${h}" ${SEL.has(h) ? "checked" : ""}><span class="dot" style="background:var(--s-${h})"></span>${ALL_HOUSES[h]}</label>`).join("");
+  $("#housepick").querySelectorAll("input").forEach((i) => i.onchange = () => {
+    const on = [...$("#housepick").querySelectorAll("input:checked")].map((x) => x.value);
+    if (!on.length) { i.checked = true; return; }   // keep at least one house
+    SEL = new Set(on);
+    try { localStorage.setItem("ahhouses", JSON.stringify(on)); } catch {}
+    refresh();
+  });
+  refresh();
+}
+
+function refresh() {
+  HOUSES = Object.fromEntries(Object.keys(ALL_HOUSES).filter((h) => SEL.has(h)).map((h) => [h, ALL_HOUSES[h]]));
+  for (const k in state.filter) if (state.filter[k] && !SEL.has(state.filter[k])) state.filter[k] = "";
   if (D.empty) return;
+  const snipes = (D.snipes?.snipes || []).filter(inSel), deals = (D.deals || []).filter(inSel), arb = (D.arbitrage || []).filter(inSel);
+  const sum = (rows) => rows.reduce((a, s) => a + s.profit, 0);
   const tiles = [
-    ["snipe", (D.snipes?.snipes || []).length, "vendor snipů", (D.snipes?.snipes || []).reduce((a, s) => a + s.profit, 0)],
-    ["deals", (D.deals || []).length, "nákupů pod trhem", (D.deals || []).reduce((a, s) => a + s.profit, 0)],
-    ["arb", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).length, horde ? "arbitráží bez hordy" : "arbitráží", (D.arbitrage || []).filter((a) => !a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)],
+    ["snipe", snipes.length, "vendor snipů", sum(snipes)],
+    ["deals", deals.length, "nákupů pod trhem", sum(deals)],
+    ["arb", arb.length, "arbitráží", sum(arb)],
   ];
-  if (horde) tiles.push(["arb", (D.arbitrage || []).filter((a) => a.needs_horde_alt).length, "arbitráží s hordou", (D.arbitrage || []).filter((a) => a.needs_horde_alt).reduce((a, s) => a + s.profit, 0)]);
   $("#tiles").innerHTML = tiles.map(([t, n, l, p]) => `<div class="tile" data-goto="${t}"><div class="v">${n}</div><div class="l">${l}${p ? " · zisk " + gold(p) : ""}</div></div>`).join("");
   document.querySelectorAll("[data-goto]").forEach((t) => t.onclick = () => select(t.dataset.goto));
-  $("#item-list").innerHTML = Object.values(D.catalog || {}).map((c) => `<option value="${esc(c.name)}">`).join("");
   houseFilter("snipe", renderSnipes); houseFilter("deals", renderDeals); houseFilter("sells", renderSells);
   houseFilter("timing", renderTiming); houseFilter("pred", renderPred);
   renderSnipes(); renderDeals(); renderSells(); renderArb(); renderHeat(); renderTiming(); renderPred(); renderAuct();
+  if ($("#t-chart").classList.contains("on")) drawChart();
 }
 
 $("#tabs").innerHTML = TABS.map(([k, v]) => `<button data-t="${k}">${v}</button>`).join("");
