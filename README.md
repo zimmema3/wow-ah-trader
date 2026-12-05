@@ -7,22 +7,20 @@ Data se jen čtou a nakupuje i prodává se ručně.
 
 ## Jak to funguje
 
-1. Ve hře pustíš v **Auctionatoru full scan** a dáš `/reload` nebo se odhlásíš.
-2. **Watcher** na herním PC si všimne, že se změnil `Auctionator.lua`. Ceny načte a pushne je na GitHub (větev `data`).
-   Při prvním importu převezme i historii, kterou má Auctionator uloženou (cca 3 týdny po dnech).
-3. **GitHub Actions** (každých 30 min) doplní z oficiálního Blizzard API názvy itemů a vendor ceny a přestaví dashboard.
+Všechno běží samo na GitHubu, hra ani PC nemusí být zapnuté.
 
-Skenuj na **všech aukcích, které chceš sledovat**:
-- alianční aukce (Stormwind, Ironforge, Darnassus),
-- **Blackwater** (Booty Bay, Gadgetzan, Everlook),
-- hordská aukce, pokud máš hordský alt.
+1. **GitHub Actions** každých 30 min stáhne přes oficiální Blizzard API aukce WoW: Forever
+   pro ruleset **PvP** (Aliance 110, Horda 113, Blackwater 116), běžné aukce i commodities.
+   Nová data jsou zhruba jednou za hodinu.
+2. Spočítá souhrn za item a hodinu a uloží ho na větev `data`.
+3. Doplní názvy a vendor ceny a přestaví dashboard.
 
-Auctionator ukládá každou aukci zvlášť a watcher je pozná podle názvu (Alliance, Horde, Neutral).
+Forever API Blizzard oficiálně nedokumentuje. Používá namespace `dynamic-forever-eu`
+a endpoint `/data/wow/ruleset/{id}/auctions/{house}` (ověřeno 5. 12. 2026).
+Jiný ruleset nastavíš v `config.toml`: `ruleset_id` a ID aukcí v `[houses]`.
 
-> Proč ne rovnou API? Blizzard API pro Forever žádný namespace nemá. U Classic realmů vrací
-> jen seznam aukcí, ale samotné aukce s cenami vrací 404 (ověřeno 5. 12. 2026).
-> Kdyby to Blizzard zapnul, stačí v `config.toml` nastavit `[source] mode = "api"`
-> a sběr poběží sám každou hodinu.
+**Záloha, kdyby API přestalo fungovat:** `[source] mode = "addon"` a na herním PC
+`start_watcher.bat`, který importuje scany z Auctionatoru (viz níže).
 
 ## Co dashboard ukazuje
 
@@ -39,7 +37,7 @@ Auctionator ukládá každou aukci zvlášť a watcher je pozná podle názvu (A
 Zisk = prodej × (1 − cut) − nákup − deposit × (1 − šance na prodej).
 Cut je 5 % na frakční aukci a 15 % na Blackwater.
 
-## Instalace na herním PC
+## Záloha: import z Auctionatoru (jen když nejde API)
 
 1. Nainstaluj **Python 3.12+** (https://www.python.org/downloads/, při instalaci zaškrtni *Add python.exe to PATH*)
    a **Git** (https://git-scm.com/download/win).
