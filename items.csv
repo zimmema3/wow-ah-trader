@@ -506,6 +506,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 1934,Stonemason Trousers,UNCOMMON,Armor,Leather,731.0,3656.0,ok
 1935,Assassin's Blade,RARE,Weapon,Dagger,2974.0,14874.0,ok
 1936,Goblin Screwdriver,UNCOMMON,Weapon,Dagger,1113.0,5569.0,ok
+1938,Block Mallet,UNCOMMON,Weapon,Mace,1962.0,9810.0,ok
 1943,Goblin Mail Leggings,UNCOMMON,Armor,Mail,713.0,3566.0,ok
 1944,Metalworking Gloves,UNCOMMON,Armor,Leather,259.0,1296.0,ok
 1945,Woodworking Gloves,UNCOMMON,Armor,Leather,267.0,1337.0,ok
@@ -1138,6 +1139,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3240,Coarse Weightstone,COMMON,Consumable,Other,10.0,40.0,ok
 3241,Heavy Weightstone,COMMON,Consumable,Other,40.0,160.0,ok
 3260,Scarlet Initiate Robes,COMMON,Armor,Cloth,6.0,31.0,ok
+3261,Webbed Cloak,COMMON,Armor,Cloth,7.0,35.0,ok
 3262,Putrid Wooden Hammer,COMMON,Weapon,Mace,10.0,54.0,ok
 3263,Webbed Pants,COMMON,Armor,Cloth,4.0,22.0,ok
 3279,Battle Chain Boots,COMMON,Armor,Mail,105.0,525.0,ok
@@ -4487,6 +4489,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13363,Municipal Proclamation,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13364,Ezra Grimm's Advertisement,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13365,Town Meeting Notice,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
+13366,Ingenious Toy,POOR,Miscellaneous,Junk,3000.0,12000.0,ok
 13367,Wrapped Gift,POOR,Consumable,Other,0.0,0.0,ok
 13379,Piccolo of the Flaming Fire,RARE,Armor,Miscellaneous,10734.0,42939.0,ok
 13422,Stonescale Eel,COMMON,Trade Goods,Other,10.0,40.0,ok
@@ -6132,6 +6135,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 17186,Small Targe,COMMON,Armor,Shield,48.0,243.0,ok
 17187,Banded Buckler,COMMON,Armor,Shield,215.0,1078.0,ok
 17189,Metal Buckler,COMMON,Armor,Shield,2408.0,12043.0,ok
+17190,Ornate Buckler,COMMON,Armor,Shield,6921.0,34609.0,ok
 17192,Reinforced Targe,COMMON,Armor,Shield,879.0,4399.0,ok
 17222,Spider Sausage,COMMON,Consumable,Food & Drink,300.0,1200.0,ok
 17413,Codex: Prayer of Fortitude,RARE,Recipe,Book,7750.0,31000.0,ok
