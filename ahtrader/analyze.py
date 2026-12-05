@@ -95,6 +95,7 @@ def deals(st: pd.DataFrame, cfg: Config) -> list[dict]:
             "discount": round(1 - r["cur_min"] / r["med7"], 3), "qty": qty,
             "profit_unit": round(unit), "profit": round(unit * qty), "roi": round(roi, 3),
             "daily_sold": round(daily, 1), "p_sell": round(p, 2),
+            "supply_days": _supply_days(r["cur_qty"], daily),
         })
     out.sort(key=lambda d: -d["profit"])
     return out
@@ -117,8 +118,29 @@ def sells(st: pd.DataFrame, cfg: Config) -> list[dict]:
             "premium": round(r["cur_min"] / r["med7"] - 1, 3),
             "net_unit": round(price * (1 - cfg.cut(r["house"]))),
             "daily_sold": round(daily, 1), "listed": int(r["cur_qty"]),
+            "supply_days": _supply_days(r["cur_qty"], daily),
         })
     out.sort(key=lambda d: -d["premium"] * d["daily_sold"])
+    return out
+
+
+def _supply_days(listed, daily) -> float | None:
+    """How many days the quantity already listed would take to sell at the current pace."""
+    listed = 0 if listed != listed else float(listed)
+    return round(listed / daily, 1) if daily and daily == daily else None
+
+
+def liquidity(st: pd.DataFrame) -> dict:
+    """Per house:item -> [sold per day, listed now, cheapest now, 7d median] for the item page."""
+    out = {}
+    for r in st.itertuples():
+        d = r.daily_sold if r.daily_sold == r.daily_sold else 0
+        if not r.listed_now and not d:
+            continue
+        out[f"{r.house}:{int(r.item_id)}"] = [
+            round(float(d), 1), int(r.cur_qty) if r.listed_now else 0,
+            round(r.cur_min) if r.listed_now else None,
+            round(r.med7) if r.med7 == r.med7 else None]
     return out
 
 
@@ -158,6 +180,7 @@ def arbitrage(st: pd.DataFrame, cfg: Config) -> list[dict]:
                 "spread": round(sell / ra["cur_min"] - 1, 3), "qty": qty,
                 "profit_unit": round(unit), "profit": round(unit * qty), "roi": round(roi, 3),
                 "daily_sold": round(daily, 1),
+                "supply_days": _supply_days(rb["cur_qty"] if rb["listed_now"] else 0, daily),
             })
     out.sort(key=lambda d: -d["profit"])
     return out

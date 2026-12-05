@@ -21,6 +21,7 @@ MARKET_QTY_SHARE = 0.15     # "market" price = avg unit price of the cheapest 15
 OUTLIER_BELOW_MEDIAN = 0.4  # lots under 40 % of the median are excluded from "market"
 NEAR_MIN = 1.05            # qty_near_min = quantity listed at <= min * 1.05
 MAX_STATE_AGE = timedelta(hours=2, minutes=30)
+REPOST_LOW, REPOST_HIGH = 0.75, 1.0  # a re-post is the same stack at the same or a lower (undercut) price
 
 
 # ---------------------------------------------------------------- pure functions
@@ -49,9 +50,23 @@ def aggregate(auctions: list[dict], prev: dict | None, ts: datetime) -> tuple[pd
         prev_ts = datetime.fromisoformat(prev["ts"])
         if timedelta(0) < ts - prev_ts <= MAX_STATE_AGE:
             sold_valid = True
-            for aid, (item_id, qty, _buyout, time_left) in prev["auctions"].items():
-                if aid not in state_auctions and time_left in SOLD_IF_TIME_LEFT:
-                    sold[item_id] += qty
+            # new lots per (item, qty) – a cancelled auction that is re-posted (usually undercut)
+            # reappears with the same stack size at a similar price; that is not a sale
+            reposts: dict[tuple, list[float]] = defaultdict(list)
+            for aid, (item_id, qty, buyout, _tl) in state_auctions.items():
+                if aid not in prev["auctions"] and buyout > 0:
+                    reposts[(item_id, qty)].append(buyout / qty)
+            for aid, (item_id, qty, buyout, time_left) in prev["auctions"].items():
+                if aid in state_auctions or time_left not in SOLD_IF_TIME_LEFT:
+                    continue
+                cands = reposts.get((item_id, qty))
+                if cands and buyout > 0:
+                    unit = buyout / qty
+                    match = next((i for i, u in enumerate(cands) if REPOST_LOW * unit <= u <= REPOST_HIGH * unit), None)
+                    if match is not None:
+                        cands.pop(match)
+                        continue
+                sold[item_id] += qty
 
     rows = []
     for item_id, lots in per_item.items():

@@ -177,11 +177,13 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
   <section id="t-chart">
     <div class="card">
       <h2 id="chart-title">Graf itemu</h2>
+      <p class="help">Likvidita: kolik se toho prodá za den (zmizelé aukce bez přestavených) a za kolik dní by se prodalo všechno, co už na aukci leží.</p>
       <div class="controls">
         <input type="search" id="item-q" list="item-list" placeholder="Hledat item…" style="min-width:240px">
         <datalist id="item-list"></datalist>
         <select id="chart-metric"><option value="mkt">Tržní cena</option><option value="min">Nejnižší cena</option></select>
       </div>
+      <div class="tablewrap" id="chart-liq" style="margin-bottom:12px"></div>
       <div class="legend" id="chart-legend"></div>
       <div class="chart" id="chart-price"></div>
       <h2 style="margin-top:14px">Nabídka (kusů na aukci)</h2>
@@ -297,6 +299,7 @@ function renderDeals() {
     { k: "profit", h: "Zisk celkem", f: (r) => `<b class="pos">${gold(r.profit)}</b>` },
     { k: "roi", h: "ROI", f: (r) => pct(r.roi) },
     { k: "daily_sold", h: "Prodá se/den", title: "Odhad z mizejících aukcí", f: (r) => num(r.daily_sold, 1) },
+    SUPPLY_COL,
   ], { empty: "Teď nic výrazně pod mediánem, co by se vyplatilo." });
 }
 
@@ -309,6 +312,7 @@ function renderSells() {
     { k: "premium", h: "Nad mediánem", f: (r) => `<span class="pos">${pct(r.premium, true)}</span>` },
     { k: "net_unit", h: "Dostaneš/ks", f: (r) => gold(r.net_unit) },
     { k: "daily_sold", h: "Prodá se/den", f: (r) => num(r.daily_sold, 1) },
+    SUPPLY_COL,
     { k: "listed", h: "Na aukci", f: (r) => num(r.listed) },
   ], { empty: "Nic teď není výrazně nad svým mediánem." });
 }
@@ -326,6 +330,7 @@ function renderArb() {
     { k: "profit", h: "Zisk celkem", f: (r) => `<b class="pos">${gold(r.profit)}</b>` },
     { k: "roi", h: "ROI", f: (r) => pct(r.roi) },
     { k: "daily_sold", h: "Prodá se/den", f: (r) => num(r.daily_sold, 1) },
+    SUPPLY_COL,
   ], { empty: "Žádná arbitráž po poplatcích v plusu." });
 }
 
@@ -480,6 +485,19 @@ function bindTips(root) {
   });
 }
 
+const supply = (v) => v == null ? "–" : `<span class="${v > 7 ? "neg" : v > 3 ? "" : "pos"}">${v > 99 ? "99+" : num(v, 1)}</span>`;
+const SUPPLY_COL = { k: "supply_days", h: "Zásoba (dní)", title: "Za kolik dní se prodá to, co už je na aukci, při současném tempu. Hodně = pomalý trh, nikdo to moc nekupuje.",
+  f: (r) => supply(r.supply_days), sort: (r) => r.supply_days ?? 1e9 };
+
+function renderLiq(id) {
+  const rows = Object.keys(HOUSES).map((h) => [h, D.liquidity?.[`${h}:${id}`]]).filter((p) => p[1]);
+  if (!rows.length) { $("#chart-liq").innerHTML = '<div class="empty">Item teď není na žádné vybrané aukci a za poslední týden se neprodal.</div>'; return; }
+  const est = D.sold_estimated ? ' <span class="sub">(odhad – zatím málo dat)</span>' : "";
+  $("#chart-liq").innerHTML = `<table><thead><tr><th class="l">Aukce</th><th>Nejlevnější</th><th>Medián 7d</th><th>Na aukci</th><th>Prodá se/den${est}</th><th title="${esc(SUPPLY_COL.title)}">Zásoba (dní)</th></tr></thead><tbody>`
+    + rows.map(([h, [sold, qty, min, med]]) => `<tr><td class="l">${house(h)}</td><td>${gold(min)}</td><td>${gold(med)}</td><td>${num(qty)}</td><td>${num(sold, 1)}</td><td>${supply(sold ? qty / sold : null)}</td></tr>`).join("")
+    + "</tbody></table>";
+}
+
 let chartItem = null;
 function openChart(id) {
   if (!D) return;
@@ -493,6 +511,7 @@ function drawChart() {
   if (!D) return;
   const id = chartItem;
   if (!id) { $("#chart-price").innerHTML = '<div class="empty">Vyber item (nebo klikni na 📈 v tabulkách).</div>'; $("#chart-qty").innerHTML = ""; return; }
+  renderLiq(id);
   const metric = $("#chart-metric").value;
   const list = Object.keys(HOUSES).map((h) => [h, D.series?.[`${h}:${id}`]]).filter((p) => p[1]);
   $("#chart-title").textContent = "Graf itemu – " + (D.catalog?.[id]?.name || id);

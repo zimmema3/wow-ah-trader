@@ -87,6 +87,8 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             if mats else {"status": "no_materials"},
             "series": analyze.series(df, keys),
             "catalog": catalog,
+            "liquidity": analyze.liquidity(st),
+            "sold_estimated": bool(st["sold_estimated"].any()),
             "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names, active),
         })
         data["meta"]["snapshots_loaded"] = int(df["ts"].nunique())

@@ -189,3 +189,20 @@ def test_snipe_exclude_and_suspect(cfg):
     assert out[0]["suspect"] and out[0]["hours_below"] == 10
     out = _mark_snipes([{"item_id": 10, "house": "alliance"}], df.tail(2), items, cfg)
     assert not out[0]["suspect"]
+
+
+def test_repost_is_not_a_sale():
+    prev_a = [auc(1, 10, 20, 2000, "LONG"), auc(2, 10, 20, 2000, "LONG")]
+    _, prev = aggregate(prev_a, None, T0)
+    # auction 1 cancelled and re-posted 5 % cheaper (same stack), auction 2 really sold
+    rows, _ = aggregate([auc(3, 10, 20, 1900)], prev, T0 + timedelta(hours=1))
+    assert rows.set_index("item_id").loc[10, "sold_qty"] == 20
+
+
+def test_liquidity_and_supply(cfg):
+    from ahtrader.analyze import liquidity, sells
+    df = _history({"alliance": (10, 1000, 1000)}, sold=1)      # 24 sold/day, 100 listed
+    st = item_stats(df, _items())
+    liq = liquidity(st)
+    sold, qty, mn, med = liq["alliance:10"]
+    assert sold == 24 and qty == 100 and mn == 1000
