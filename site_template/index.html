@@ -120,8 +120,9 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
   <section id="t-snipe">
     <div class="card">
       <h2>Vendor snipe – levnější než výkup u NPC</h2>
-      <p class="help">Koupíš na aukci a hned prodáš obchodníkovi. Data jsou z posledního snapshotu, nejlevnější kusy už mohl někdo vykoupit.</p>
-      <div class="controls" data-house-filter="snipe"></div>
+      <p class="help">Koupíš na aukci a hned prodáš obchodníkovi. Data jsou z posledního snapshotu, nejlevnější kusy už mohl někdo vykoupit.
+        Itemy, které visí pod vendor cenou mnoho hodin, jsou skryté jako podezřelé: API u nich asi hlásí vendor cenu, ale NPC je nekoupí.</p>
+      <div class="controls"><span data-house-filter="snipe"></span><label><input type="checkbox" id="snipe-suspect"> ukázat podezřelé <span id="snipe-suspect-n"></span></label></div>
       <div class="tablewrap" id="tbl-snipe"></div>
     </div>
   </section>
@@ -278,7 +279,10 @@ function renderSnipes() {
     { k: "profit", h: "Zisk", f: (r) => `<b class="pos">${gold(r.profit)}</b>` },
     { k: "time_left", h: "Zbývá", f: (r) => ({ SHORT: "< 30 min", MEDIUM: "30 min–2 h", LONG: "2–12 h", VERY_LONG: "12–48 h" }[r.time_left] || r.time_left) },
   ];
-  table("snipe", rows, cols, { empty: "Žádný item pod vendor cenou v posledním snapshotu." });
+  const show = $("#snipe-suspect").checked;
+  $("#snipe-suspect-n").textContent = `(${rows.filter((r) => r.suspect && inSel(r)).length})`;
+  cols[0].f = (r) => itemLink(r.item_id, r.name, D.catalog?.[r.item_id]?.q) + (r.suspect ? ` <span class="tag" title="Pod vendor cenou ${r.hours_below} z posledních 24 h – vendor ho asi nebere">podezřelé</span>` : "");
+  table("snipe", rows, cols, { extraFilter: (r) => show || !r.suspect, empty: "Žádný item pod vendor cenou v posledním snapshotu." });
 }
 
 function renderDeals() {
@@ -559,7 +563,7 @@ function refresh() {
   HOUSES = Object.fromEntries(Object.keys(ALL_HOUSES).filter((h) => SEL.has(h)).map((h) => [h, ALL_HOUSES[h]]));
   for (const k in state.filter) if (state.filter[k] && !SEL.has(state.filter[k])) state.filter[k] = "";
   if (D.empty) return;
-  const snipes = (D.snipes?.snipes || []).filter(inSel), deals = (D.deals || []).filter(inSel), arb = (D.arbitrage || []).filter(inSel);
+  const snipes = (D.snipes?.snipes || []).filter((s) => inSel(s) && !s.suspect), deals = (D.deals || []).filter(inSel), arb = (D.arbitrage || []).filter(inSel);
   const sum = (rows) => rows.reduce((a, s) => a + s.profit, 0);
   const tiles = [
     ["snipe", snipes.length, "vendor snipů", sum(snipes)],
@@ -576,6 +580,7 @@ function refresh() {
   if ($("#t-chart").classList.contains("on")) drawChart();
 }
 
+$("#snipe-suspect").onchange = () => renderSnipes();
 $("#tabs").innerHTML = TABS.map(([k, v]) => `<button data-t="${k}">${v}</button>`).join("");
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => select(b.dataset.t));
 let start = "deals"; try { start = localStorage.getItem("ahtab") || start; } catch {}

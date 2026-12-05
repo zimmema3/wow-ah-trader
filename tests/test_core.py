@@ -176,3 +176,15 @@ def test_default_shown_houses(tmp_path, cfg):
     data = build(cfg, store, tmp_path / "site", demo=True)
     assert data["meta"]["active_houses"] == ["alliance", "horde", "blackwater"]
     assert data["meta"]["default_houses"] == ["alliance", "blackwater"]
+
+
+def test_snipe_exclude_and_suspect(cfg):
+    from ahtrader.report import _mark_snipes
+    items = pd.DataFrame([{"item_id": 10, "sell_price": 100}, {"item_id": 5530, "sell_price": 125}]).set_index("item_id")
+    df = _history({"alliance": (10, 50, 50)}, hours=10)       # 10 h below vendor price -> suspect
+    sn = [{"item_id": 10, "house": "alliance"}, {"item_id": 5530, "house": "alliance"}]
+    out = _mark_snipes(sn, df, items, cfg)
+    assert [s["item_id"] for s in out] == [10]
+    assert out[0]["suspect"] and out[0]["hours_below"] == 10
+    out = _mark_snipes([{"item_id": 10, "house": "alliance"}], df.tail(2), items, cfg)
+    assert not out[0]["suspect"]

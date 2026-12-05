@@ -52,6 +52,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             snipes_doc = {"ts": meta.get("last_snapshot"), "per_unit": True,
                           "snipes": analyze.price_snipes(st, int(cfg.strategy["snipe_min_profit"]))}
         snipes_doc["snipes"] = [s for s in snipes_doc["snipes"] if s.get("house") in active]
+        snipes_doc["snipes"] = _mark_snipes(snipes_doc["snipes"], df, items, cfg)
         names = items["name"].dropna().to_dict() if not items.empty else {}
         for s in snipes_doc["snipes"]:
             s["name"] = names.get(s["item_id"], f"item {s['item_id']}")
@@ -99,6 +100,25 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
     shutil.copy(TEMPLATE, site / "index.html")
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return data
+
+
+def _mark_snipes(snipes: list[dict], df: pd.DataFrame, items: pd.DataFrame, cfg: Config) -> list[dict]:
+    """Drop excluded items; flag items that sat below vendor price for many hours (vendor likely refuses them)."""
+    excl = {int(i) for i in cfg.strategy.get("snipe_exclude", [])}
+    limit = int(cfg.strategy.get("snipe_suspect_hours", 6))
+    snipes = [s for s in snipes if int(s["item_id"]) not in excl]
+    hours = {}
+    if snipes and not df.empty and not items.empty and "sell_price" in items:
+        ids = {int(s["item_id"]) for s in snipes}
+        d = df[df["item_id"].isin(ids) & (df["ts"] >= df["ts"].max() - pd.Timedelta(hours=24))]
+        vendor = pd.to_numeric(items["sell_price"], errors="coerce")
+        d = d.assign(v=d["item_id"].map(vendor))
+        below = d[d["min_unit"] < d["v"]]
+        hours = below.groupby(["house", "item_id"])["ts"].nunique().to_dict()
+    for s in snipes:
+        s["hours_below"] = int(hours.get((s["house"], int(s["item_id"])), 0))
+        s["suspect"] = s["hours_below"] >= limit
+    return snipes
 
 
 def _only(df: pd.DataFrame, houses: list[str]) -> pd.DataFrame:
