@@ -52,6 +52,7 @@ h2 { font-size: 16px; margin: 0 0 4px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0; }
 .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
 .tile .v { font-size: 24px; font-weight: 600; }
+.tile.total { cursor: default; border-color: var(--good); border-width: 2px; padding: 11px 13px; }
 .tile .l { color: var(--ink-2); font-size: 12px; }
 nav { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
 nav button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-2);
@@ -565,7 +566,9 @@ function refresh() {
     ["deals", deals.length, "nákupů pod trhem", sum(deals)],
     ["arb", arb.length, "arbitráží", sum(arb)],
   ];
-  $("#tiles").innerHTML = tiles.map(([t, n, l, p]) => `<div class="tile" data-goto="${t}"><div class="v">${n}</div><div class="l">${l}${p ? " · zisk " + gold(p) : ""}</div></div>`).join("");
+  const total = sum(snipes) + sum(deals) + sum(arb);
+  $("#tiles").innerHTML = tiles.map(([t, n, l, p]) => `<div class="tile" data-goto="${t}"><div class="v">${n}</div><div class="l">${l}${p ? " · zisk " + gold(p) : ""}</div></div>`).join("")
+    + `<div class="tile total" title="Součet zisku ze všech příležitostí na vybraných aukcích. Stejný item může být v nákupu i arbitráži, takže je to horní odhad."><div class="v pos">${gold(total)}</div><div class="l">zisk celkem (všechny příležitosti)</div></div>`;
   document.querySelectorAll("[data-goto]").forEach((t) => t.onclick = () => select(t.dataset.goto));
   houseFilter("snipe", renderSnipes); houseFilter("deals", renderDeals); houseFilter("sells", renderSells);
   houseFilter("timing", renderTiming); houseFilter("pred", renderPred);
