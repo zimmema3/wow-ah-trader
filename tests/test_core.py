@@ -137,3 +137,18 @@ def test_commodities_to_auctions():
     assert a == [{"id": "c5", "item": {"id": 2770}, "quantity": 20, "buyout": 600, "time_left": "LONG"}]
     rows, _ = aggregate(a, None, T0)
     assert rows.iloc[0]["min_unit"] == 30
+
+
+def test_report_json_has_no_nan(tmp_path, cfg):
+    import json
+    from ahtrader.demo import generate
+    from ahtrader.report import build
+    store = Store(tmp_path / "store")
+    generate(store, days=2)
+    items = store.load_items()
+    items.loc[123456] = {"name": None, "quality": None, "item_class": None, "item_subclass": None,
+                         "sell_price": None, "purchase_price": None, "status": "http404"}
+    store.save_items(items)
+    build(cfg, store, tmp_path / "site")
+    text = (tmp_path / "site" / "data.json").read_text(encoding="utf-8")
+    json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))

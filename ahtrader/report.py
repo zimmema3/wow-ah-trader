@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pandas as pd
 
 from . import analyze
 from .config import Config
@@ -66,7 +69,7 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
 
         catalog = {}
         for r in st.itertuples():
-            catalog.setdefault(int(r.item_id), {"name": r.name, "q": r.quality or "",
+            catalog.setdefault(int(r.item_id), {"name": r.name, "q": r.quality if isinstance(r.quality, str) else "",
                                                 "sub": r.item_subclass if isinstance(r.item_subclass, str) else "",
                                                 "v": int(r.sell_price or 0)})
         data.update({
@@ -85,11 +88,30 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
         data["meta"]["first_ts"] = df["ts"].min().isoformat()
         data["meta"]["last_ts"] = df["ts"].max().isoformat()
 
-    (site / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"),
-                                               default=_json_default), encoding="utf-8")
+    # browsers reject NaN/Infinity in JSON – replace them with null and fail loudly if any remain
+    text = json.dumps(_clean(data), ensure_ascii=False, separators=(",", ":"),
+                      default=_json_default, allow_nan=False)
+    (site / "data.json").write_text(text, encoding="utf-8")
     shutil.copy(TEMPLATE, site / "index.html")
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return data
+
+
+def _clean(o):
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        try:
+            o = o.item()
+        except (ValueError, TypeError):
+            pass
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    if o is pd.NA or o is pd.NaT:
+        return None
+    return o
 
 
 def _json_default(o):
