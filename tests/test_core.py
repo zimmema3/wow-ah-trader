@@ -129,3 +129,11 @@ def test_demo_end_to_end(tmp_path, cfg):
     assert data["meta"]["snapshots_loaded"] > 60
     assert data["prediction"]["status"] == "not_enough_data"
     assert "heatmap" in data["timing"]
+
+
+def test_commodities_to_auctions():
+    from ahtrader.collect import commodities_to_auctions
+    a = commodities_to_auctions([{"id": 5, "item": {"id": 2770}, "quantity": 20, "unit_price": 30, "time_left": "LONG"}])
+    assert a == [{"id": "c5", "item": {"id": 2770}, "quantity": 20, "buyout": 600, "time_left": "LONG"}]
+    rows, _ = aggregate(a, None, T0)
+    assert rows.iloc[0]["min_unit"] == 30

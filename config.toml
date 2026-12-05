@@ -2,8 +2,8 @@
 # Ceny jsou vždy v copperech (1g = 10000c, 1s = 100c).
 
 [source]
-# "addon" = data z Auctionatoru (watcher na herním PC), "api" = Blizzard API (pro Forever teď nefunguje)
-mode = "addon"
+# "api" = Blizzard API každou hodinu (funguje pro Forever), "addon" = import z Auctionatoru (watcher)
+mode = "api"
 
 [addon]
 # Složka hry nebo přímo cesta k Auctionator.lua; prázdné = hledat automaticky na C:–G:
@@ -12,20 +12,22 @@ wow_path = ""
 [api]
 region = "eu"
 locale = "en_GB"
-# Namespace pro WoW Forever zatím není oficiálně zdokumentovaný.
-# Spusť `python -m ahtrader discover` (nebo workflow "discover" na GitHubu)
-# a sem vlož ten, který vrátí data.
-dynamic_namespace = "dynamic-classic1x-eu"
-static_namespace = "static-classic1x-eu"
+# WoW: Forever – aukce jsou po rulesetech: 1 = PvP, 2 = Normal, 3 = RP, 15 = RP PvP
+# (ověřeno 2026-12-05, Blizzard to oficiálně nedokumentuje)
+dynamic_namespace = "dynamic-forever-eu"
+static_namespace = "static-forever-eu"
+static_fallback = "static-classic1x-eu"   # když static-forever item nezná (404)
+ruleset_id = 1
 # 0 = vyber automaticky první connected realm, jehož jméno obsahuje realm_match
 connected_realm_id = 0
 realm_match = "PvP"
 
 [houses]
-# ID aukcí z /auctions/index; 0 = autodetekce podle názvu (Alliance/Horde/Blackwater)
-alliance = 0
-horde = 0
-blackwater = 0
+# ID aukcí. Forever PvP: 110 Aliance, 113 Horda, 116 Blackwater
+# (Normal 111/114/117, RP 119/120/121, RP PvP 123/124/125). Mimo Forever: 0 = autodetekce.
+alliance = 110
+horde = 113
+blackwater = 116
 
 [fees]
 # Aukční cut z prodejní ceny
@@ -48,11 +50,11 @@ snipe_min_profit = 50        # vendor snipe: minimální zisk (50c)
 min_history_hours = 24       # bez aspoň tolika snapshotů se item nehodnotí
 
 [storage]
-hourly_days = 45             # hodinová data držet tolik dní, pak sloučit na denní
+hourly_days = 21             # hodinová data držet tolik dní, pak sloučit na denní
 analysis_days = 14           # kolik dní historie číst pro report
 
 [items]
-max_new_per_run = 1500       # kolik nových itemů (vendor ceny) stáhnout za jeden běh
+max_new_per_run = 4000       # kolik nových itemů (vendor ceny) stáhnout za jeden běh
 
 [predict]
 horizon_hours = 24

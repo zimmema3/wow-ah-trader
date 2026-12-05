@@ -100,6 +100,17 @@ def aggregate(auctions: list[dict], prev: dict | None, ts: datetime) -> tuple[pd
     return df, new_state
 
 
+def commodities_to_auctions(rows: list[dict]) -> list[dict]:
+    """Commodity listings carry unit_price; turn them into auction-shaped dicts."""
+    out = []
+    for c in rows:
+        qty = int(c.get("quantity") or 1)
+        unit = int(c.get("unit_price") or 0)
+        out.append({"id": f"c{c.get('id')}", "item": c.get("item") or {}, "quantity": qty,
+                    "buyout": unit * qty, "time_left": c.get("time_left", "")})
+    return out
+
+
 def find_snipes(auctions: list[dict], vendor: dict[int, int], min_profit: int) -> list[dict]:
     """Auctions whose buyout is lower than what a vendor pays for the whole stack."""
     out = []
@@ -198,6 +209,9 @@ def update_items(cfg: Config, api: Blizzard, store: Store, item_ids: set[int]) -
 
     def fetch(i: int) -> dict:
         r = api.get(f"/data/wow/item/{i}", ns)
+        fb = cfg.api.get("static_fallback")
+        if r.status == 404 and fb:
+            r = api.get(f"/data/wow/item/{i}", fb)
         d = r.data or {}
         if r.status != 200:
             return {"item_id": i, "status": f"http{r.status}"}
@@ -237,9 +251,20 @@ def snapshot_time(last_modified: str | None) -> datetime:
 def collect(cfg: Config, api: Blizzard, store: Store, state_dir: Path) -> bool:
     """Returns True when a new snapshot was written."""
     meta = store.load_meta()
-    realm = resolve_realm(cfg, api, meta)
-    houses = resolve_houses(cfg, api, realm, meta)
     ns = cfg.api["dynamic_namespace"]
+    ruleset = int(cfg.api.get("ruleset_id") or 0)
+    if ruleset:  # WoW: Forever – auctions per ruleset, house ids fixed in config
+        base = f"/data/wow/ruleset/{ruleset}/auctions"
+        houses = {h: int(cfg["houses"].get(h) or 0) for h in HOUSES}
+        meta["ruleset_id"] = ruleset
+        meta["houses"] = houses
+        if not meta.get("realm_names"):
+            r = api.get(f"/data/wow/ruleset/{ruleset}", ns)
+            meta["realm_names"] = [f"Forever {_name((r.data or {}).get('name')) or ruleset}"]
+    else:
+        realm = resolve_realm(cfg, api, meta)
+        houses = resolve_houses(cfg, api, realm, meta)
+        base = f"/data/wow/connected-realm/{realm}/auctions"
 
     frames = []
     raw_by_house: dict[str, list[dict]] = {}
@@ -250,7 +275,7 @@ def collect(cfg: Config, api: Blizzard, store: Store, state_dir: Path) -> bool:
         if not hid:
             print(f"[{house}] no auction house id – skipped")
             continue
-        res = api.get(f"/data/wow/connected-realm/{realm}/auctions/{hid}", ns)
+        res = api.get(f"{base}/{hid}", ns)
         if res.status != 200 or res.data is None:
             print(f"[{house}] HTTP {res.status} – skipped")
             continue
@@ -258,6 +283,9 @@ def collect(cfg: Config, api: Blizzard, store: Store, state_dir: Path) -> bool:
             print(f"[{house}] unchanged since last run ({res.last_modified})")
             continue
         auctions = res.data.get("auctions", []) or []
+        if ruleset:
+            com = api.get(f"{base}/{hid}/commodities", ns)
+            auctions = auctions + commodities_to_auctions((com.data or {}).get("auctions") or [])
         ts = snapshot_time(res.last_modified)
         state_path = state_dir / f"{house}.json.gz"
         rows, new_state = aggregate(auctions, load_state(state_path), ts)
