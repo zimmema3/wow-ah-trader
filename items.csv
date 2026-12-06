@@ -6048,6 +6048,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 16113,Manual: Mageweave Bandage,COMMON,Recipe,First Aid,1250.0,5000.0,ok
 16166,Bean Soup,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 16167,Versicolor Treat,COMMON,Consumable,Food & Drink,6.0,125.0,ok
+16168,Heaven Peach,COMMON,Consumable,Food & Drink,100.0,2000.0,ok
 16169,Wild Ricecake,COMMON,Consumable,Food & Drink,62.0,1000.0,ok
 16170,Steamed Mandu,COMMON,Consumable,Food & Drink,25.0,500.0,ok
 16202,Lesser Eternal Essence,UNCOMMON,Trade Goods,Enchanting,1.0,1.0,ok
@@ -7634,6 +7635,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 285351,,,,,,,http404
 285362,,,,,,,http404
 286152,Plated Armorfish,COMMON,Consumable,Food & Drink,8.0,32.0,ok
+286263,Muradin Bronzebeard's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286265,Alleria's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286266,Antonidas' Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286271,Khadgar's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
@@ -7646,12 +7648,14 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286307,Ansirem's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286308,Attumen's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286309,Danath's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
+286310,Elling Trias' Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286311,Falstad Wildhammer's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286312,Inigo's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286313,Landro Longshot's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286314,Squire Rowan's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286315,Rath'mael's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286316,Mason's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
+286318,Sair's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286533,,,,,,,http404
 286534,,,,,,,http404
 286535,,,,,,,http404
