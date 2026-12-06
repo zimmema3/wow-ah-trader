@@ -778,6 +778,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2457,Elixir of Minor Agility,COMMON,Consumable,Elixirs,15.0,60.0,ok
 2458,Elixir of Minor Fortitude,COMMON,Consumable,Elixirs,15.0,60.0,ok
 2459,Swiftness Potion,COMMON,Consumable,Potions,25.0,100.0,ok
+2463,Studded Doublet,COMMON,Armor,Leather,2739.0,13695.0,ok
 2467,Studded Boots,COMMON,Armor,Leather,1886.0,9430.0,ok
 2469,Studded Gloves,COMMON,Armor,Leather,1266.0,6334.0,ok
 2470,Reinforced Leather Vest,COMMON,Armor,Leather,6790.0,33952.0,ok
