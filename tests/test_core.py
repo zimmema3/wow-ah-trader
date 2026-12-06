@@ -209,6 +209,7 @@ def test_liquidity_and_supply(cfg):
 
 
 def test_alerts(tmp_path, cfg):
+    cfg.raw.setdefault("alerts", {})["enabled"] = True   # the test checks the logic, not the switch
     import json
     from ahtrader.alerts import run
     site = tmp_path / "site"; site.mkdir()
