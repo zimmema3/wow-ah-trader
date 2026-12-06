@@ -2057,6 +2057,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5208,Smoldering Wand,COMMON,Weapon,Wand,668.0,3340.0,ok
 5209,Gloom Wand,COMMON,Weapon,Wand,771.0,3855.0,ok
 5210,Burning Wand,COMMON,Weapon,Wand,1161.0,5808.0,ok
+5211,Dusk Wand,COMMON,Weapon,Wand,1166.0,5830.0,ok
 5212,Blazing Wand,UNCOMMON,Weapon,Wand,672.0,3361.0,ok
 5213,Scorching Wand,UNCOMMON,Weapon,Wand,5218.0,26093.0,ok
 5214,Wand of Eventide,UNCOMMON,Weapon,Wand,3935.0,19678.0,ok
@@ -4602,6 +4603,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13893,Large Raw Mightfish,COMMON,Consumable,Food & Drink,15.0,60.0,ok
 13896,Dark Green Wedding Hanbok,COMMON,Armor,Miscellaneous,11020.0,55103.0,ok
 13897,White Traditional Hanbok,COMMON,Armor,Miscellaneous,595.0,2976.0,ok
+13898,Royal Dangui,COMMON,Armor,Miscellaneous,57739.0,288699.0,ok
 13899,Red Traditional Hanbok,COMMON,Armor,Miscellaneous,3528.0,17641.0,ok
 13900,Green Wedding Hanbok,COMMON,Armor,Miscellaneous,27442.0,137214.0,ok
 13901,15 Pound Salmon,COMMON,Miscellaneous,Junk,1500.0,6000.0,ok
@@ -5932,6 +5934,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15807,Light Crossbow,COMMON,Weapon,Crossbow,58.0,294.0,ok
 15808,Fine Light Crossbow,COMMON,Weapon,Crossbow,728.0,3640.0,ok
 15809,Heavy Crossbow,COMMON,Weapon,Crossbow,2938.0,14691.0,ok
+15810,Short Spear,COMMON,Weapon,Polearm,2029.0,10145.0,ok
 15846,Salt Shaker,COMMON,Consumable,Device,7500.0,30000.0,ok
 15869,Silver Skeleton Key,UNCOMMON,Consumable,Other,50.0,200.0,ok
 15870,Golden Skeleton Key,UNCOMMON,Consumable,Other,300.0,1200.0,ok
