@@ -806,6 +806,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2519,Heavy Shot,COMMON,Projectile,Bullet,0.0,50.0,ok
 2520,Broadsword,COMMON,Weapon,Sword,4925.0,24628.0,ok
 2521,Flamberge,COMMON,Weapon,Sword,6179.0,30896.0,ok
+2522,Crescent Axe,COMMON,Weapon,Axe,4509.0,22548.0,ok
 2523,Bullova,COMMON,Weapon,Axe,5657.0,28285.0,ok
 2526,Main Gauche,COMMON,Weapon,Dagger,3867.0,19336.0,ok
 2527,Battle Staff,COMMON,Weapon,Staff,5871.0,29356.0,ok
@@ -1083,6 +1084,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3074,Smoldering Gloves,UNCOMMON,Armor,Cloth,476.0,2380.0,ok
 3075,Eye of Flame,EPIC,Armor,Cloth,15073.0,75368.0,ok
 3076,Smoldering Boots,UNCOMMON,Armor,Cloth,636.0,3184.0,ok
+3087,Mug of Shimmer Stout,COMMON,Consumable,Potions,11.0,45.0,ok
 3107,Keen Throwing Knife,COMMON,Weapon,Thrown,366.0,1830.0,ok
 3108,Heavy Throwing Dagger,COMMON,Weapon,Thrown,1518.0,7593.0,ok
 3111,Crude Throwing Axe,COMMON,Weapon,Thrown,8.0,42.0,ok
@@ -4606,6 +4608,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13903,22 Pound Salmon,COMMON,Miscellaneous,Junk,2200.0,8800.0,ok
 13904,25 Pound Salmon,COMMON,Miscellaneous,Junk,2500.0,10000.0,ok
 13905,29 Pound Salmon,COMMON,Miscellaneous,Junk,2900.0,11600.0,ok
+13906,32 Pound Salmon,COMMON,Miscellaneous,Junk,3200.0,12800.0,ok
 13907,7 Pound Lobster,COMMON,Miscellaneous,Junk,700.0,2800.0,ok
 13908,9 Pound Lobster,COMMON,Miscellaneous,Junk,900.0,3600.0,ok
 13909,12 Pound Lobster,COMMON,Miscellaneous,Junk,1200.0,4800.0,ok
