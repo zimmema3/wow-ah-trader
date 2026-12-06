@@ -61,7 +61,7 @@ min_history_hours = 24       # bez aspoň tolika snapshotů se item nehodnotí
 [alerts]
 # E-mail (přes GitHub issue), když se objeví obchod se ziskem aspoň min_profit.
 # Stejná příležitost se znovu pošle nejdřív za 24 h.
-enabled = true
+enabled = false             # zatim vypnuto
 min_profit = 5000            # 50s
 # které aukce hlídat (prázdné = jako [houses] shown)
 houses = []
