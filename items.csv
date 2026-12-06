@@ -765,6 +765,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2434,Russet Gloves,COMMON,Armor,Cloth,1033.0,5165.0,ok
 2435,Embroidered Armor,COMMON,Armor,Cloth,5536.0,27683.0,ok
 2437,Embroidered Pants,COMMON,Armor,Cloth,5578.0,27890.0,ok
+2445,Large Metal Shield,COMMON,Armor,Shield,686.0,3433.0,ok
 2446,Kite Shield,COMMON,Armor,Shield,1236.0,6182.0,ok
 2447,Peacebloom,COMMON,Trade Goods,Herb,10.0,40.0,ok
 2449,Earthroot,COMMON,Trade Goods,Herb,20.0,80.0,ok
@@ -805,6 +806,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2520,Broadsword,COMMON,Weapon,Sword,4925.0,24628.0,ok
 2521,Flamberge,COMMON,Weapon,Sword,6179.0,30896.0,ok
 2523,Bullova,COMMON,Weapon,Axe,5657.0,28285.0,ok
+2526,Main Gauche,COMMON,Weapon,Dagger,3867.0,19336.0,ok
 2527,Battle Staff,COMMON,Weapon,Staff,5871.0,29356.0,ok
 2528,Falchion,COMMON,Weapon,Sword,10367.0,51836.0,ok
 2530,Francisca,COMMON,Weapon,Axe,10443.0,52219.0,ok
