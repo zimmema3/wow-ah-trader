@@ -6358,6 +6358,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 20395,Twilight Lexicon - Chapter 2,COMMON,Quest,Quest,0.0,0.0,ok
 20396,Twilight Lexicon - Chapter 3,COMMON,Quest,Quest,0.0,0.0,ok
 20404,Encrypted Twilight Text,COMMON,Quest,Quest,0.0,0.0,ok
+20405,Decoded Tablet Transcription,COMMON,Quest,Quest,0.0,0.0,ok
 20416,Crest of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
 20420,Crest of Beckoning: Water,COMMON,Quest,Quest,0.0,0.0,ok
 20424,Sandworm Meat,COMMON,Trade Goods,Cooking,175.0,700.0,ok
