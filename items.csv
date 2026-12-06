@@ -2088,6 +2088,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5376,Broken Mirror,POOR,Miscellaneous,Junk,66.0,265.0,ok
 5377,Scallop Shell,POOR,Miscellaneous,Junk,57.0,230.0,ok
 5379,Boot Knife,POOR,Weapon,Thrown,39.0,199.0,ok
+5422,Brambleweed Leggings,UNCOMMON,Armor,Leather,692.0,3460.0,ok
 5423,Boahn's Fang,RARE,Weapon,Axe,2084.0,10421.0,ok
 5427,Crude Pocket Watch,POOR,Miscellaneous,Junk,147.0,590.0,ok
 5428,An Exotic Cookbook,POOR,Miscellaneous,Junk,322.0,1290.0,ok
