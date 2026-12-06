@@ -546,6 +546,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2025,Bearded Axe,COMMON,Weapon,Axe,1060.0,5304.0,ok
 2026,Rock Hammer,COMMON,Weapon,Mace,1257.0,6286.0,ok
 2027,Scimitar,COMMON,Weapon,Sword,763.0,3815.0,ok
+2028,Hammer,COMMON,Weapon,Mace,1013.0,5065.0,ok
 2029,Cleaver,COMMON,Weapon,Axe,883.0,4419.0,ok
 2030,Gnarled Staff,COMMON,Weapon,Staff,1108.0,5544.0,ok
 2034,Scholarly Robes,UNCOMMON,Armor,Cloth,1035.0,5179.0,ok
@@ -7636,6 +7637,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 285362,,,,,,,http404
 286152,Plated Armorfish,COMMON,Consumable,Food & Drink,8.0,32.0,ok
 286263,Muradin Bronzebeard's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
+286264,Aegwynn's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286265,Alleria's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286266,Antonidas' Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286271,Khadgar's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
