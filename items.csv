@@ -6138,6 +6138,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 17185,Round Buckler,COMMON,Armor,Shield,48.0,243.0,ok
 17186,Small Targe,COMMON,Armor,Shield,48.0,243.0,ok
 17187,Banded Buckler,COMMON,Armor,Shield,215.0,1078.0,ok
+17188,Ringed Buckler,COMMON,Armor,Shield,453.0,2265.0,ok
 17189,Metal Buckler,COMMON,Armor,Shield,2408.0,12043.0,ok
 17190,Ornate Buckler,COMMON,Armor,Shield,6921.0,34609.0,ok
 17192,Reinforced Targe,COMMON,Armor,Shield,879.0,4399.0,ok
