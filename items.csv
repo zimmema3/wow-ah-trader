@@ -5950,6 +5950,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15808,Fine Light Crossbow,COMMON,Weapon,Crossbow,728.0,3640.0,ok
 15809,Heavy Crossbow,COMMON,Weapon,Crossbow,2938.0,14691.0,ok
 15810,Short Spear,COMMON,Weapon,Polearm,2029.0,10145.0,ok
+15811,Heavy Spear,COMMON,Weapon,Polearm,5426.0,27132.0,ok
 15846,Salt Shaker,COMMON,Consumable,Device,7500.0,30000.0,ok
 15869,Silver Skeleton Key,UNCOMMON,Consumable,Other,50.0,200.0,ok
 15870,Golden Skeleton Key,UNCOMMON,Consumable,Other,300.0,1200.0,ok
@@ -6275,6 +6276,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18660,World Enlarger,UNCOMMON,Consumable,Device,7500.0,30000.0,ok
 18661,Schematic: World Enlarger,UNCOMMON,Recipe,Engineering,3000.0,12000.0,ok
 18662,Heavy Leather Ball,COMMON,Consumable,Other,5.0,20.0,ok
+18671,Baron Charr's Sceptre,RARE,Weapon,Mace,45184.0,225923.0,ok
 18677,Zephyr Cloak,UNCOMMON,Armor,Cloth,12487.0,62439.0,ok
 18688,Imp in a Jar,COMMON,Quest,Quest,0.0,0.0,ok
 18697,Coldstone Slippers,RARE,Armor,Cloth,10867.0,54339.0,ok
@@ -7314,6 +7316,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 275613,Hivethrasher's Claws,RARE,Armor,Leather,11738.0,58690.0,ok
 275616,Scalegut Clenchers,RARE,Armor,Mail,13126.0,65632.0,ok
 275622,Goregasher Grips,RARE,Armor,Plate,15752.0,78764.0,ok
+275625,Clutchlord's Grips,RARE,Armor,Plate,15927.0,79637.0,ok
 275682,Excitable Slime,COMMON,Miscellaneous,Pet,1.0,1.0,ok
 275724,Hexed Pendant,UNCOMMON,Trade Goods,Enchanting,18.0,100.0,ok
 275842,Fossilized Insect,POOR,Miscellaneous,Junk,7.0,30.0,ok
