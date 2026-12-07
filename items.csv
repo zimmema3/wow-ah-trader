@@ -4634,6 +4634,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13914,70 Pound Mightfish,COMMON,Miscellaneous,Junk,7000.0,28000.0,ok
 13915,85 Pound Mightfish,COMMON,Miscellaneous,Junk,8500.0,34000.0,ok
 13916,92 Pound Mightfish,COMMON,Miscellaneous,Junk,9200.0,36800.0,ok
+13917,103 Pound Mightfish,COMMON,Miscellaneous,Junk,10300.0,41200.0,ok
 13926,Golden Pearl,UNCOMMON,Trade Goods,Other,10000.0,40000.0,ok
 13927,Cooked Glossy Mightfish,COMMON,Consumable,Food & Drink,8.0,32.0,ok
 13928,Grilled Squid,COMMON,Consumable,Food & Drink,8.0,160.0,ok
@@ -6320,6 +6321,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19057,Gloves of the Dawn,RARE,Armor,Plate,11606.0,58031.0,ok
 19058,Golden Mantle of the Dawn,RARE,Armor,Leather,21845.0,109227.0,ok
 19221,Darkmoon Special Reserve,COMMON,Consumable,Food & Drink,12.0,50.0,ok
+19222,Cheap Beer,COMMON,Consumable,Food & Drink,2.0,10.0,ok
 19223,Darkmoon Dog,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 19224,Red Hot Wings,COMMON,Consumable,Food & Drink,50.0,1000.0,ok
 19225,Deep Fried Candybar,COMMON,Consumable,Food & Drink,200.0,4000.0,ok
