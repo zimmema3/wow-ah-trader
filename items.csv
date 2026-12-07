@@ -2630,6 +2630,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 7091,Pattern: Truefaith Gloves,UNCOMMON,Recipe,Tailoring,250.0,1000.0,ok
 7092,Pattern: Hands of Darkness,UNCOMMON,Recipe,Tailoring,250.0,1000.0,ok
 7094,Driftwood Branch,COMMON,Weapon,Staff,174.0,871.0,ok
+7095,Bog Boots,COMMON,Armor,Cloth,32.0,161.0,ok
 7096,Plucked Feather,POOR,Miscellaneous,Junk,5.0,20.0,ok
 7097,Leg Meat,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 7098,Splintered Tusk,POOR,Miscellaneous,Junk,6.0,25.0,ok
@@ -6489,6 +6490,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 24232,Shabby Knot,POOR,Miscellaneous,Junk,225.0,900.0,ok
 24281,Carved Ivory Bone,POOR,Miscellaneous,Junk,302.0,1210.0,ok
 24282,Rogue's Diary,POOR,Miscellaneous,Junk,256.0,1025.0,ok
+24283,An Antique Gun,POOR,Miscellaneous,Junk,38086.0,152345.0,ok
 210781,Phoenix Bindings,RARE,Armor,Cloth,744.0,2976.0,ok
 211780,Scroll: KWYJIBO,COMMON,Consumable,Scrolls,15.0,1000.0,ok
 211784,Scroll: WUBBA WUBBA,COMMON,Consumable,Scrolls,15.0,1000.0,ok
@@ -7522,6 +7524,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 282019,,,,,,,http404
 282020,,,,,,,http404
 282021,,,,,,,http404
+282023,,,,,,,http404
 282026,Unyielding Battle Signet,UNCOMMON,Armor,Miscellaneous,1875.0,7500.0,ok
 282029,,,,,,,http404
 282046,Gnome Skull,POOR,Miscellaneous,Junk,250.0,1000.0,ok
