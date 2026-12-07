@@ -6318,6 +6318,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19057,Gloves of the Dawn,RARE,Armor,Plate,11606.0,58031.0,ok
 19058,Golden Mantle of the Dawn,RARE,Armor,Leather,21845.0,109227.0,ok
 19221,Darkmoon Special Reserve,COMMON,Consumable,Food & Drink,12.0,50.0,ok
+19224,Red Hot Wings,COMMON,Consumable,Food & Drink,50.0,1000.0,ok
 19227,Ace of Beasts,RARE,Quest,Quest,12500.0,50000.0,ok
 19228,Beasts Deck,EPIC,Quest,Quest,100000.0,400000.0,ok
 19230,Two of Beasts,RARE,Quest,Quest,12500.0,50000.0,ok
@@ -6356,8 +6357,10 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19284,Eight of Portals,RARE,Quest,Quest,12500.0,50000.0,ok
 19291,Darkmoon Storage Box,COMMON,Container,Bag,25000.0,100000.0,ok
 19292,Last Month's Mutton,COMMON,Weapon,Mace,4022.0,20113.0,ok
+19293,Last Year's Mutton,COMMON,Weapon,Mace,19376.0,96881.0,ok
 19295,Darkmoon Flower,COMMON,Armor,Miscellaneous,750.0,3000.0,ok
 19305,Pickled Kodo Foot,COMMON,Consumable,Food & Drink,25.0,500.0,ok
+19306,Crunchy Frog,COMMON,Consumable,Food & Drink,100.0,2000.0,ok
 19440,Powerful Anti-Venom,COMMON,Consumable,Other,500.0,2000.0,ok
 19441,Huge Venom Sac,COMMON,Trade Goods,Other,1500.0,6000.0,ok
 19483,Peeling the Onion,COMMON,Miscellaneous,Junk,0.0,0.0,ok
