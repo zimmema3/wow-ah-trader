@@ -1304,6 +1304,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3591,Padded Belt,COMMON,Armor,Cloth,419.0,2097.0,ok
 3592,Padded Bracers,COMMON,Armor,Cloth,420.0,2104.0,ok
 3593,Russet Belt,COMMON,Armor,Cloth,1095.0,5477.0,ok
+3594,Russet Bracers,COMMON,Armor,Cloth,1099.0,5497.0,ok
 3595,Tattered Cloth Belt,COMMON,Armor,Cloth,4.0,23.0,ok
 3596,Tattered Cloth Bracers,COMMON,Armor,Cloth,4.0,23.0,ok
 3597,Thick Cloth Belt,COMMON,Armor,Cloth,216.0,1081.0,ok
@@ -6372,6 +6373,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19295,Darkmoon Flower,COMMON,Armor,Miscellaneous,750.0,3000.0,ok
 19299,Fizzy Faire Drink,COMMON,Consumable,Food & Drink,25.0,500.0,ok
 19300,Bottled Winterspring Water,COMMON,Consumable,Food & Drink,100.0,2000.0,ok
+19304,Spiced Beef Jerky,COMMON,Consumable,Food & Drink,6.0,125.0,ok
 19305,Pickled Kodo Foot,COMMON,Consumable,Food & Drink,25.0,500.0,ok
 19306,Crunchy Frog,COMMON,Consumable,Food & Drink,100.0,2000.0,ok
 19440,Powerful Anti-Venom,COMMON,Consumable,Other,500.0,2000.0,ok
