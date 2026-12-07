@@ -6318,6 +6318,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19057,Gloves of the Dawn,RARE,Armor,Plate,11606.0,58031.0,ok
 19058,Golden Mantle of the Dawn,RARE,Armor,Leather,21845.0,109227.0,ok
 19221,Darkmoon Special Reserve,COMMON,Consumable,Food & Drink,12.0,50.0,ok
+19223,Darkmoon Dog,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 19224,Red Hot Wings,COMMON,Consumable,Food & Drink,50.0,1000.0,ok
 19225,Deep Fried Candybar,COMMON,Consumable,Food & Drink,200.0,4000.0,ok
 19227,Ace of Beasts,RARE,Quest,Quest,12500.0,50000.0,ok
