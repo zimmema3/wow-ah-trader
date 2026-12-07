@@ -2090,6 +2090,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5347,Pestilent Wand,COMMON,Weapon,Wand,3142.0,15713.0,ok
 5362,Chew Toy,POOR,Miscellaneous,Junk,18.0,75.0,ok
 5363,Folded Handkerchief,POOR,Miscellaneous,Junk,20.0,80.0,ok
+5364,Dry Salt Lick,POOR,Miscellaneous,Junk,27.0,110.0,ok
 5367,Primitive Rock Tool,POOR,Miscellaneous,Junk,22.0,90.0,ok
 5368,Empty Wallet,POOR,Miscellaneous,Junk,48.0,195.0,ok
 5369,Gnawed Bone,POOR,Miscellaneous,Junk,32.0,130.0,ok
