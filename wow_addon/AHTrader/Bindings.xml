@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="AHTRADER_BUY" header="AHTRADER" category="ADDONS">
+    AHTrader_BuyKey()
+  </Binding>
+</Bindings>

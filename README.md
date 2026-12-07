@@ -53,9 +53,47 @@ stáhne čerstvá data. Hra je načte při přihlášení nebo `/reload`.
 Když složku nenajde: `& ([scriptblock]::Create((irm https://zimmema3.github.io/wow-ah-trader/addon/install.ps1))) -WowPath "D:\...\World of Warcraft\_forever_"`.
 Odinstalace úlohy: stejně s `-Uninstall`.
 
-**Ve hře:** u aukce tlačítko **AH Trader**, v okně **Scan vše** (celý scan jde jednou za 15 min;
-okno se otevře i po celém scanu z Auctionatoru). Příkazy: `/aht`, `/aht scan`, `/aht popup`,
-`/aht snipe 100` (min. zisk snipu v měďácích), `/aht info`.
+**Ve hře:** u aukce tlačítko **AH Trader**, v okně tři tlačítka:
+- **Rychlý scan**: souhrn celé aukce (nejnižší cena a počet kusů za item) stejně jako Auctionator, bez limitu.
+  Souhrn zná jen nejnižší cenu, takže zisk je nejdřív za 1 kus (sloupec Kusů ukazuje např. `1/40`).
+  Klikem na řádek se item otevře v aukci, addon načte všechny jeho nabídky a spočítá, kolik kusů
+  se vyplatí koupit a jaký je zisk celkem proti mediánu.
+- **Scan vše**: rychlý scan a pak načtení všech nabídek u 40 nejlepších příležitostí (stejné hledání,
+  jaké dělá Auctionator pro shopping listy), takže kusy a zisk celkem jsou přesné. Trvá 1–2 minuty.
+  Skutečný celý scan (`/aht full`, ReplicateItems) servery WoW Forever nejspíš neobsluhují.
+- **Z Auctionatoru**: vyhodnotí poslední scan z Auctionatoru (okno se po něm otevře i samo).
+
+Záložky okna:
+- **Příležitosti**: filtr podle typu (vendor / pod trhem / mezi aukcemi), skupiny surovin a jména.
+  Ceny na každé aukci mají vlastní sloupec (zelená = kupuješ tady, žlutá = prodáváš tam).
+- **Suroviny**: byliny, látky, rudy a kameny, enchant, elementály, kůže, perly a drahokamy. Cena na
+  každé aukci, 7denní medián, odchylka, změna za 24 h, predikce na 24 h, prodej za den a signál
+  KOUPIT/PRODAT. Mediány, predikce a nejlepší časy počítá GitHub (`report`), addon je jen zobrazí.
+- **Nastavení**: minimální zisky (i za jeden nákup, ať se neklikají aukce kvůli pár měďákům),
+  práh „pod trhem“, prodejnost, zbraně a brnění, na které aukce prodávat.
+- **Detail itemu** vpravo: ceny a prodeje na všech aukcích, predikce, nejlevnější a nejdražší čas.
+
+**Rychlý nákup** (tlačítko v detailu nebo klávesa z *Esc > Key Bindings > AddOns > AH Trader*):
+kupuje vybranou příležitost jen za cenu, která se ještě vyplatí (limit z výpočtu).
+U surovin první stisk zjistí cenu N kusů a druhý ji potvrdí; když mezitím cena stoupne, nákup se zruší.
+U ostatních itemů koupí každý stisk jednu aukci.
+
+**Hlídat** (tlačítko v detailu): addon vybraný item hledá dokola, jak často server dovolí, a pípne,
+když se objeví pod limitem (limit řádku z Příležitostí, jinak vendor cena). Pak Enter = cena, Enter = koupit.
+Nic nekupuje sám. Vypne se kliknutím nebo zavřením aukce.
+
+**Enter v okně aukce** (dokud je aukce otevřená): klikne na viditelné tlačítko Buy Now / potvrzení
+v původním okně aukce. U surovin první Enter otevře potvrzení s cenou, druhý potvrdí. Vypíná se
+v Nastavení; chat se při otevřené aukci otevře přes `/`.
+
+Addon nic nekupuje sám, každý nákup je tvoje zmáčknutí klávesy nebo kliknutí (hra to jinak ani nedovolí).
+
+Nahoře jsou vendor snipy, pak ostatní podle zisku. Nic pod 1s se neukazuje. Sloupce: Nákup/ks (tady),
+Prodej/ks (NPC, medián nebo cena na druhé aukci), Prodej/den, Zisk po cutu a depositu (deposit ×
+šance, že se neprodá). Nákup pod trhem a arbitráž jen u zboží, které se opravdu prodává: na cílové
+aukci nesmí být vystaveno víc, než se tam prodá za 3 dny. Zbraně a brnění jsou z nich vynechané,
+protože u nich odhad prodejů nefunguje (`/aht gear` je zapne).
+Příkazy: `/aht`, `/aht scan` (= Scan vše), `/aht quick`, `/aht full`, `/aht popup`, `/aht snipe 100` (min. zisk snipu v měďácích), `/aht info`.
 
 Zdroj je ve složce `wow_addon/`; data `AHTrader_Data.lua` generuje `report`.
 

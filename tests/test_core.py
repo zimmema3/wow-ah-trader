@@ -226,3 +226,39 @@ def test_alerts(tmp_path, cfg):
     body = out.read_text(encoding="utf-8")
     assert "Big" in body and "Small" not in body and "Horde" not in body and "Sus" not in body
     assert run(cfg, site, state, out) == 0 and not out.exists()   # no repeat
+
+
+def test_addon_data_file_has_materials_trend_and_valid_lua(tmp_path, cfg):
+    """The addon data file (AHTrader_Data.lua) must be valid Lua and carry the Materials-tab data."""
+    lupa = pytest.importorskip("lupa")
+    from ahtrader.demo import generate
+    from ahtrader.ingame import lua_data
+    from ahtrader import analyze
+    from ahtrader.report import build
+    store = Store(tmp_path / "store")
+    generate(store, days=3)
+    build(cfg, store, tmp_path / "site", demo=True)
+    text = (tmp_path / "site" / "addon" / "AHTrader_Data.lua").read_text(encoding="utf-8")
+    lua = lupa.LuaRuntime(unpack_returned_tuples=True)
+    lua.execute(text)
+    d = lua.globals().AHTRADER_DATA
+    assert d.mat is not None and len(list(d.mat.keys())) > 0
+    some = next(iter(d.mat.keys()))
+    assert d.mat[some] in {"herb", "cloth", "ore", "ench", "elem", "leather", "gem"}
+    house = next(iter(d.h.keys()))
+    row = next(iter(d.h[house].values()))
+    assert row[5] is not None                       # 7-day minimum
+    assert d.deposit is not None
+
+    # forecast and best times are exported when the analysis has them
+    df = store.load_hourly(10)
+    items = store.load_items()
+    st = analyze.item_stats(df, items)
+    mat_id = int(some)
+    pred = {"status": "ok", "skill": 0.12, "horizon_hours": 24,
+            "predictions": [{"house": house, "item_id": mat_id, "pred": 123, "change": 0.05}]}
+    timing = {"items": [{"house": house, "item_id": mat_id, "buy_hour": 4, "sell_hour": 20, "buy_dow": 1, "sell_dow": 5}]}
+    lua.execute(lua_data(st, cfg, [], df["ts"].max().isoformat(), items=items, df=df, prediction=pred, timing=timing))
+    d = lua.globals().AHTRADER_DATA
+    assert d.pred[house][mat_id][1] == 123 and d.predInfo.status == "ok"
+    assert d.best[house][mat_id][1] == 4 and d.best[house][mat_id][4] == 5

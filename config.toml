@@ -58,6 +58,14 @@ snipe_exclude = [5530]       # 5530 Blinding Powder – vendor ho na Forever odm
 snipe_suspect_hours = 6
 min_history_hours = 24       # bez aspoň tolika snapshotů se item nehodnotí
 
+[ingame]
+# Záložka Suroviny v addonu: Trade Goods podle podtřídy (byliny, látky, rudy a kameny, enchant,
+# elementály, kůže) + drahokamy a perly. Ty má API pod "Trade Goods / Other" spolu s barvivy
+# a lahvičkami, proto se poznají podle jména (stačí část jména).
+gem_names = ["Pearl", "Aquamarine", "Azerothian Diamond", "Sapphire", "Citrine", "Emerald", "Jade",
+             "Opal", "Moonstone", "Malachite", "Agate", "Shadowgem", "Star Ruby", "Tigerseye",
+             "Arcane Crystal", "Black Vitriol", "Blood of the Mountain", "Dark Rune", "Righteous Orb"]
+
 [alerts]
 # E-mail (přes GitHub issue), když se objeví obchod se ziskem aspoň min_profit.
 # Stejná příležitost se znovu pošle nejdřív za 24 h.

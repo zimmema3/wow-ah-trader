@@ -77,14 +77,16 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             catalog.setdefault(int(r.item_id), {"name": r.name, "q": r.quality if isinstance(r.quality, str) else "",
                                                 "sub": r.item_subclass if isinstance(r.item_subclass, str) else "",
                                                 "v": int(r.sell_price or 0)})
+        timing = analyze.timing(df, st, cfg, watch)
+        prediction = (predict(_only(store.load_hourly(float(cfg["storage"]["hourly_days"]), mats), active), items, cfg)
+                      if mats else {"status": "no_materials"})
         data.update({
             "snipes": snipes_doc,
             "deals": deals[:200],
             "sells": sells[:200],
             "arbitrage": arb[:300],
-            "timing": analyze.timing(df, st, cfg, watch),
-            "prediction": predict(_only(store.load_hourly(float(cfg["storage"]["hourly_days"]), mats), active), items, cfg)
-            if mats else {"status": "no_materials"},
+            "timing": timing,
+            "prediction": prediction,
             "series": analyze.series(df, keys),
             "catalog": catalog,
             "liquidity": analyze.liquidity(st),
@@ -92,7 +94,8 @@ def build(cfg: Config, store: Store, site: Path, demo: bool = False) -> dict:
             "auctionator": analyze.auctionator_lists(deals, snipes_doc["snipes"], arb, names, active),
         })
         from .ingame import build_addon, lua_data
-        build_addon(site, lua_data(st, cfg, snipes_doc["snipes"], df["ts"].max().isoformat()))
+        build_addon(site, lua_data(st, cfg, snipes_doc["snipes"], df["ts"].max().isoformat(),
+                                   items=items, df=df, prediction=prediction, timing=timing))
         data["meta"]["snapshots_loaded"] = int(df["ts"].nunique())
         data["meta"]["first_ts"] = df["ts"].min().isoformat()
         data["meta"]["last_ts"] = df["ts"].max().isoformat()
