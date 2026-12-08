@@ -5372,6 +5372,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15054,Volcanic Leggings,UNCOMMON,Armor,Leather,8007.0,32029.0,ok
 15055,Volcanic Shoulders,UNCOMMON,Armor,Leather,16019.0,80097.0,ok
 15056,Stormshroud Armor,RARE,Armor,Leather,20966.0,104834.0,ok
+15057,Stormshroud Pants,RARE,Armor,Leather,18728.0,93642.0,ok
 15058,Stormshroud Shoulders,RARE,Armor,Leather,17631.0,88158.0,ok
 15060,Living Leggings,RARE,Armor,Leather,21277.0,106387.0,ok
 15061,Living Shoulders,RARE,Armor,Leather,13803.0,69017.0,ok
@@ -6331,6 +6332,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 19056,Argent Boots,RARE,Armor,Cloth,12941.0,64705.0,ok
 19057,Gloves of the Dawn,RARE,Armor,Plate,11606.0,58031.0,ok
 19058,Golden Mantle of the Dawn,RARE,Armor,Leather,21845.0,109227.0,ok
+19059,Argent Shoulders,RARE,Armor,Cloth,17541.0,87708.0,ok
 19221,Darkmoon Special Reserve,COMMON,Consumable,Food & Drink,12.0,50.0,ok
 19222,Cheap Beer,COMMON,Consumable,Food & Drink,2.0,10.0,ok
 19223,Darkmoon Dog,COMMON,Consumable,Food & Drink,1.0,25.0,ok
