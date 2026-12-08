@@ -771,6 +771,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2434,Russet Gloves,COMMON,Armor,Cloth,1033.0,5165.0,ok
 2435,Embroidered Armor,COMMON,Armor,Cloth,5536.0,27683.0,ok
 2437,Embroidered Pants,COMMON,Armor,Cloth,5578.0,27890.0,ok
+2438,Embroidered Boots,COMMON,Armor,Cloth,4199.0,20996.0,ok
 2445,Large Metal Shield,COMMON,Armor,Shield,686.0,3433.0,ok
 2446,Kite Shield,COMMON,Armor,Shield,1236.0,6182.0,ok
 2447,Peacebloom,COMMON,Trade Goods,Herb,10.0,40.0,ok
