@@ -4323,6 +4323,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12777,Blazing Rapier,RARE,Weapon,Sword,38648.0,193242.0,ok
 12783,Heartseeker,RARE,Weapon,Dagger,58215.0,291079.0,ok
 12784,Arcanite Reaper,RARE,Weapon,Axe,73036.0,365181.0,ok
+12790,Arcanite Champion,RARE,Weapon,Sword,74619.0,373098.0,ok
 12792,Volcanic Hammer,UNCOMMON,Weapon,Mace,39255.0,196279.0,ok
 12794,Masterwork Stormhammer,RARE,Weapon,Mace,56304.0,281520.0,ok
 12799,Large Opal,UNCOMMON,Trade Goods,Other,7000.0,28000.0,ok
