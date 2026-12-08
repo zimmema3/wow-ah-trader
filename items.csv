@@ -2929,6 +2929,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 8084,Light Plate Gloves,POOR,Armor,Plate,2703.0,13517.0,ok
 8085,Light Plate Pants,POOR,Armor,Plate,5253.0,26269.0,ok
 8086,Light Plate Shoulderpads,POOR,Armor,Plate,3730.0,18652.0,ok
+8088,Platemail Belt,COMMON,Armor,Plate,2667.0,13335.0,ok
 8106,Hibernal Armor,UNCOMMON,Armor,Cloth,10438.0,52194.0,ok
 8107,Hibernal Boots,UNCOMMON,Armor,Cloth,5938.0,29692.0,ok
 8108,Hibernal Bracers,UNCOMMON,Armor,Cloth,3594.0,17972.0,ok
