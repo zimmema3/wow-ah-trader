@@ -775,6 +775,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2445,Large Metal Shield,COMMON,Armor,Shield,686.0,3433.0,ok
 2446,Kite Shield,COMMON,Armor,Shield,1236.0,6182.0,ok
 2447,Peacebloom,COMMON,Trade Goods,Herb,10.0,40.0,ok
+2448,Heavy Pavise,COMMON,Armor,Shield,3231.0,16158.0,ok
 2449,Earthroot,COMMON,Trade Goods,Herb,20.0,80.0,ok
 2450,Briarthorn,COMMON,Trade Goods,Herb,25.0,100.0,ok
 2452,Swiftthistle,COMMON,Trade Goods,Herb,15.0,60.0,ok
@@ -4515,6 +4516,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13306,King's Square Postbox Key,COMMON,Key,Key,0.0,0.0,ok
 13307,Ezra Grimm's Postbox Key,COMMON,Key,Key,0.0,0.0,ok
 13311,Schematic: Mechanical Dragonling,COMMON,Recipe,Engineering,2500.0,10000.0,ok
+13342,Pet Fish,COMMON,Miscellaneous,Pet,0.0,4000.0,ok
 13343,Pet Stone,COMMON,Miscellaneous,Pet,0.0,4000.0,ok
 13362,Letter from the Front,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
 13363,Municipal Proclamation,POOR,Miscellaneous,Junk,2000.0,8000.0,ok
@@ -6420,6 +6422,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 20500,Light Silithid Carapace,COMMON,Trade Goods,Leather,2000.0,8000.0,ok
 20501,Heavy Silithid Carapace,COMMON,Trade Goods,Leather,2000.0,8000.0,ok
 20520,Dark Rune,UNCOMMON,Trade Goods,Other,2000.0,8000.0,ok
+20528,Scroll: Create Crest of Beckoning,COMMON,Quest,Quest,500.0,2000.0,ok
 20531,Scroll: Create Signet of Beckoning,COMMON,Quest,Quest,750.0,3000.0,ok
 20532,Scroll: Create Signet of Beckoning,COMMON,Quest,Quest,750.0,3000.0,ok
 20537,Runed Stygian Boots,RARE,Armor,Cloth,17736.0,88680.0,ok
