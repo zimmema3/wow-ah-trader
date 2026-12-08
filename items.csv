@@ -6405,6 +6405,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 20424,Sandworm Meat,COMMON,Trade Goods,Cooking,175.0,700.0,ok
 20432,Signet of Beckoning: Fire,COMMON,Quest,Quest,0.0,0.0,ok
 20433,Signet of Beckoning: Thunder,COMMON,Quest,Quest,0.0,0.0,ok
+20435,Signet of Beckoning: Stone,COMMON,Quest,Quest,0.0,0.0,ok
 20452,Smoked Desert Dumplings,COMMON,Consumable,Food & Drink,250.0,5000.0,ok
 20498,Silithid Chitin,COMMON,Trade Goods,Leather,1000.0,4000.0,ok
 20499,Broken Silithid Chitin,POOR,Miscellaneous,Junk,500.0,2000.0,ok
