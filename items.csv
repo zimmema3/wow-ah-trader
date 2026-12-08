@@ -6267,6 +6267,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18611,Gnarlpine Leggings,COMMON,Armor,Leather,27.0,139.0,ok
 18612,Bloody Chain Boots,COMMON,Armor,Mail,34.0,171.0,ok
 18631,Truesilver Transformer,COMMON,Trade Goods,Parts,3000.0,12000.0,ok
+18634,Gyrofreeze Ice Reflector,RARE,Armor,Miscellaneous,12500.0,50000.0,ok
 18637,Major Recombobulator,UNCOMMON,Armor,Miscellaneous,600.0,2400.0,ok
 18638,Hyper-Radiant Flame Reflector,RARE,Armor,Miscellaneous,12500.0,50000.0,ok
 18639,Ultra-Flash Shadow Reflector,RARE,Armor,Miscellaneous,12500.0,50000.0,ok
@@ -7629,6 +7630,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 284361,,,,,,,http404
 284382,,,,,,,http404
 284573,,,,,,,http404
+284574,,,,,,,http404
 284587,,,,,,,http404
 284668,,,,,,,http404
 284697,,,,,,,http404
