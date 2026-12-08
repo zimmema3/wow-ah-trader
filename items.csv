@@ -4226,6 +4226,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12253,Brilliant Red Cloak,UNCOMMON,Armor,Cloth,3545.0,17728.0,ok
 12254,Well Oiled Cloak,UNCOMMON,Armor,Cloth,4483.0,22416.0,ok
 12255,Pale Leggings,UNCOMMON,Armor,Cloth,6997.0,34987.0,ok
+12256,Cindercloth Leggings,UNCOMMON,Armor,Cloth,8765.0,43828.0,ok
 12257,Heavy Notched Belt,UNCOMMON,Armor,Mail,3885.0,19429.0,ok
 12259,Glinting Steel Dagger,UNCOMMON,Weapon,Dagger,8072.0,32288.0,ok
 12260,Searing Golden Blade,UNCOMMON,Weapon,Dagger,8165.0,32660.0,ok
