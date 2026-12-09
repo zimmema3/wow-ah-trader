@@ -5,11 +5,18 @@ ns = ns or {}
 local U = { tab = "opp" }   -- window state
 local ui                    -- the main frame (global AHTraderFrame)
 
-local W, H = 1250, 660
-local ROW_H, ROWS = 20, 22
+-- the window can be resized with the grip in the bottom right corner (size is saved);
+-- W0 x H0 is the default size the column widths below are made for
+local W0, H0 = 1250, 660
+local MIN_W, MIN_H, MAX_W, MAX_H = 1120, 380, 2560, 1440
+local ROW_H = 20
 local LIST_TOP = -126       -- y of the first list row
+local LIST_BOTTOM = 44      -- space under the last row (footer)
+local FLEX_MIN = 100        -- the item column shrinks down to this on a narrow window
 local DETAIL_W = 262
-local DETAIL_X = W - DETAIL_W - 14
+U.w, U.h = W0, H0
+
+local function num(v, default) if type(v) == "number" then return v end return default end
 
 local function st()        -- persisted UI state (filters, last tab)
   AHTraderDB.ui = AHTraderDB.ui or {}
@@ -85,37 +92,65 @@ local function searchBox(parent, x, y, w)
   return e
 end
 
--- a list with column headers, fixed rows and mouse-wheel scrolling
+-- a list with column headers and mouse-wheel scrolling that follows the window size:
+-- cols = { {key, width at the default size, header, justify, flex} }; a wider window widens
+-- every column, a narrower one shrinks only the flex column (item name); a taller one adds rows
 local function makeList(parent, cols, onRow, onEnter)
-  local list = { rows = {}, data = {}, offset = 0 }
-  local x = 14
-  for _, c in ipairs(cols) do
+  local list = { rows = {}, data = {}, offset = 0, n = 0, heads = {}, widths = {} }
+  for i, c in ipairs(cols) do
     local h = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    h:SetPoint("TOPLEFT", x, LIST_TOP + 16); h:SetWidth(c[2]); h:SetJustifyH(c[4] or "RIGHT")
-    h:SetText(c[3]); x = x + c[2]
+    h:SetJustifyH(c[4] or "RIGHT"); h:SetText(c[3])
+    list.heads[i] = h
   end
-  for i = 1, ROWS do
+  local function newRow(i)
     local row = CreateFrame("Button", nil, parent)
-    row:SetSize(x - 10, ROW_H)
     row:SetPoint("TOPLEFT", 12, LIST_TOP - (i - 1) * ROW_H)
     row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-    local x2 = 2
     for _, c in ipairs(cols) do
       local t = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-      t:SetPoint("LEFT", x2, 0); t:SetWidth(c[2] - 6)
       t:SetJustifyH(c[4] or "RIGHT")
       t:SetWordWrap(false)
-      row[c[1]] = t; x2 = x2 + c[2]
+      row[c[1]] = t
     end
     row:SetScript("OnClick", ns.safe(function(self) if self.r then onRow(self.r) end end))
     row:SetScript("OnEnter", ns.safe(function(self) if self.r then onEnter(self, self.r) end end))
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    list.rows[i] = row
+    return row
+  end
+  local function placeRow(row)
+    local x = 2
+    for i, c in ipairs(cols) do
+      local t = row[c[1]]
+      t:ClearAllPoints(); t:SetPoint("LEFT", x, 0); t:SetWidth(list.widths[i] - 6)
+      x = x + list.widths[i]
+    end
+    row:SetSize(x + 2, ROW_H)
+  end
+  -- extraW = window width minus the default width, n = number of visible rows
+  function list:layout(extraW, n)
+    local base = 0
+    for _, c in ipairs(cols) do base = base + c[2] end
+    local scale = extraW > 0 and (base + extraW) / base or 1
+    local x = 14
+    for i, c in ipairs(cols) do
+      local w = math.floor(c[2] * scale)
+      if extraW < 0 and c[5] then w = math.max(FLEX_MIN, c[2] + extraW) end
+      self.widths[i] = w
+      local h = self.heads[i]
+      h:ClearAllPoints(); h:SetPoint("TOPLEFT", x, LIST_TOP + 16); h:SetWidth(w)
+      x = x + w
+    end
+    for i = 1, n do
+      self.rows[i] = self.rows[i] or newRow(i)
+      placeRow(self.rows[i])
+    end
+    for i = n + 1, #self.rows do self.rows[i].r = nil; self.rows[i]:Hide() end
+    self.n = n
   end
   function list:render(data, fill)
     self.data = data
-    self.offset = math.max(0, math.min(self.offset, #data - ROWS))
-    for i = 1, ROWS do
+    self.offset = math.max(0, math.min(self.offset, #data - self.n))
+    for i = 1, self.n do
       local row, r = self.rows[i], data[i + self.offset]
       if r then row.r = r; fill(row, r); row:Show() else row.r = nil; row:Hide() end
     end
@@ -181,7 +216,7 @@ local function buildOpp(f)
          function() return st().oppGroup end, function(v) st().oppGroup = v end)
   U.oppSearch = searchBox(p, 370, -84, 150)
 
-  local cols = { { "kind", 82, "Typ", "LEFT" }, { "item", 175, "Item", "LEFT" }, { "qty", 60, "Kusu" } }
+  local cols = { { "kind", 82, "Typ", "LEFT" }, { "item", 175, "Item", "LEFT", true }, { "qty", 60, "Kusu" } }
   for _, h in ipairs(ns.houses()) do cols[#cols + 1] = { "p_" .. h, 78, ns.HOUSE_CZ[h] or h } end
   cols[#cols + 1] = { "med", 78, "Median 7d" }
   cols[#cols + 1] = { "sell", 78, "Prodej za" }
@@ -269,7 +304,7 @@ local function buildMats(f)
   cycler(p, 170, 226, -84, "Radit: ", SORTS, function() return st().matSort end, function(v) st().matSort = v end)
   U.matSearch = searchBox(p, 400, -84, 120)
 
-  local cols = { { "item", 165, "Surovina", "LEFT" } }
+  local cols = { { "item", 165, "Surovina", "LEFT", true } }
   for _, h in ipairs(ns.houses()) do cols[#cols + 1] = { "p_" .. h, 80, ns.HOUSE_CZ[h] or h } end
   cols[#cols + 1] = { "med", 80, "Median 7d" }
   cols[#cols + 1] = { "dev", 50, "vs med." }
@@ -395,9 +430,12 @@ local function buildSettings(f)
     { "Enter v aukci = tlacitko Buy / Potvrdit (chat pak otevres pres /)", function() return AHTraderDB.enterBuy ~= false end,
       function() AHTraderDB.enterBuy = AHTraderDB.enterBuy == false; ns.buy.applyEnter() end },
   }
+  -- only houses that some arbitrage route sells to (config.toml arb_routes, e.g. Blackwater -> Alliance)
   for _, h in ipairs(ns.houses()) do
-    toggles[#toggles + 1] = { "Arbitraz: prodavat na " .. (ns.HOUSE_CZ[h] or h), function() return ns.arbEnabled(h) end,
-      function() AHTraderDB.arbOff[h] = ns.arbEnabled(h) or nil; ns.reanalyze() end }
+    if ns.arbTarget(h) then
+      toggles[#toggles + 1] = { "Arbitraz: prodavat na " .. (ns.HOUSE_CZ[h] or h), function() return ns.arbEnabled(h) end,
+        function() AHTraderDB.arbOff[h] = ns.arbEnabled(h) or nil; ns.reanalyze() end }
+    end
   end
   U.toggles = {}
   for _, t in ipairs(toggles) do
@@ -444,6 +482,14 @@ local function setTab(tab)
   ns.ui.refresh()
 end
 
+-- lists follow the window size (called on every size change)
+local function relayout()
+  if not ui then return end
+  local n = math.max(5, math.floor((U.h + LIST_TOP - LIST_BOTTOM) / ROW_H))
+  U.opp:layout(U.w - W0, n)
+  U.mat:layout(U.w - W0, n)
+end
+
 local function buildUI()
   if ui then return ui end
   -- fall back to a plain frame if this client lacks the template
@@ -456,7 +502,10 @@ local function buildUI()
     close:SetPoint("TOPRIGHT", 2, 2)
   end
   ui = f
-  f:SetSize(W, H)
+  local s = st()
+  U.w = math.max(MIN_W, math.min(MAX_W, num(s.w, W0)))
+  U.h = math.max(MIN_H, math.min(MAX_H, num(s.h, H0)))
+  f:SetSize(U.w, U.h)
   f:SetPoint("CENTER", 0, 30)
   -- DIALOG + toplevel: stay above the (possibly skinned) auction house window
   f:SetFrameStrata("DIALOG")
@@ -488,9 +537,9 @@ local function buildUI()
   U.panels = { opp = buildOpp(f), mat = buildMats(f), set = buildSettings(f) }
   ui.rows = U.opp.rows
 
-  -- detail panel (right)
+  -- detail panel (right, stretches with the window height)
   local d = CreateFrame("Frame", nil, f)
-  d:SetPoint("TOPLEFT", DETAIL_X, -84); d:SetSize(DETAIL_W, H - 120)
+  d:SetPoint("TOPRIGHT", -14, -84); d:SetPoint("BOTTOMRIGHT", -14, 36); d:SetWidth(DETAIL_W)
   d.bg = d:CreateTexture(nil, "BACKGROUND")
   d.bg:SetAllPoints(); d.bg:SetColorTexture(1, 1, 1, 0.04)
   d.title = d:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -499,22 +548,26 @@ local function buildUI()
   d.body = d:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   d.body:SetPoint("TOPLEFT", 8, -30); d.body:SetWidth(DETAIL_W - 16); d.body:SetJustifyH("LEFT")
   d.body:SetText("Klikni na radek v seznamu.")
-  d.search = button(d, "Hledat v aukci", 120, 8, -(H - 160), nil, function()
+  -- buttons sit at the bottom of the panel
+  local function atBottom(b, y) b:ClearAllPoints(); b:SetPoint("BOTTOMLEFT", 8, y); return b end
+  d.search = atBottom(button(d, "Hledat v aukci", 120, 8, 0, nil, function()
     if U.selected then ns.searchFor(U.selected) end
-  end)
+  end), 18)
   d.search:Hide()
-  d.buy = button(d, "Koupit (klavesa)", DETAIL_W - 16, 8, -(H - 186),
+  d.buy = button(d, "Koupit (klavesa)", DETAIL_W - 16, 8, 0,
     { "Rychly nakup", "Koupi vybranou prilezitost, jen za cenu, ktera se jeste vyplati.",
       "Suroviny: 1. zmacknuti = zjistit cenu, 2. = potvrdit.",
       "Ostatni itemy: kazde zmacknuti = 1 aukce.",
       "Klavesu nastavis v Esc > Key Bindings > AddOns > AH Trader." },
     function() ns.buy.press() end)
-  d.watch = button(d, "Hlidat (pipne)", DETAIL_W - 16, 8, -(H - 212),
+  atBottom(d.buy, 44)
+  d.watch = button(d, "Hlidat (pipne)", DETAIL_W - 16, 8, 0,
     { "Hlidat", "Addon item hleda dokola (jak casto server dovoli) a pipne, kdyz se objevi pod limitem:",
       "u radku z Prilezitosti jeho limit, jinak vendor cena.",
       "Pak Enter = zjistit cenu, Enter = koupit. Nic nekupuje sam.",
       "Vypne se kliknutim nebo zavrenim aukce." },
     function() ns.buy.toggleWatch() end)
+  atBottom(d.watch, 70)
   f.detail = d
 
   -- mouse wheel scrolls the list of the visible tab
@@ -525,7 +578,35 @@ local function buildUI()
   end))
 
   f.footer = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  f.footer:SetPoint("BOTTOMLEFT", 14, 12); f.footer:SetWidth(W - 30); f.footer:SetJustifyH("LEFT")
+  f.footer:SetPoint("BOTTOMLEFT", 14, 12); f.footer:SetPoint("BOTTOMRIGHT", -26, 12)
+  f.footer:SetJustifyH("LEFT")
+
+  -- resizing: drag the grip in the bottom right corner, right click = default size
+  f:SetResizable(true)
+  if f.SetResizeBounds then
+    f:SetResizeBounds(MIN_W, MIN_H, MAX_W, MAX_H)
+  elseif f.SetMinResize then
+    f:SetMinResize(MIN_W, MIN_H)
+    if f.SetMaxResize then f:SetMaxResize(MAX_W, MAX_H) end
+  end
+  local grip = CreateFrame("Button", nil, f)
+  grip:SetSize(16, 16); grip:SetPoint("BOTTOMRIGHT", -4, 4)
+  grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+  grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+  grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+  grip:SetScript("OnMouseDown", function(_, b) if b == "LeftButton" then f:StartSizing("BOTTOMRIGHT") end end)
+  grip:SetScript("OnMouseUp", ns.safe(function(_, b)
+    f:StopMovingOrSizing()
+    if b == "RightButton" then f:SetSize(W0, H0) end
+  end))
+  grip:SetScript("OnEnter", function(self) tooltip(self, { "Velikost okna", "Tahni = zmenit velikost, pravy klik = vychozi" }) end)
+  grip:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  f:SetScript("OnSizeChanged", ns.safe(function(_, w, h)
+    U.w, U.h = num(w, U.w), num(h, U.h)
+    local s = st(); s.w, s.h = math.floor(U.w + 0.5), math.floor(U.h + 0.5)
+    relayout(); ns.ui.refresh()
+  end))
+  relayout()
   f:Hide()
   setTab(st().tab or "opp")
   return f

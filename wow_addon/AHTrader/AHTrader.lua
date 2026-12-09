@@ -186,6 +186,23 @@ local function arbEnabled(house)
 end
 ns.arbEnabled = arbEnabled
 
+-- arbitrage routes from the data file (config.toml arb_routes), e.g. only Blackwater -> Alliance;
+-- an older data file without routes allows every route
+local function arbRoute(buy, sell)
+  local d = D()
+  if not (d and d.routes) then return true end
+  return d.routes[buy .. ">" .. sell] == true
+end
+ns.arbRoute = arbRoute
+
+-- can anything be bought somewhere and sold on this house?
+function ns.arbTarget(sell)
+  for _, h in ipairs((D() and D().houses) or { "alliance", "blackwater" }) do
+    if h ~= sell and arbRoute(h, sell) then return true end
+  end
+  return false
+end
+
 local function houses()
   local d = D()
   return (d and d.houses) or { "alliance", "blackwater" }
@@ -349,7 +366,7 @@ local function analyze(items, house, summary)
     -- 3) arbitrage: buy here, sell on another house from the data file
     if tradable and d and d.h then
       for _, other in ipairs(allHouses) do
-        local o = other ~= house and arbEnabled(other) and hist(other, id)
+        local o = other ~= house and arbRoute(house, other) and arbEnabled(other) and hist(other, id)
         if liquid(o) then
           -- sell at the lower of the 7-day median and today's cheapest offer there
           local ref = o[1]

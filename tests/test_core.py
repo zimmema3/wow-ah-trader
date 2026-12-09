@@ -96,6 +96,7 @@ def test_deals(cfg):
 
 
 def test_arbitrage_respects_cut(cfg):
+    cfg.strategy["arb_routes"] = []          # every route
     # 10 % spread from alliance to blackwater cannot cover the 15 % cut
     df = _history({"alliance": (10, 1000, 1000), "blackwater": (10, 1100, 1100)})
     assert arbitrage(item_stats(df, _items()), cfg) == []
@@ -103,6 +104,17 @@ def test_arbitrage_respects_cut(cfg):
     df = _history({"alliance": (10, 1000, 1000), "blackwater": (10, 1600, 1600)})
     arb = arbitrage(item_stats(df, _items()), cfg)
     assert [a["route"] for a in arb] == ["alliance>blackwater"]
+
+
+def test_arbitrage_only_on_configured_routes(cfg):
+    assert cfg.strategy["arb_routes"] == ["blackwater>alliance"]
+    # selling on (illiquid) Blackwater is not offered any more
+    df = _history({"alliance": (10, 1000, 1000), "blackwater": (10, 1600, 1600)})
+    assert arbitrage(item_stats(df, _items()), cfg) == []
+    # buying cheap on Blackwater and selling on the Alliance AH is
+    df = _history({"alliance": (10, 1600, 1600), "blackwater": (10, 1000, 1000)})
+    arb = arbitrage(item_stats(df, _items()), cfg)
+    assert [a["route"] for a in arb] == ["blackwater>alliance"]
 
 
 def test_store_roundtrip_and_compact(tmp_path, cfg):

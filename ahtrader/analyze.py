@@ -148,7 +148,10 @@ def arbitrage(st: pd.DataFrame, cfg: Config) -> list[dict]:
     s = cfg.strategy
     by_house = {h: g.set_index("item_id") for h, g in st.groupby("house")}
     out = []
+    allowed = set(s.get("arb_routes") or [])
     for buy_h, sell_h, via, needs_horde in ROUTES:
+        if allowed and f"{buy_h}>{sell_h}" not in allowed:
+            continue
         if buy_h not in by_house or sell_h not in by_house:
             continue
         a = by_house[buy_h]

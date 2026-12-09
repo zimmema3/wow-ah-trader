@@ -734,3 +734,44 @@ def test_watch_beeps_under_limit_and_enter_buys():
     assert list(g.STARTED.values()) == [17]
     assert len(g.CONFIRMED) == 0                            # never buys without the second press
     g.ADDON_NS.buy.stopWatch()
+
+
+ROUTED = DATA.replace("exclude =", 'routes = {["blackwater>alliance"]=true},\n  exclude =', 1)
+
+
+def test_arbitrage_only_on_routes_from_the_data_file():
+    # Alliance -> Blackwater is not a route any more
+    _, rows, _ = run_addon(ROUTED, FILLER + [(300, "Arb", 5, 50000)])
+    assert not any(r["kind"].startswith("->") for r in rows)
+    # Blackwater -> Alliance is: 5000/unit here, Alliance cheapest now 9000
+    _, rows, title = run_addon(ROUTED, FILLER + [(200, "Cheap", 10, 50000)], zone="Booty Bay")
+    assert title == "AH Trader - Blackwater"
+    assert [r["kind"] for r in rows] == ["-> Aliance"]
+
+
+def _open_window(saved_ui=None):
+    lua = lupa.LuaRuntime(unpack_returned_tuples=True)
+    lua.execute(MOCK)
+    g = lua.globals()
+    lua.execute(DATA)
+    if saved_ui:
+        g.AHTraderDB = lua.table_from({"ui": lua.table_from(saved_ui)})
+    load_addon_files(lua)
+    events = g.FRAMES[1]
+    events._OnEvent(events, "ADDON_LOADED", "AHTrader")
+    lua.execute("ADDON_NS.ui.show('alliance')")
+    return lua, g, g.AHTraderFrame
+
+
+def test_window_resize_adds_rows_and_remembers_size():
+    lua, g, f = _open_window()
+    rows = lambda: lua.eval("#AHTraderFrame.rows")
+    assert rows() == 24                               # default 1250 x 660
+    f._OnSizeChanged(f, 1600, 900)
+    assert rows() == 36
+    assert g.AHTraderDB.ui.w == 1600 and g.AHTraderDB.ui.h == 900
+    f._OnSizeChanged(f, 1250, 500)                    # smaller: extra rows stay hidden
+    assert lua.eval("ADDON_NS.ui and #AHTraderFrame.rows") == 36
+    # saved size is used when the window is built again (next session)
+    lua2, _, _ = _open_window({"w": 1400, "h": 800})
+    assert lua2.eval("#AHTraderFrame.rows") == 31

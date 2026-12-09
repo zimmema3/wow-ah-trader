@@ -2,7 +2,7 @@
 ## Title: AH Trader
 ## Notes: Prilezitosti na aukci (vendor snipy, pod trhem, arbitraz) a prehled surovin s predikcemi (data z wow-ah-trader).
 ## Author: AH Trader
-## Version: 0.5.0
+## Version: 0.6.0
 ## SavedVariables: AHTraderDB
 
 AHTrader_Data.lua

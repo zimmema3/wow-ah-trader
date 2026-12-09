@@ -86,6 +86,9 @@ def lua_data(st: pd.DataFrame, cfg: Config, snipes: list[dict], last_ts: str,
            "  deposit = {" + ", ".join(f"{h} = {cfg.deposit_rate(h)}" for h in cfg.active_houses) + "},",           f"  undercut = {f['undercut']}, dealThreshold = {s['deal_threshold']}, minRoi = {s['min_roi']},",
            f"  minDailySold = {s['min_daily_sold']}, minProfit = {s['min_profit']}, snipeMinProfit = {s['snipe_min_profit']},",
            "  exclude = {" + "".join(f"[{int(i)}]=true," for i in s.get("snipe_exclude", [])) + "},",
+           # arbitrage routes "buy>sell" (missing = every route)
+           *(["  routes = {" + "".join(f'["{r}"]=true,' for r in s["arb_routes"]) + "},"]
+             if s.get("arb_routes") else []),
            "  suspect = {" + "".join(f'["{x["house"]}:{int(x["item_id"])}"]=true,'
                                      for x in snipes if x.get("suspect")) + "},"]
     # vendor prices (the game knows them too, but only for items already in the client cache)

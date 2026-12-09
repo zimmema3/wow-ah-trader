@@ -28,7 +28,8 @@ Jiný ruleset nastavíš v `config.toml`: `ruleset_id` a ID aukcí v `[houses]`.
 - **Vendor snipe:** item je na aukci levnější, než kolik za něj dá NPC.
 - **Nákup:** cena je výrazně pod 7denním mediánem.
 - **Prodej:** cena je výrazně nad mediánem, dobrá chvíle vystavit.
-- **Arbitráž:** rozdíl cen mezi vybranými aukcemi (po 15% cutu na Blackwater).
+- **Arbitráž:** koupit na Blackwater a prodat na Alianci (po 5% cutu). Opačně se to nenabízí, protože
+  Blackwater je nelikvidní a dražší. Trasy nastavíš v `config.toml` (`arb_routes`), platí i pro addon.
 - **Časy:** kdy je trh levný a kdy drahý (den × hodina).
   S daty z Auctionatoru je to jen tak přesné, jak často a v jakou dobu skenuješ.
 - **Predikce:** ML model (gradient boosting) na ceny surovin.
@@ -41,7 +42,7 @@ Cut je 5 % na frakční aukci a 15 % na Blackwater.
 ## Addon do hry (AH Trader)
 
 Po celém scanu aukce sám otevře okno s příležitostmi: vendor snipy, nákupy pod 7denním
-mediánem a arbitráž na Blackwater. Kliknutím na řádek se item vyhledá v aukci. Nic nekupuje sám.
+mediánem a arbitráž z Blackwater na Alianci. Kliknutím na řádek se item vyhledá v aukci. Nic nekupuje sám.
 
 **Instalace na herním PC** (PowerShell, jednou):
 ```
@@ -72,6 +73,9 @@ Záložky okna:
 - **Nastavení**: minimální zisky (i za jeden nákup, ať se neklikají aukce kvůli pár měďákům),
   práh „pod trhem“, prodejnost, zbraně a brnění, na které aukce prodávat.
 - **Detail itemu** vpravo: ceny a prodeje na všech aukcích, predikce, nejlevnější a nejdražší čas.
+
+Velikost okna se mění tažením za úchyt vpravo dole: přibudou řádky a sloupce se roztáhnou.
+Addon si velikost pamatuje, pravý klik na úchyt ji vrátí na výchozí.
 
 **Rychlý nákup** (tlačítko v detailu nebo klávesa z *Esc > Key Bindings > AddOns > AH Trader*):
 kupuje vybranou příležitost jen za cenu, která se ještě vyplatí (limit z výpočtu).
