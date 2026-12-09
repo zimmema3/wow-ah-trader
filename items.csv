@@ -6255,6 +6255,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18409,Mooncloth Gloves,RARE,Armor,Cloth,11219.0,56096.0,ok
 18413,Cloak of Warding,RARE,Armor,Cloth,17070.0,85353.0,ok
 18414,Pattern: Belt of the Archmage,EPIC,Recipe,Tailoring,30000.0,120000.0,ok
+18486,Mooncloth Robe,RARE,Armor,Cloth,21683.0,108417.0,ok
 18487,Pattern: Mooncloth Robe,COMMON,Recipe,Tailoring,10000.0,40000.0,ok
 18504,Girdle of Insight,RARE,Armor,Leather,14126.0,70634.0,ok
 18506,Mongoose Boots,RARE,Armor,Leather,21340.0,106702.0,ok
