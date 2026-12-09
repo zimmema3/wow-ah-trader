@@ -2447,6 +2447,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 6452,Anti-Venom,COMMON,Consumable,Other,28.0,115.0,ok
 6453,Strong Anti-Venom,COMMON,Consumable,Other,62.0,250.0,ok
 6454,Manual: Strong Anti-Venom,UNCOMMON,Recipe,First Aid,225.0,900.0,ok
+6455,Old Wagonwheel,POOR,Miscellaneous,Junk,4.0,16.0,ok
 6456,Acidic Slime,POOR,Miscellaneous,Junk,3.0,12.0,ok
 6457,Rusted Engineering Parts,POOR,Miscellaneous,Junk,4.0,16.0,ok
 6458,Oil Covered Fish,COMMON,Consumable,Other,1.0,4.0,ok
