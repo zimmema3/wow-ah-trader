@@ -823,6 +823,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2526,Main Gauche,COMMON,Weapon,Dagger,3867.0,19336.0,ok
 2527,Battle Staff,COMMON,Weapon,Staff,5871.0,29356.0,ok
 2528,Falchion,COMMON,Weapon,Sword,10367.0,51836.0,ok
+2529,Zweihander,COMMON,Weapon,Sword,13006.0,65031.0,ok
 2530,Francisca,COMMON,Weapon,Axe,10443.0,52219.0,ok
 2531,Great Axe,COMMON,Weapon,Axe,11233.0,56169.0,ok
 2532,Morning Star,COMMON,Weapon,Mace,10521.0,52608.0,ok
@@ -4319,6 +4320,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12717,Plans: Lionheart Helm,EPIC,Recipe,Blacksmithing,15000.0,60000.0,ok
 12720,Plans: Stronghold Gauntlets,EPIC,Recipe,Blacksmithing,20000.0,80000.0,ok
 12728,Pattern: Invulnerable Mail,EPIC,Recipe,Leatherworking,20000.0,80000.0,ok
+12731,Pristine Hide of the Beast,EPIC,Miscellaneous,Junk,0.0,0.0,ok
 12774,Dawn's Edge,RARE,Weapon,Axe,36044.0,180220.0,ok
 12775,Huge Thorium Battleaxe,UNCOMMON,Weapon,Axe,39949.0,199746.0,ok
 12776,Enchanted Battlehammer,RARE,Weapon,Mace,48124.0,240624.0,ok
@@ -6988,6 +6990,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 254136,Pattern: Ghostweave Hood,UNCOMMON,Recipe,Tailoring,7500.0,37500.0,ok
 254137,Earthenweave Crown,UNCOMMON,Armor,Cloth,12426.0,62133.0,ok
 254138,Pattern: Earthenweave Crown,UNCOMMON,Recipe,Tailoring,7500.0,37500.0,ok
+254139,Bottomless Reagent Bag,COMMON,Container,Reagent Bag,200.0,800.0,ok
 254140,Pattern: Bottomless Reagent Bag,UNCOMMON,Recipe,Tailoring,7500.0,37500.0,ok
 254432,Carved Centaur Totem,UNCOMMON,Miscellaneous,Junk,0.0,0.0,ok
 254681,Pattern: Stormcloth Pants,UNCOMMON,Recipe,Tailoring,1375.0,6875.0,ok
