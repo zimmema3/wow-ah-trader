@@ -819,6 +819,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2521,Flamberge,COMMON,Weapon,Sword,6179.0,30896.0,ok
 2522,Crescent Axe,COMMON,Weapon,Axe,4509.0,22548.0,ok
 2523,Bullova,COMMON,Weapon,Axe,5657.0,28285.0,ok
+2524,Truncheon,COMMON,Weapon,Mace,3838.0,19192.0,ok
 2525,War Hammer,COMMON,Weapon,Mace,5297.0,26489.0,ok
 2526,Main Gauche,COMMON,Weapon,Dagger,3867.0,19336.0,ok
 2527,Battle Staff,COMMON,Weapon,Staff,5871.0,29356.0,ok
@@ -5965,6 +5966,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15793,A Chewed Bone,POOR,Miscellaneous,Junk,50.0,200.0,ok
 15794,Ripped Ogre Loincloth,POOR,Armor,Cloth,39.0,195.0,ok
 15798,Chipped Ogre Teeth,POOR,Miscellaneous,Junk,50.0,200.0,ok
+15802,Mooncloth Boots,RARE,Armor,Cloth,11648.0,58243.0,ok
 15807,Light Crossbow,COMMON,Weapon,Crossbow,58.0,294.0,ok
 15808,Fine Light Crossbow,COMMON,Weapon,Crossbow,728.0,3640.0,ok
 15809,Heavy Crossbow,COMMON,Weapon,Crossbow,2938.0,14691.0,ok
