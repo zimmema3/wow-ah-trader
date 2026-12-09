@@ -1070,6 +1070,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3022,Bluegill Breeches,UNCOMMON,Armor,Leather,1085.0,5427.0,ok
 3023,Large Bore Blunderbuss,COMMON,Weapon,Gun,754.0,3771.0,ok
 3024,"BKP 2700 ""Enforcer""",COMMON,Weapon,Gun,1419.0,7098.0,ok
+3025,"BKP 42 ""Ultra""",COMMON,Weapon,Gun,3695.0,18478.0,ok
 3026,Reinforced Bow,COMMON,Weapon,Bow,762.0,3812.0,ok
 3027,Heavy Recurve Bow,COMMON,Weapon,Bow,1269.0,6349.0,ok
 3030,Razor Arrow,COMMON,Projectile,Arrow,0.0,300.0,ok
