@@ -1473,6 +1473,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 3890,Studded Hat,COMMON,Armor,Leather,2040.0,10201.0,ok
 3891,Augmented Chain Helm,COMMON,Armor,Mail,2456.0,12284.0,ok
 3892,Embroidered Hat,COMMON,Armor,Cloth,4388.0,21940.0,ok
+3894,Brigandine Helm,COMMON,Armor,Mail,5997.0,29986.0,ok
 3899,"Legends of the Gurubashi, Volume 3",POOR,Miscellaneous,Junk,25.0,100.0,ok
 3902,Staff of Nobles,UNCOMMON,Weapon,Staff,1317.0,6588.0,ok
 3914,Journeyman's Backpack,COMMON,Container,Bag,6250.0,25000.0,ok
