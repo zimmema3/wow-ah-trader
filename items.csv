@@ -6548,6 +6548,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 217287,Greater Mystic Wand,UNCOMMON,Weapon,Wand,600.0,26316.0,ok
 217495,Scroll of Cryoblast,COMMON,Consumable,Scrolls,200.0,800.0,ok
 217716,,,,,,,http404
+229056,Pumice Chunk,POOR,Miscellaneous,Junk,5220.0,20000.0,ok
 241650,Major Discolored Healing Potion,COMMON,Consumable,Potions,25.0,100.0,ok
 246948,Distilled Firewater,COMMON,Consumable,Elixirs,200.0,1000.0,ok
 247239,Lesser Discolored Healing Potion,COMMON,Consumable,Potions,25.0,100.0,ok
@@ -7337,6 +7338,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
 274077,Mason's Note,COMMON,Quest,Quest,0.0,0.0,ok
+274387,Swiftfeather Arrow,EPIC,Projectile,Arrow,0.0,0.0,ok
+274388,Swiftstrike Shot,EPIC,Projectile,Bullet,0.0,0.0,ok
 274490,Centaur Hoofwarmers,UNCOMMON,Armor,Leather,7110.0,35550.0,ok
 274517,,,,,,,http404
 274947,Scroll of Imbue Lesser Flame,UNCOMMON,Consumable,Scrolls,75.0,300.0,ok
@@ -7360,6 +7363,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 275893,Searing Gourd,COMMON,Miscellaneous,Junk,45.0,225.0,ok
 275894,Ghastly Cloth,POOR,Miscellaneous,Junk,112.0,560.0,ok
 275895,Fading Echo,POOR,Miscellaneous,Junk,66.0,330.0,ok
+275939,Arcane Fragment,POOR,Miscellaneous,Junk,1853.0,8812.0,ok
+275940,Solidified Mana Shard,POOR,Miscellaneous,Junk,2758.0,12134.0,ok
 276101,Zizplink's Grocery List,POOR,Miscellaneous,Junk,0.0,0.0,ok
 276158,Crystallized Shard,POOR,Miscellaneous,Junk,740.0,1804.0,ok
 276160,Mana Fragment,POOR,Miscellaneous,Junk,450.0,530.0,ok
