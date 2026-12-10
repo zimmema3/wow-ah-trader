@@ -6192,6 +6192,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 17189,Metal Buckler,COMMON,Armor,Shield,2408.0,12043.0,ok
 17190,Ornate Buckler,COMMON,Armor,Shield,6921.0,34609.0,ok
 17192,Reinforced Targe,COMMON,Armor,Shield,879.0,4399.0,ok
+17202,Snowball,COMMON,Miscellaneous,Holiday,0.0,10.0,ok
 17222,Spider Sausage,COMMON,Consumable,Food & Drink,300.0,1200.0,ok
 17413,Codex: Prayer of Fortitude,RARE,Recipe,Book,7750.0,31000.0,ok
 17414,Codex: Prayer of Fortitude II,RARE,Recipe,Book,14750.0,59000.0,ok
@@ -6225,6 +6226,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18255,Runn Tum Tuber,COMMON,Consumable,Food & Drink,15.0,60.0,ok
 18256,Imbued Vial,COMMON,Trade Goods,Other,1500.0,30000.0,ok
 18258,Gordok Ogre Suit,UNCOMMON,Quest,Quest,0.0,0.0,ok
+18262,Elemental Sharpening Stone,UNCOMMON,Consumable,Other,1250.0,5000.0,ok
 18285,Crystallized Mana Shard,POOR,Miscellaneous,Junk,4558.0,18234.0,ok
 18286,Condensed Mana Fragment,POOR,Miscellaneous,Junk,2953.0,11812.0,ok
 18287,Evermurky,COMMON,Consumable,Food & Drink,50.0,200.0,ok
@@ -7473,6 +7475,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 278029,Dark Purple Berries,POOR,Miscellaneous,Junk,0.0,0.0,ok
 278265,Nutritious Slime Sludge,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 279046,Cracked Crab Pincer,POOR,Miscellaneous,Junk,390.0,530.0,ok
+279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
+279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
 279277,Mathystral Amulet,COMMON,Consumable,Other,0.0,0.0,ok
 279450,Fractured Insignia,UNCOMMON,Miscellaneous,Other,0.0,0.0,ok
