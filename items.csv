@@ -7349,6 +7349,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273896,,,,,,,http404
 273900,,,,,,,http404
 273928,,,,,,,http404
+273932,,,,,,,http404
 273940,,,,,,,http404
 274030,Malleable Essence of Nature,EPIC,Trade Goods,Enchanting,0.0,0.0,ok
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
@@ -7516,9 +7517,11 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279259,Ironwood Blade,EPIC,Weapon,Sword,10484.0,52424.0,ok
 279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
 279262,Evergreen Shield,EPIC,Armor,Shield,19893.0,99468.0,ok
+279265,Azerothium Legplates,EPIC,Armor,Plate,13732.0,68664.0,ok
 279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
+279273,Hyper Deluxe Sniper Rifle Mk XVII,EPIC,Weapon,Gun,66347.0,331739.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
 279277,Mathystral Amulet,COMMON,Consumable,Other,0.0,0.0,ok
 279450,Fractured Insignia,UNCOMMON,Miscellaneous,Other,0.0,0.0,ok
