@@ -2083,6 +2083,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5214,Wand of Eventide,UNCOMMON,Weapon,Wand,3935.0,19678.0,ok
 5215,Ember Wand,UNCOMMON,Weapon,Wand,8656.0,43281.0,ok
 5216,Umbral Wand,UNCOMMON,Weapon,Wand,11821.0,59109.0,ok
+5236,Combustible Wand,COMMON,Weapon,Wand,2878.0,14394.0,ok
 5239,Blackbone Wand,COMMON,Weapon,Wand,7746.0,38731.0,ok
 5245,Summoner's Wand,UNCOMMON,Weapon,Wand,5091.0,25458.0,ok
 5256,Kovork's Rattle,UNCOMMON,Weapon,Mace,7227.0,36136.0,ok
