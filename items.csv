@@ -6226,6 +6226,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18254,Runn Tum Tuber Surprise,COMMON,Consumable,Food & Drink,18.0,72.0,ok
 18255,Runn Tum Tuber,COMMON,Consumable,Food & Drink,15.0,60.0,ok
 18256,Imbued Vial,COMMON,Trade Goods,Other,1500.0,30000.0,ok
+18257,Recipe: Major Rejuvenation Potion,RARE,Recipe,Alchemy,50000.0,200000.0,ok
 18258,Gordok Ogre Suit,UNCOMMON,Quest,Quest,0.0,0.0,ok
 18262,Elemental Sharpening Stone,UNCOMMON,Consumable,Other,1250.0,5000.0,ok
 18285,Crystallized Mana Shard,POOR,Miscellaneous,Junk,4558.0,18234.0,ok
@@ -7339,6 +7340,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
 274077,Mason's Note,COMMON,Quest,Quest,0.0,0.0,ok
+274274,Flask of Natural Aggression,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274275,Flask of Natural Precision,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274387,Swiftfeather Arrow,EPIC,Projectile,Arrow,0.0,0.0,ok
 274388,Swiftstrike Shot,EPIC,Projectile,Bullet,0.0,0.0,ok
