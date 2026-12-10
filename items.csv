@@ -7487,6 +7487,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 278029,Dark Purple Berries,POOR,Miscellaneous,Junk,0.0,0.0,ok
 278265,Nutritious Slime Sludge,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 279046,Cracked Crab Pincer,POOR,Miscellaneous,Junk,390.0,530.0,ok
+279248,Libram of Infusion,EPIC,Armor,Libram,18929.0,94646.0,ok
 279249,Totem of Urgency,EPIC,Armor,Totem,18929.0,94646.0,ok
 279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
 279252,Elderwild Waistcord,EPIC,Armor,Leather,15518.0,77590.0,ok
@@ -7726,6 +7727,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286264,Aegwynn's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286265,Alleria's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286266,Antonidas' Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
+286270,High Tinker Mekkatorque's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286271,Khadgar's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286272,King Terenas Menethil's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286273,Maiev Shadowsong's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
