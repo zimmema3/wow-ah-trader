@@ -5679,6 +5679,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15407,Cured Rugged Hide,COMMON,Trade Goods,Leather,500.0,2000.0,ok
 15408,Heavy Scorpid Scale,COMMON,Trade Goods,Leather,500.0,2000.0,ok
 15409,Refined Deeprock Salt,COMMON,Trade Goods,Leather,1000.0,4000.0,ok
+15410,Scale of Onyxia,RARE,Trade Goods,Leather,5000.0,20000.0,ok
 15412,Green Dragonscale,COMMON,Trade Goods,Leather,500.0,2000.0,ok
 15414,Red Dragonscale,COMMON,Trade Goods,Leather,1500.0,6000.0,ok
 15415,Blue Dragonscale,COMMON,Trade Goods,Leather,500.0,2000.0,ok
@@ -7330,6 +7331,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273295,Seasonal Fish Steaks,COMMON,Trade Goods,Cooking,7.0,140.0,ok
 273636,Chef's Knife,COMMON,Trade Goods,Other,60.0,300.0,ok
 273815,Airy Windseeker's Shirt,COMMON,Armor,Miscellaneous,162.0,650.0,ok
+274030,Malleable Essence of Nature,EPIC,Trade Goods,Enchanting,0.0,0.0,ok
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
 274077,Mason's Note,COMMON,Quest,Quest,0.0,0.0,ok
