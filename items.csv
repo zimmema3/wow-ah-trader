@@ -7336,6 +7336,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273295,Seasonal Fish Steaks,COMMON,Trade Goods,Cooking,7.0,140.0,ok
 273636,Chef's Knife,COMMON,Trade Goods,Other,60.0,300.0,ok
 273815,Airy Windseeker's Shirt,COMMON,Armor,Miscellaneous,162.0,650.0,ok
+273928,,,,,,,http404
 274030,Malleable Essence of Nature,EPIC,Trade Goods,Enchanting,0.0,0.0,ok
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
