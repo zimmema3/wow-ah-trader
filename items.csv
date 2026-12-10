@@ -4334,6 +4334,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 12790,Arcanite Champion,RARE,Weapon,Sword,74619.0,373098.0,ok
 12792,Volcanic Hammer,UNCOMMON,Weapon,Mace,39255.0,196279.0,ok
 12794,Masterwork Stormhammer,RARE,Weapon,Mace,56304.0,281520.0,ok
+12798,Annihilator,RARE,Weapon,Axe,57150.0,285752.0,ok
 12799,Large Opal,UNCOMMON,Trade Goods,Other,7000.0,28000.0,ok
 12800,Azerothian Diamond,UNCOMMON,Trade Goods,Other,10000.0,40000.0,ok
 12803,Living Essence,UNCOMMON,Trade Goods,Elemental,500.0,2000.0,ok
@@ -7480,11 +7481,14 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 278029,Dark Purple Berries,POOR,Miscellaneous,Junk,0.0,0.0,ok
 278265,Nutritious Slime Sludge,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 279046,Cracked Crab Pincer,POOR,Miscellaneous,Junk,390.0,530.0,ok
+279249,Totem of Urgency,EPIC,Armor,Totem,18929.0,94646.0,ok
 279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
+279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
 279277,Mathystral Amulet,COMMON,Consumable,Other,0.0,0.0,ok
 279450,Fractured Insignia,UNCOMMON,Miscellaneous,Other,0.0,0.0,ok
+279513,,,,,,,http404
 279537,,,,,,,http404
 279938,Trapper's Workbench,COMMON,Consumable,Other,0.0,40000.0,ok
 279940,Toxin Study,COMMON,Consumable,Other,0.0,4000.0,ok
