@@ -7339,6 +7339,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
 274077,Mason's Note,COMMON,Quest,Quest,0.0,0.0,ok
+274275,Flask of Natural Precision,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274387,Swiftfeather Arrow,EPIC,Projectile,Arrow,0.0,0.0,ok
 274388,Swiftstrike Shot,EPIC,Projectile,Bullet,0.0,0.0,ok
 274490,Centaur Hoofwarmers,UNCOMMON,Armor,Leather,7110.0,35550.0,ok
