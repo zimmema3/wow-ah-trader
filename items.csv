@@ -7485,6 +7485,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
+279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
 279277,Mathystral Amulet,COMMON,Consumable,Other,0.0,0.0,ok
 279450,Fractured Insignia,UNCOMMON,Miscellaneous,Other,0.0,0.0,ok
