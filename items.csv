@@ -2084,6 +2084,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 5215,Ember Wand,UNCOMMON,Weapon,Wand,8656.0,43281.0,ok
 5216,Umbral Wand,UNCOMMON,Weapon,Wand,11821.0,59109.0,ok
 5236,Combustible Wand,COMMON,Weapon,Wand,2878.0,14394.0,ok
+5238,Pitchwood Wand,COMMON,Weapon,Wand,7145.0,35727.0,ok
 5239,Blackbone Wand,COMMON,Weapon,Wand,7746.0,38731.0,ok
 5245,Summoner's Wand,UNCOMMON,Weapon,Wand,5091.0,25458.0,ok
 5256,Kovork's Rattle,UNCOMMON,Weapon,Mace,7227.0,36136.0,ok
@@ -6207,6 +6208,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 18042,Thorium Headed Arrow,UNCOMMON,Projectile,Arrow,10.0,4000.0,ok
 18045,Tender Wolf Steak,COMMON,Consumable,Food & Drink,300.0,1200.0,ok
 18046,Recipe: Tender Wolf Steak,COMMON,Recipe,Cooking,3000.0,12000.0,ok
+18168,Force Reactive Disk,EPIC,Armor,Shield,56416.0,282082.0,ok
 18222,Thorny Vine,POOR,Miscellaneous,Junk,3070.0,12280.0,ok
 18223,Serrated Petal,POOR,Miscellaneous,Junk,6142.0,24568.0,ok
 18224,Lasher Root,POOR,Miscellaneous,Junk,1728.0,6912.0,ok
@@ -7338,6 +7340,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273295,Seasonal Fish Steaks,COMMON,Trade Goods,Cooking,7.0,140.0,ok
 273636,Chef's Knife,COMMON,Trade Goods,Other,60.0,300.0,ok
 273815,Airy Windseeker's Shirt,COMMON,Armor,Miscellaneous,162.0,650.0,ok
+273896,,,,,,,http404
 273900,,,,,,,http404
 273928,,,,,,,http404
 273940,,,,,,,http404
@@ -7496,7 +7499,9 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279248,Libram of Infusion,EPIC,Armor,Libram,18929.0,94646.0,ok
 279249,Totem of Urgency,EPIC,Armor,Totem,18929.0,94646.0,ok
 279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
+279251,Idol of the Ursine Twins,EPIC,Armor,Idol,18929.0,94646.0,ok
 279252,Elderwild Waistcord,EPIC,Armor,Leather,15518.0,77590.0,ok
+279256,Tranquil Wristguards,EPIC,Armor,Mail,840.0,4202.0,ok
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
 279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
 279262,Evergreen Shield,EPIC,Armor,Shield,19893.0,99468.0,ok
