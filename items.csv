@@ -7486,7 +7486,9 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279046,Cracked Crab Pincer,POOR,Miscellaneous,Junk,390.0,530.0,ok
 279249,Totem of Urgency,EPIC,Armor,Totem,18929.0,94646.0,ok
 279250,Idol of Swiftness,EPIC,Armor,Idol,18929.0,94646.0,ok
+279252,Elderwild Waistcord,EPIC,Armor,Leather,15518.0,77590.0,ok
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
+279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
