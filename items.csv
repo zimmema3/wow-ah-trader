@@ -7340,6 +7340,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 274041,Document Box,COMMON,Miscellaneous,Junk,250000.0,500000.0,ok
 274048,,,,,,,http404
 274077,Mason's Note,COMMON,Quest,Quest,0.0,0.0,ok
+274273,Flask of Natural Accuracy,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274274,Flask of Natural Aggression,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274275,Flask of Natural Precision,UNCOMMON,Consumable,Flasks,5000.0,20000.0,ok
 274387,Swiftfeather Arrow,EPIC,Projectile,Arrow,0.0,0.0,ok
@@ -7489,6 +7490,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279252,Elderwild Waistcord,EPIC,Armor,Leather,15518.0,77590.0,ok
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
 279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
+279262,Evergreen Shield,EPIC,Armor,Shield,19893.0,99468.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
@@ -7727,6 +7729,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286273,Maiev Shadowsong's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286274,Medivh's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286275,Prince Magni Bronzebeard's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
+286287,Kel'Thuzad's Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
 286304,A Footman's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286306,Vargoth's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286307,Ansirem's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
