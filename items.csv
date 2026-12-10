@@ -2939,6 +2939,10 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 8085,Light Plate Pants,POOR,Armor,Plate,5253.0,26269.0,ok
 8086,Light Plate Shoulderpads,POOR,Armor,Plate,3730.0,18652.0,ok
 8088,Platemail Belt,COMMON,Armor,Plate,2667.0,13335.0,ok
+8089,Platemail Boots,COMMON,Armor,Plate,4016.0,20081.0,ok
+8091,Platemail Gloves,COMMON,Armor,Plate,2697.0,13489.0,ok
+8093,Platemail Leggings,COMMON,Armor,Plate,5437.0,27186.0,ok
+8094,Platemail Armor,COMMON,Armor,Plate,5458.0,27290.0,ok
 8106,Hibernal Armor,UNCOMMON,Armor,Cloth,10438.0,52194.0,ok
 8107,Hibernal Boots,UNCOMMON,Armor,Cloth,5938.0,29692.0,ok
 8108,Hibernal Bracers,UNCOMMON,Armor,Cloth,3594.0,17972.0,ok
@@ -5350,6 +5354,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 14972,Glorious Sabatons,UNCOMMON,Armor,Plate,10486.0,52430.0,ok
 14973,Glorious Shield,UNCOMMON,Armor,Shield,27810.0,139051.0,ok
 14974,Glorious Bindings,UNCOMMON,Armor,Plate,6009.0,30045.0,ok
+14975,Exalted Harness,UNCOMMON,Armor,Plate,20219.0,101099.0,ok
 14976,Exalted Gauntlets,UNCOMMON,Armor,Plate,8349.0,41748.0,ok
 14977,Exalted Girdle,UNCOMMON,Armor,Plate,7982.0,39913.0,ok
 14978,Exalted Sabatons,UNCOMMON,Armor,Plate,13913.0,69566.0,ok
@@ -6793,6 +6798,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 252467,Blue Suede Shoes,UNCOMMON,Armor,Leather,0.0,0.0,ok
 252478,Blue Suede Pants,UNCOMMON,Armor,Leather,0.0,0.0,ok
 252479,Wicked Leather Boots,UNCOMMON,Armor,Leather,0.0,0.0,ok
+252480,Blue Suede Armor,UNCOMMON,Armor,Leather,0.0,0.0,ok
 252481,Blue Suede Belt,UNCOMMON,Armor,Leather,0.0,0.0,ok
 252482,Blue Suede Hat,UNCOMMON,Armor,Leather,0.0,0.0,ok
 252483,Dawn Armor,EPIC,Armor,Leather,0.0,0.0,ok
@@ -7505,6 +7511,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279258,Wild Leather Armor Kit,RARE,Consumable,Permanent,5000.0,20000.0,ok
 279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
 279262,Evergreen Shield,EPIC,Armor,Shield,19893.0,99468.0,ok
+279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
 279276,Mathystral Amulet Fragment,COMMON,Consumable,Other,0.0,0.0,ok
