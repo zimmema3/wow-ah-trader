@@ -2941,6 +2941,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 8086,Light Plate Shoulderpads,POOR,Armor,Plate,3730.0,18652.0,ok
 8088,Platemail Belt,COMMON,Armor,Plate,2667.0,13335.0,ok
 8089,Platemail Boots,COMMON,Armor,Plate,4016.0,20081.0,ok
+8090,Platemail Bracers,COMMON,Armor,Plate,2687.0,13439.0,ok
 8091,Platemail Gloves,COMMON,Armor,Plate,2697.0,13489.0,ok
 8093,Platemail Leggings,COMMON,Armor,Plate,5437.0,27186.0,ok
 8094,Platemail Armor,COMMON,Armor,Plate,5458.0,27290.0,ok
