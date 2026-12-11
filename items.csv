@@ -5459,6 +5459,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 15135,Cutthroat's Cape,UNCOMMON,Armor,Cloth,1357.0,6788.0,ok
 15136,Cutthroat's Belt,UNCOMMON,Armor,Leather,1248.0,6244.0,ok
 15137,Cutthroat's Mitts,UNCOMMON,Armor,Leather,1516.0,7583.0,ok
+15138,Onyxia Scale Cloak,RARE,Armor,Cloth,15198.0,75993.0,ok
 15139,Cutthroat's Pants,UNCOMMON,Armor,Leather,3055.0,15279.0,ok
 15140,Cutthroat's Mantle,UNCOMMON,Armor,Leather,2529.0,12649.0,ok
 15142,Ghostwalker Boots,UNCOMMON,Armor,Leather,2603.0,13016.0,ok
@@ -7352,6 +7353,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273896,,,,,,,http404
 273900,,,,,,,http404
 273904,,,,,,,http404
+273908,,,,,,,http404
 273916,,,,,,,http404
 273924,,,,,,,http404
 273928,,,,,,,http404
