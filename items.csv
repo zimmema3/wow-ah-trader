@@ -7535,6 +7535,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279264,Heavy Thorium Gauntlets,EPIC,Armor,Plate,13149.0,65746.0,ok
 279265,Azerothium Legplates,EPIC,Armor,Plate,13732.0,68664.0,ok
 279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
+279270,Cloak of Earth and Sky,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
 279272,SAF-T Ultra Precision Scope,RARE,Consumable,Device,25000.0,100000.0,ok
 279273,Hyper Deluxe Sniper Rifle Mk XVII,EPIC,Weapon,Gun,66347.0,331739.0,ok
