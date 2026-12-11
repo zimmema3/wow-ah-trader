@@ -7527,6 +7527,8 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279260,Forest Defender's Axe,EPIC,Weapon,Axe,5062.0,25312.0,ok
 279261,Greenhammer,EPIC,Weapon,Mace,53222.0,266113.0,ok
 279262,Evergreen Shield,EPIC,Armor,Shield,19893.0,99468.0,ok
+279263,Depleted Thorium Sabatons,EPIC,Armor,Plate,13732.0,68664.0,ok
+279264,Heavy Thorium Gauntlets,EPIC,Armor,Plate,13149.0,65746.0,ok
 279265,Azerothium Legplates,EPIC,Armor,Plate,13732.0,68664.0,ok
 279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
