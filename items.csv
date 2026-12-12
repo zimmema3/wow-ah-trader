@@ -7511,6 +7511,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 277672,Rough Copper Chain Boots,UNCOMMON,Armor,Mail,49.0,245.0,ok
 277715,Light Leather Reagent Bag,COMMON,Container,Reagent Bag,100.0,500.0,ok
 278029,Dark Purple Berries,POOR,Miscellaneous,Junk,0.0,0.0,ok
+278121,Smoked Sausage,COMMON,Consumable,Food & Drink,25.0,500.0,ok
 278265,Nutritious Slime Sludge,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 278991,,,,,,,http404
 279046,Cracked Crab Pincer,POOR,Miscellaneous,Junk,390.0,530.0,ok
