@@ -796,6 +796,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 2468,Studded Bracers,COMMON,Armor,Leather,1262.0,6310.0,ok
 2469,Studded Gloves,COMMON,Armor,Leather,1266.0,6334.0,ok
 2470,Reinforced Leather Vest,COMMON,Armor,Leather,6790.0,33952.0,ok
+2475,Reinforced Leather Gloves,COMMON,Armor,Leather,3459.0,17298.0,ok
 2479,Broad Axe,COMMON,Weapon,Axe,21.0,107.0,ok
 2480,Large Club,COMMON,Weapon,Mace,14.0,72.0,ok
 2488,Gladius,COMMON,Weapon,Sword,107.0,536.0,ok
