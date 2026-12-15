@@ -4647,6 +4647,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 13889,Raw Whitescale Salmon,COMMON,Trade Goods,Cooking,5.0,1000.0,ok
 13890,Raw Plated Armorfish,COMMON,Quest,Quest,70.0,1400.0,ok
 13893,Large Raw Mightfish,COMMON,Consumable,Food & Drink,15.0,60.0,ok
+13895,Formal Dangui,COMMON,Armor,Miscellaneous,101324.0,506622.0,ok
 13896,Dark Green Wedding Hanbok,COMMON,Armor,Miscellaneous,11020.0,55103.0,ok
 13897,White Traditional Hanbok,COMMON,Armor,Miscellaneous,595.0,2976.0,ok
 13898,Royal Dangui,COMMON,Armor,Miscellaneous,57739.0,288699.0,ok
