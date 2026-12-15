@@ -6216,8 +6216,15 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 17189,Metal Buckler,COMMON,Armor,Shield,2408.0,12043.0,ok
 17190,Ornate Buckler,COMMON,Armor,Shield,6921.0,34609.0,ok
 17192,Reinforced Targe,COMMON,Armor,Shield,879.0,4399.0,ok
+17194,Holiday Spices,COMMON,Miscellaneous,Holiday,0.0,10.0,ok
+17196,Holiday Spirits,COMMON,Consumable,Food & Drink,12.0,50.0,ok
+17197,Gingerbread Cookie,COMMON,Consumable,Food & Drink,10.0,40.0,ok
+17201,Recipe: Egg Nog,COMMON,Recipe,Cooking,60.0,240.0,ok
 17202,Snowball,COMMON,Miscellaneous,Holiday,0.0,10.0,ok
 17222,Spider Sausage,COMMON,Consumable,Food & Drink,300.0,1200.0,ok
+17303,Blue Ribboned Wrapping Paper,COMMON,Consumable,Other,2.0,10.0,ok
+17304,Green Ribboned Wrapping Paper,COMMON,Consumable,Other,2.0,10.0,ok
+17307,Purple Ribboned Wrapping Paper,COMMON,Consumable,Other,2.0,10.0,ok
 17413,Codex: Prayer of Fortitude,RARE,Recipe,Book,7750.0,31000.0,ok
 17414,Codex: Prayer of Fortitude II,RARE,Recipe,Book,14750.0,59000.0,ok
 17682,Book: Gift of the Wild,RARE,Recipe,Book,8750.0,35000.0,ok
