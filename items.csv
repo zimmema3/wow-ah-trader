@@ -6239,6 +6239,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 17414,Codex: Prayer of Fortitude II,RARE,Recipe,Book,14750.0,59000.0,ok
 17682,Book: Gift of the Wild,RARE,Recipe,Book,8750.0,35000.0,ok
 17683,Book: Gift of the Wild II,RARE,Recipe,Book,14750.0,59000.0,ok
+17704,Edge of Winter,UNCOMMON,Weapon,Axe,9178.0,45890.0,ok
 17706,Plans: Edge of Winter,UNCOMMON,Recipe,Blacksmithing,950.0,3800.0,ok
 17708,Elixir of Frost Power,COMMON,Consumable,Elixirs,35.0,140.0,ok
 17709,Recipe: Elixir of Frost Power,COMMON,Recipe,Alchemy,500.0,2000.0,ok
