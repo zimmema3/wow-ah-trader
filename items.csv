@@ -7659,6 +7659,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279990,Alchemy Laboratory,COMMON,Consumable,Other,0.0,40000.0,ok
 280399,Damaged Scimitar,COMMON,Weapon,Sword,7.0,35.0,ok
 280400,Worn Bludgeon,COMMON,Weapon,Mace,7.0,38.0,ok
+280603,,,,,,,http404
 280697,Plagued Cockroach,COMMON,Miscellaneous,Pet,1250.0,5000.0,ok
 280699,Undercity Cockroach,COMMON,Miscellaneous,Pet,1250.0,5000.0,ok
 280703,Jungle Boa,COMMON,Miscellaneous,Pet,1250.0,5000.0,ok
