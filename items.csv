@@ -6684,6 +6684,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 249430,Magenta Dye,UNCOMMON,Trade Goods,Other,250.0,1000.0,ok
 249431,Viridian Dye,UNCOMMON,Trade Goods,Other,375.0,1500.0,ok
 249432,Sandpaper,UNCOMMON,Trade Goods,Parts,250.0,1000.0,ok
+249488,Formula: Enchant Bracer - Agility,UNCOMMON,Recipe,Enchanting,2000.0,10000.0,ok
 249695,Fel-Tainted Flesh,COMMON,Quest,Quest,200.0,800.0,ok
 249726,Azerothium Bar,UNCOMMON,Trade Goods,Metal & Stone,3000.0,12000.0,ok
 249796,Hyjal Berries,COMMON,Consumable,Food & Drink,100.0,400.0,ok
