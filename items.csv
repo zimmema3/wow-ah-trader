@@ -7336,6 +7336,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 264230,Schematic: SAF-T Emergency Ripper: Everlook,COMMON,Recipe,Engineering,6000.0,30000.0,ok
 264231,Schematic: EZ and SAF Field Transporter: Mt. Hyjal,COMMON,Recipe,Engineering,6000.0,30000.0,ok
 266144,,,,,,,http404
+266149,,,,,,,http404
 266150,,,,,,,http404
 267341,Sweetpaw Jam,COMMON,Consumable,Food & Drink,200.0,1000.0,ok
 267474,Galeswept Forestshroom,COMMON,Consumable,Food & Drink,1.0,25.0,ok
