@@ -6715,8 +6715,11 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 250079,Tasty Raptor Bites,COMMON,Consumable,Food & Drink,10.0,40.0,ok
 250080,Breakfast Omelette,COMMON,Consumable,Food & Drink,6.0,125.0,ok
 250081,Clam Linguine,COMMON,Consumable,Food & Drink,10.0,40.0,ok
+250175,Recipe: Bat Hachee,COMMON,Recipe,Cooking,0.0,0.0,ok
 250176,Recipe: Savory Turtle Stew,COMMON,Recipe,Cooking,0.0,0.0,ok
+250178,Recipe: Bear Bruscitti,COMMON,Recipe,Cooking,0.0,0.0,ok
 250180,Recipe: Swiftstrike Steak,COMMON,Recipe,Cooking,0.0,0.0,ok
+250183,Recipe: Prehistoric Pulled Raptor,COMMON,Recipe,Cooking,0.0,0.0,ok
 250327,Potion of Predatory Senses,COMMON,Consumable,Elixirs,100.0,500.0,ok
 250328,Elixir of Cunning,COMMON,Consumable,Elixirs,125.0,625.0,ok
 250329,Elixir of the Phalanx,COMMON,Consumable,Elixirs,125.0,625.0,ok
