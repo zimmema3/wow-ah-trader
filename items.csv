@@ -7465,6 +7465,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 275610,Bileblister Claws,RARE,Armor,Leather,11612.0,58064.0,ok
 275613,Hivethrasher's Claws,RARE,Armor,Leather,11738.0,58690.0,ok
 275616,Scalegut Clenchers,RARE,Armor,Mail,13126.0,65632.0,ok
+275619,Broodwatcher's Clenchers,RARE,Armor,Mail,13275.0,66377.0,ok
 275622,Goregasher Grips,RARE,Armor,Plate,15752.0,78764.0,ok
 275625,Clutchlord's Grips,RARE,Armor,Plate,15927.0,79637.0,ok
 275682,Excitable Slime,COMMON,Miscellaneous,Pet,1.0,1.0,ok
