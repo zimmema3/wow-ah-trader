@@ -2692,6 +2692,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 7332,Regal Armor,UNCOMMON,Armor,Cloth,6692.0,33462.0,ok
 7337,The Rock,COMMON,Armor,Miscellaneous,250000.0,1000000.0,ok
 7338,Mood Ring,COMMON,Armor,Miscellaneous,2500.0,10000.0,ok
+7341,Cubic Zirconia Ring,COMMON,Armor,Miscellaneous,12500.0,50000.0,ok
 7348,Fletcher's Gloves,UNCOMMON,Armor,Leather,690.0,3454.0,ok
 7349,Herbalist's Gloves,UNCOMMON,Armor,Leather,861.0,4308.0,ok
 7350,Disciple's Bracers,COMMON,Armor,Cloth,29.0,148.0,ok
@@ -7421,6 +7422,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273890,,,,,,,http404
 273892,,,,,,,http404
 273896,,,,,,,http404
+273898,,,,,,,http404
 273900,,,,,,,http404
 273902,,,,,,,http404
 273904,,,,,,,http404
@@ -7477,6 +7479,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 276158,Crystallized Shard,POOR,Miscellaneous,Junk,740.0,1804.0,ok
 276160,Mana Fragment,POOR,Miscellaneous,Junk,450.0,530.0,ok
 276538,Spiritcaller Kilt,EPIC,Armor,Mail,40208.0,201040.0,ok
+276540,Spiritcaller Mantle,EPIC,Armor,Mail,30523.0,152615.0,ok
 276992,Cloudy Skyforged Chainmail,UNCOMMON,Armor,Mail,0.0,0.0,ok
 276993,Cloudy Skyforged Wristguards,UNCOMMON,Armor,Mail,0.0,0.0,ok
 276994,Cloudy Skyforged Gauntlets,UNCOMMON,Armor,Mail,0.0,0.0,ok
