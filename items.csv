@@ -7352,7 +7352,9 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 268502,Tiny Bronze Whelpling,COMMON,Miscellaneous,Pet,2500.0,10000.0,ok
 268503,Tiny Azure Whelpling,COMMON,Miscellaneous,Pet,2500.0,10000.0,ok
 268605,,,,,,,http404
+268606,,,,,,,http404
 268607,,,,,,,http404
+268608,,,,,,,http404
 268609,,,,,,,http404
 268610,,,,,,,http404
 269739,Bloody Tuft of Fur,POOR,Miscellaneous,Junk,10.0,100.0,ok
@@ -7631,6 +7633,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279263,Depleted Thorium Sabatons,EPIC,Armor,Plate,13732.0,68664.0,ok
 279264,Heavy Thorium Gauntlets,EPIC,Armor,Plate,13149.0,65746.0,ok
 279265,Azerothium Legplates,EPIC,Armor,Plate,13732.0,68664.0,ok
+279266,Robes of Fiery Devastation,EPIC,Armor,Cloth,21117.0,105586.0,ok
 279267,Mana-infused Cord,EPIC,Armor,Cloth,3262.0,16311.0,ok
 279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279270,Cloak of Earth and Sky,EPIC,Armor,Cloth,9999.0,49999.0,ok
