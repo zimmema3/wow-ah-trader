@@ -6848,6 +6848,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 251931,Depleted Windstone,POOR,Miscellaneous,Junk,4.0,16.0,ok
 251932,,,,,,,http404
 252022,Galestrider Jerky,COMMON,Consumable,Food & Drink,1.0,25.0,ok
+252023,Zaalanarr Sharp,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 252027,Gustberry Juice,COMMON,Consumable,Food & Drink,6.0,125.0,ok
 252028,Fresh Gustberry Bread,COMMON,Consumable,Food & Drink,1.0,25.0,ok
 252030,Pungent Skycheddar,COMMON,Consumable,Food & Drink,6.0,125.0,ok
