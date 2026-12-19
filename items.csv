@@ -7352,7 +7352,9 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 268502,Tiny Bronze Whelpling,COMMON,Miscellaneous,Pet,2500.0,10000.0,ok
 268503,Tiny Azure Whelpling,COMMON,Miscellaneous,Pet,2500.0,10000.0,ok
 268605,,,,,,,http404
+268607,,,,,,,http404
 268609,,,,,,,http404
+268610,,,,,,,http404
 269739,Bloody Tuft of Fur,POOR,Miscellaneous,Junk,10.0,100.0,ok
 269900,Centaur Banner Deployment Device,UNCOMMON,Miscellaneous,Other,500.0,2500.0,ok
 269902,Hoof-Shaped Foot Pedal,COMMON,Consumable,Device,100.0,500.0,ok
