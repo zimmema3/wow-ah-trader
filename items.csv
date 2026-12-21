@@ -2692,6 +2692,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 7332,Regal Armor,UNCOMMON,Armor,Cloth,6692.0,33462.0,ok
 7337,The Rock,COMMON,Armor,Miscellaneous,250000.0,1000000.0,ok
 7338,Mood Ring,COMMON,Armor,Miscellaneous,2500.0,10000.0,ok
+7339,Miniscule Diamond Ring,COMMON,Armor,Miscellaneous,62500.0,250000.0,ok
 7341,Cubic Zirconia Ring,COMMON,Armor,Miscellaneous,12500.0,50000.0,ok
 7348,Fletcher's Gloves,UNCOMMON,Armor,Leather,690.0,3454.0,ok
 7349,Herbalist's Gloves,UNCOMMON,Armor,Leather,861.0,4308.0,ok
