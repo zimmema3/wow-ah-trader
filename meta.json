@@ -1,0 +1,19 @@
+{
+  "ruleset_id": 1,
+  "houses": {
+    "alliance": 110,
+    "horde": 113,
+    "blackwater": 116
+  },
+  "realm_names": [
+    "Forever PvP"
+  ],
+  "last_modified": {
+    "alliance": "Mon, 21 Dec 2026 03:02:32 GMT",
+    "horde": "Mon, 21 Dec 2026 03:02:33 GMT",
+    "blackwater": "Mon, 21 Dec 2026 03:02:24 GMT"
+  },
+  "last_run": "2026-12-21T03:41:48.018203+00:00",
+  "last_snapshot": "2026-12-21T03:00:00+00:00",
+  "snapshots": 375
+}
