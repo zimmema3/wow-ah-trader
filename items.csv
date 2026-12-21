@@ -7645,6 +7645,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 279265,Azerothium Legplates,EPIC,Armor,Plate,13732.0,68664.0,ok
 279266,Robes of Fiery Devastation,EPIC,Armor,Cloth,21117.0,105586.0,ok
 279267,Mana-infused Cord,EPIC,Armor,Cloth,3262.0,16311.0,ok
+279268,Rime-encrusted Boots,EPIC,Armor,Cloth,17158.0,85794.0,ok
 279269,Fel Cape,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279270,Cloak of Earth and Sky,EPIC,Armor,Cloth,9999.0,49999.0,ok
 279271,Felblood Soul Bag,EPIC,Container,Soul Bag,80000.0,320000.0,ok
@@ -7892,6 +7893,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286273,Maiev Shadowsong's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286274,Medivh's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
 286275,Prince Magni Bronzebeard's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
+286280,Uther Lightbringer's Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
 286281,Arthas' Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
 286287,Kel'Thuzad's Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
 286288,Lady Jaina Proudmoore's Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
