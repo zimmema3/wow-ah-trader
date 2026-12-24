@@ -7434,6 +7434,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273892,,,,,,,http404
 273894,,,,,,,http404
 273896,,,,,,,http404
+273897,,,,,,,http404
 273898,,,,,,,http404
 273900,,,,,,,http404
 273901,,,,,,,http404
@@ -7469,6 +7470,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273940,,,,,,,http404
 273941,,,,,,,http404
 273942,,,,,,,http404
+273943,,,,,,,http404
 273944,,,,,,,http404
 273945,,,,,,,http404
 273946,,,,,,,http404
@@ -7889,6 +7891,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 285283,,,,,,,http404
 285284,,,,,,,http404
 285351,,,,,,,http404
+285359,,,,,,,http404
 285362,,,,,,,http404
 286152,Plated Armorfish,COMMON,Consumable,Food & Drink,8.0,32.0,ok
 286263,Muradin Bronzebeard's Silver Coin,POOR,Miscellaneous,Junk,3.0,15.0,ok
