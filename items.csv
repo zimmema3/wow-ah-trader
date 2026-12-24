@@ -7456,6 +7456,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 273914,,,,,,,http404
 273916,,,,,,,http404
 273918,,,,,,,http404
+273919,,,,,,,http404
 273920,,,,,,,http404
 273922,,,,,,,http404
 273923,,,,,,,http404
@@ -7525,6 +7526,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 276160,Mana Fragment,POOR,Miscellaneous,Junk,450.0,530.0,ok
 276538,Spiritcaller Kilt,EPIC,Armor,Mail,40208.0,201040.0,ok
 276540,Spiritcaller Mantle,EPIC,Armor,Mail,30523.0,152615.0,ok
+276541,Spiritcaller Boots,EPIC,Armor,Mail,30639.0,153197.0,ok
 276992,Cloudy Skyforged Chainmail,UNCOMMON,Armor,Mail,0.0,0.0,ok
 276993,Cloudy Skyforged Wristguards,UNCOMMON,Armor,Mail,0.0,0.0,ok
 276994,Cloudy Skyforged Gauntlets,UNCOMMON,Armor,Mail,0.0,0.0,ok
