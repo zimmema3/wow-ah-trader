@@ -6552,6 +6552,10 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 21219,Recipe: Sagefish Delight,COMMON,Recipe,Cooking,1250.0,5000.0,ok
 21277,Tranquil Mechanical Yeti,COMMON,Miscellaneous,Pet,1250.0,5000.0,ok
 21278,Stormshroud Gloves,RARE,Armor,Leather,13212.0,66062.0,ok
+21301,Green Helper Box,COMMON,Miscellaneous,Holiday,0.0,0.0,ok
+21305,Red Helper Box,COMMON,Miscellaneous,Holiday,0.0,0.0,ok
+21308,Jingling Bell,COMMON,Miscellaneous,Holiday,0.0,0.0,ok
+21309,Snowman Kit,COMMON,Miscellaneous,Holiday,0.0,0.0,ok
 21340,Soul Pouch,UNCOMMON,Container,Soul Bag,5000.0,20000.0,ok
 21341,Felcloth Bag,RARE,Container,Soul Bag,20000.0,80000.0,ok
 21358,Pattern: Soul Pouch,COMMON,Recipe,Tailoring,3000.0,12000.0,ok
