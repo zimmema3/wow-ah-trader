@@ -7511,6 +7511,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 275069,Scroll of Rat Familiar,COMMON,Consumable,Scrolls,75.0,300.0,ok
 275604,Venomspew Gloves,RARE,Armor,Cloth,9017.0,45086.0,ok
 275607,Swarmtender's Gloves,RARE,Armor,Cloth,9117.0,45586.0,ok
+275609,Swarmtender's Footpads,RARE,Armor,Cloth,13774.0,68874.0,ok
 275610,Bileblister Claws,RARE,Armor,Leather,11612.0,58064.0,ok
 275613,Hivethrasher's Claws,RARE,Armor,Leather,11738.0,58690.0,ok
 275616,Scalegut Clenchers,RARE,Armor,Mail,13126.0,65632.0,ok
