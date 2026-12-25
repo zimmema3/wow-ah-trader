@@ -7947,6 +7947,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 286316,Mason's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286317,Ofalo's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
 286318,Sair's Copper Coin,POOR,Miscellaneous,Junk,1.0,15.0,ok
+286327,Rhonin's Gold Coin,POOR,Miscellaneous,Junk,4.0,15.0,ok
 286533,,,,,,,http404
 286534,,,,,,,http404
 286535,,,,,,,http404
