@@ -6088,6 +6088,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 16004,Dark Iron Rifle,RARE,Weapon,Gun,29152.0,145763.0,ok
 16005,Dark Iron Bomb,COMMON,Consumable,Explosives,1250.0,5000.0,ok
 16006,Delicate Arcanite Converter,COMMON,Trade Goods,Parts,10000.0,40000.0,ok
+16007,Flawless Arcanite Rifle,RARE,Weapon,Gun,40625.0,203125.0,ok
 16008,Master Engineer's Goggles,UNCOMMON,Armor,Cloth,11739.0,58696.0,ok
 16009,Voice Amplification Modulator,UNCOMMON,Armor,Miscellaneous,5930.0,23720.0,ok
 16022,Arcanite Dragonling,RARE,Armor,Miscellaneous,40000.0,160000.0,ok
