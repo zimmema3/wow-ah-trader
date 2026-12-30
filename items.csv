@@ -7545,6 +7545,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 276158,Crystallized Shard,POOR,Miscellaneous,Junk,740.0,1804.0,ok
 276160,Mana Fragment,POOR,Miscellaneous,Junk,450.0,530.0,ok
 276538,Spiritcaller Kilt,EPIC,Armor,Mail,40208.0,201040.0,ok
+276539,Spiritcaller Gloves,EPIC,Armor,Mail,20181.0,100906.0,ok
 276540,Spiritcaller Mantle,EPIC,Armor,Mail,30523.0,152615.0,ok
 276541,Spiritcaller Boots,EPIC,Armor,Mail,30639.0,153197.0,ok
 276992,Cloudy Skyforged Chainmail,UNCOMMON,Armor,Mail,0.0,0.0,ok
