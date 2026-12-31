@@ -6548,6 +6548,7 @@ item_id,name,quality,item_class,item_subclass,sell_price,purchase_price,status
 21114,Rumsey Rum Dark,COMMON,Consumable,Food & Drink,50.0,200.0,ok
 21151,Rumsey Rum Black Label,COMMON,Consumable,Food & Drink,50.0,200.0,ok
 21153,Raw Greater Sagefish,COMMON,Trade Goods,Cooking,125.0,500.0,ok
+21174,Empty Festive Mug,COMMON,Miscellaneous,Junk,0.0,0.0,ok
 21177,Symbol of Kings,COMMON,Miscellaneous,Reagent,37.0,3000.0,ok
 21213,Preserved Holly,UNCOMMON,Miscellaneous,Holiday,0.0,0.0,ok
 21217,Sagefish Delight,COMMON,Consumable,Food & Drink,125.0,500.0,ok
